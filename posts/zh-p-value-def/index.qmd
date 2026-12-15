@@ -38,7 +38,7 @@ lang: zh-TW
 
 ```{ojs}
 //| echo: false
-viewof prior = Inputs.range([0.01, 0.9], {
+viewof prior = Inputs.range([0.01, 0.5], {
   value: 0.1, step: 0.01, label: "真正有效的比例 (H1)",
   format: x => x.toFixed(2)
 })
