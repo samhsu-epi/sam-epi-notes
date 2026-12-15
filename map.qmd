@@ -1,0 +1,132 @@
+---
+title: "Article Map"
+jupyter: python3
+---
+
+Hover over a dot to see its connections. Click a dot to open the post.
+Drag dots to move them, and scroll to zoom.
+
+```{python}
+#| echo: false
+import re
+import yaml
+from pathlib import Path
+from urllib.parse import quote
+
+SHOW_CATEGORIES = True   # set to False to show only links between posts
+
+posts = {}
+for f in sorted(Path("posts").glob("*/index.qmd")):
+    text = f.read_text(encoding="utf-8")
+    meta, body = {}, text
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)$", text, re.S)
+    if m:
+        meta = yaml.safe_load(m.group(1)) or {}
+        body = m.group(2)
+    cats = meta.get("categories") or []
+    if isinstance(cats, str):
+        cats = [cats]
+    posts[f.parent.name] = {
+        "title": str(meta.get("title", f.parent.name)),
+        "cats": [str(c) for c in cats],
+        "body": body,
+    }
+
+nodes, links, seen = [], [], set()
+for pid, p in posts.items():
+    nodes.append({"id": pid, "label": p["title"], "type": "post",
+                  "url": f"posts/{pid}/index.html"})
+    for target in re.findall(r"\]\(([^)\s]+)", p["body"]):
+        for part in target.split("/"):
+            if part in posts and part != pid:
+                key = tuple(sorted((pid, part)))
+                if key not in seen:
+                    seen.add(key)
+                    links.append({"source": pid, "target": part})
+
+if SHOW_CATEGORIES:
+    all_cats = sorted({c for p in posts.values() for c in p["cats"]})
+    for c in all_cats:
+        nodes.append({"id": "cat:" + c, "label": c, "type": "category",
+                      "url": "index.html#category=" + quote(c)})
+    for pid, p in posts.items():
+        for c in p["cats"]:
+            links.append({"source": pid, "target": "cat:" + c})
+
+ojs_define(graph={"nodes": nodes, "links": links})
+```
+
+```{ojs}
+//| echo: false
+{
+  const width = 900, height = 650;
+  const nodes = graph.nodes.map(d => Object.assign({}, d));
+  const links = graph.links.map(d => Object.assign({}, d));
+
+  const degree = new Map(nodes.map(d => [d.id, 0]));
+  const neighbors = new Map(nodes.map(d => [d.id, new Set([d.id])]));
+  links.forEach(l => {
+    degree.set(l.source, degree.get(l.source) + 1);
+    degree.set(l.target, degree.get(l.target) + 1);
+    neighbors.get(l.source).add(l.target);
+    neighbors.get(l.target).add(l.source);
+  });
+
+  const sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).id(d => d.id).distance(70))
+    .force("charge", d3.forceManyBody().strength(-150))
+    .force("x", d3.forceX(width / 2).strength(0.05))
+    .force("y", d3.forceY(height / 2).strength(0.05))
+    .force("collide", d3.forceCollide(14));
+
+  const svg = d3.create("svg")
+    .attr("viewBox", [0, 0, width, height])
+    .style("width", "100%").style("height", "auto")
+    .style("font-family", "sans-serif");
+  const g = svg.append("g");
+  svg.call(d3.zoom().scaleExtent([0.3, 4])
+    .on("zoom", e => g.attr("transform", e.transform)));
+
+  const link = g.append("g").selectAll("line").data(links).join("line")
+    .attr("stroke", "#bbb").attr("stroke-opacity", 0.5);
+
+  const node = g.append("g").selectAll("circle").data(nodes).join("circle")
+    .attr("r", d => (d.type === "category" ? 7 : 4) + Math.sqrt(degree.get(d.id)) * 2)
+    .attr("fill", d => d.type === "category" ? "#8b5cf6" : "#888")
+    .style("cursor", "pointer")
+    .on("click", (e, d) => { window.location.href = d.url; })
+    .call(d3.drag()
+      .on("start", (e, d) => { if (!e.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+      .on("drag",  (e, d) => { d.fx = e.x; d.fy = e.y; })
+      .on("end",   (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+
+  const label = g.append("g").selectAll("text").data(nodes).join("text")
+    .text(d => d.label)
+    .attr("font-size", 11).attr("text-anchor", "middle").attr("dy", -12)
+    .attr("fill", "#333").attr("pointer-events", "none")
+    .attr("opacity", d => d.type === "category" ? 1 : 0);
+
+  const touches = (l, d) => l.source.id === d.id || l.target.id === d.id;
+  node.on("mouseover", (e, d) => {
+      const nb = neighbors.get(d.id);
+      node.attr("opacity", n => nb.has(n.id) ? 1 : 0.15);
+      link.attr("stroke", l => touches(l, d) ? "#8b5cf6" : "#bbb")
+          .attr("stroke-opacity", l => touches(l, d) ? 1 : 0.1);
+      label.attr("opacity", n => nb.has(n.id) ? 1 : 0);
+    })
+    .on("mouseout", () => {
+      node.attr("opacity", 1);
+      link.attr("stroke", "#bbb").attr("stroke-opacity", 0.5);
+      label.attr("opacity", n => n.type === "category" ? 1 : 0);
+    });
+
+  sim.on("tick", () => {
+    link.attr("x1", d => d.source.x).attr("y1", d => d.source.y)
+        .attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    node.attr("cx", d => d.x).attr("cy", d => d.y);
+    label.attr("x", d => d.x).attr("y", d => d.y);
+  });
+  invalidation.then(() => sim.stop());
+  return svg.node();
+}
+```

@@ -1,0 +1,102 @@
+---
+title: "p-value：定義與預測力"
+author: "Sam Hsu"
+reviewer: ""
+date: "2026-12-15"
+categories: [p-value series, 中文]
+lang: zh-TW
+---
+
+## 前言
+
+學生時期被要求念論文時，如果看到結論是「有顯著差異」就會非常開心，某種程度上是因為找到一個「有意義」的結果可以放進報告。實際上，臨床醫師在做決策時，也很習慣找單一重要的指標，畢竟臨床資訊那麼多，哪有時間在那裡拼拼湊湊？最常見的惡習就是不細問臨床症狀狂抽CRP (C-reactive protein)，高起來就打個抗生素說是懷疑細菌感染，但事實是病毒感染、癌症、抽菸、關節炎 (例如痛風) 甚至是經期，都可能使CRP小幅上升，這些情形相較於我們想鑑別的細菌感染都是偽陽性；若真是細菌感染，也可能因為發病時間過短、自身免疫狀況不佳或是感染特別的菌種，沒有測到CRP上升，即為偽陰性。
+
+同理，當我們看到一個檢定數值p-value是顯著時，並不能直接說這是「有意義」的結果，也不能因為不顯著就直接說結果「沒有差」。以下我們先從p-value的定義開始，逐步拆解，讓文獻判讀不僅止於看到p-value！
+
+---
+
+### 什麼是P-value?
+
+我們要先假定檢定前的實驗設計和資料蒐集都沒有明顯瑕疵，這時就會進到最後一步的假說檢定 (hypothesis testing)，常見的設計是要比較有給藥的A組和給安慰劑的B組在療效上有沒有差。
+
+在頻率學派 (frequentist) 的觀點中，***我們不是直接證明兩組有差 (A ≠ B)，而是藉由拒絕兩組沒差 (A = B，即為虛無假設H0) 來推論他們有差***。這可能有點不直覺，但你試想，「兩組沒差」是一個很明確的假設：A − B = 0，只有一個數值，我們能根據這個假設算出結果分布應該長什麼樣子；但「兩組有差」就會接續著差多少這個問題，差5、差10、差20都算有差，沒有一個明確的數值可以拿來計算。如果我們假設A − B = 10結果檢定不顯著，那還會有會不會是我猜錯差多少的疑慮，因此否證A − B = 0其實是最直覺的方式。頻率學派這時會先假設H0成立，推導出H0底下檢定統計量的分布 (也就是如果兩組真的沒差，重複做實驗會得到的結果分布)，並人為定義一個切點α (型一誤差，常見切點為0.05)。如果我們資料的結果在H0分布裡很難出現 (例如出現機率0.01 < 0.05)，我們就可以說這個結果很難在H0成立時出現，因此我們拒絕H0 (reject H0)，推論他們是有差的 (即對立假設H1成立)。此時這個「在H0成立時，得到和我們觀察到的結果一樣或更極端的機率」即為p-value。
+
+> ***"The p-value is the probability of observing a result at least as extreme as this one, assuming H0 is true."***
+
+---
+
+### P-value的陽性預測值
+
+先不討論這個有歷史淵源的切點α = 0.05是如何得到的，假定一個合理的情形：1000個臨床試驗中有10%是真的有差的 (H1 is true)，而大部分試驗因為收案人數過少，檢定力 (power，真的有差的情形下檢定也有差的機率) 都只能達到50%，而顯著的切點沿用0.05 (α，沒有差的情形下檢定出有差的犯錯機率)，那在p < 0.05的試驗中，有多少比例是真的有差的呢？100個真的有差的試驗中，有100 × 50% = 50個會顯著；900個沒差的試驗中，也會有900 × 5% = 45個因為犯錯而顯著。我們可以得到95個p < 0.05，但只有50個是真的有差的，意即每2個只有1個是真的，看起來說服力瞬間降低很多，對吧？如果我們將切點改到0.01，900 × 1% = 9個偽陽性，則大約每7個有6個是真的 (50/59)。
+
+這其實就跟開頭的CRP是同一件事：檢定力就像敏感度，α就像偽陽性率 (1 − 特異度)，而真的有差的試驗比例就像疾病的盛行率 (事前機率)，我們剛剛算的正是p-value的陽性預測值 (positive predictive value, PPV)。就像CRP升高不代表一定是細菌感染，***p < 0.05也不代表一定真的有差，也因此我們不該把p-value當成唯一指標***。
+
+::: {.dark-panel}
+拉動下面的滑桿，看看答案如何改變。
+
+```{ojs}
+//| echo: false
+viewof prior = Inputs.range([0.01, 0.9], {
+  value: 0.1, step: 0.01, label: "真正有效的比例 (H1)",
+  format: x => x.toFixed(2)
+})
+viewof alpha = Inputs.range([0.001, 0.1], {
+  value: 0.05, step: 0.001, label: "顯著水準 α",
+  format: x => x.toFixed(3)
+})
+viewof power = Inputs.range([0.05, 0.99], {
+  value: 0.5, step: 0.01, label: "檢定力 (power)",
+  format: x => x.toFixed(2)
+})
+```
+
+```{ojs}
+//| echo: false
+N = 1000
+nTrue = Math.round(N * prior)
+nNull = N - nTrue
+TP = Math.round(nTrue * power)
+FP = Math.round(nNull * alpha)
+FN = nTrue - TP
+TN = nNull - FP
+sig = TP + FP
+ppv = TP / sig
+
+// 找最接近的「每d個有n個」，d不超過10
+frac = {
+  let best = {d: 1, n: 1, err: Infinity};
+  for (let d = 1; d <= 10; d++) {
+    const n = Math.round(ppv * d);
+    const err = Math.abs(n / d - ppv);
+    if (err < best.err - 1e-9) best = {d, n, err};
+  }
+  return best;
+}
+
+html`<table class="table ppv-table">
+  <thead>
+    <tr>
+      <th>實驗結果</th>
+      <th>H0 為真<br>（治療無效）</th>
+      <th>H0 為假<br>（治療有效）</th>
+      <th>總計</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>不拒絕 H0</td>
+      <td>${TN}</td><td>${FN}</td><td>${TN + FN}</td>
+    </tr>
+    <tr>
+      <td>拒絕 H0（p值顯著）</td>
+      <td class="fp">${FP}</td><td class="tp">${TP}</td><td><b>${sig}</b></td>
+    </tr>
+    <tr>
+      <td>總計</td>
+      <td>${nNull}</td><td>${nTrue}</td><td>${N}</td>
+    </tr>
+  </tbody>
+</table>
+<p class="ppv-summary">顯著的p值中，大約每 <b>${frac.d}</b> 個有 <b class="tp">${frac.n}</b> 個是真的（${TP}/${sig}，${(ppv * 100).toFixed(1)}%）。</p>`
+```
+:::
