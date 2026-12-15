@@ -10,6 +10,9 @@ about:
     - icon: mortarboard
       text: Google Scholar
       href: "https://scholar.google.com/citations?user=KnrtbdYAAAAJ&hl=en"
+    - icon: journal-text
+      text: ResearchGate
+      href: "https://www.researchgate.net/profile/你的名稱"
 ---
 
 Hi, I'm Sam, an MS student in Epidemiology at Stanford.
