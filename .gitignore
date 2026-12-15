@@ -4,3 +4,5 @@
 .ipynb_checkpoints/
 .Rhistory
 .Rproj.user/
+
+**/*.quarto_ipynb
