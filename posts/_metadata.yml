@@ -1,3 +1,4 @@
+
 # options specified here will apply to all posts in this folder
 
 # freeze computational output
@@ -12,3 +13,4 @@ comments:
   hypothesis:
     theme: clean
     openSidebar: false
+    showHighlights: always
