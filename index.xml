@@ -10,27 +10,7 @@
 <atom:link href="https://your-website-url.example.com/index.xml" rel="self" type="application/rss+xml"/>
 <description>Notes on epidemiology: core concepts, study designs, and paper commentary</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Wed, 16 Dec 2026 08:00:00 GMT</lastBuildDate>
-<item>
-  <title>p-value：判別流程</title>
-  <dc:creator>Sam Hsu</dc:creator>
-  <dc:creator>王小明 </dc:creator>
-  <link>https://your-website-url.example.com/posts/zh-p-value-flowchart/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-
-
- ]]></description>
-  <category>p-value series</category>
-  <category>中文</category>
-  <guid>https://your-website-url.example.com/posts/zh-p-value-flowchart/</guid>
-  <pubDate>Wed, 16 Dec 2026 08:00:00 GMT</pubDate>
-</item>
+<lastBuildDate>Tue, 15 Dec 2026 08:00:00 GMT</lastBuildDate>
 <item>
   <title>p-value：定義與預測力</title>
   <dc:creator>Sam Hsu</dc:creator>
@@ -75,7 +55,7 @@ font-style: inherit;">0.01</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span> <span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">0.9</span>]<span class="op" style="color: #5E5E5E;
+font-style: inherit;">0.5</span>]<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span> {</span>
 <span id="cb1-42">  <span class="dt" style="color: #AD0000;
