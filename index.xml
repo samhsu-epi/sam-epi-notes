@@ -10,11 +10,32 @@
 <atom:link href="https://your-website-url.example.com/index.xml" rel="self" type="application/rss+xml"/>
 <description>Notes on epidemiology: core concepts, study designs, and paper commentary</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Tue, 15 Dec 2026 08:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 08:00:00 GMT</lastBuildDate>
+<item>
+  <title>p-value：判別流程</title>
+  <dc:creator>Sam Hsu</dc:creator>
+  <dc:creator>王小明 </dc:creator>
+  <link>https://your-website-url.example.com/posts/zh-p-value-flowchart/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+
+
+ ]]></description>
+  <category>p-value series</category>
+  <category>中文</category>
+  <guid>https://your-website-url.example.com/posts/zh-p-value-flowchart/</guid>
+  <pubDate>Wed, 16 Dec 2026 08:00:00 GMT</pubDate>
+</item>
 <item>
   <title>p-value：定義與預測力</title>
   <dc:creator>Sam Hsu</dc:creator>
-  <link>https://your-website-url.example.com/posts/zh-p-value/</link>
+  <dc:creator>CW Chen</dc:creator>
+  <link>https://your-website-url.example.com/posts/zh-p-value-def/</link>
   <description><![CDATA[ 
 
 
@@ -29,7 +50,7 @@
 <section id="什麼是p-value" class="level3">
 <h3 class="anchored" data-anchor-id="什麼是p-value">什麼是P-value?</h3>
 <p>我們要先假定檢定前的實驗設計和資料蒐集都沒有明顯瑕疵，這時就會進到最後一步的假說檢定 (hypothesis testing)，常見的設計是要比較有給藥的A組和給安慰劑的B組在療效上有沒有差。</p>
-<p>在頻率學派 (frequentist) 的觀點中，<strong><em>我們不是直接證明兩組有差 (A ≠ B)，而是藉由拒絕兩組沒差 (A = B，即為虛無假設H0) 來推論他們有差</em></strong>。這可能有點不直覺，但你試想，「兩組沒差」是一個很明確的假設：A − B = 0，只有一個數值，我們能根據這個假設算出結果分布應該長什麼樣子；但「兩組有差」就會接續著差多少這個問題，差5、差10、差20都算有差，沒有一個明確的數值可以拿來計算。如果我們假設A − B = 10結果檢定不顯著，那還會有會不會是我猜錯差多少的疑慮，因此否證A − B = 0其實是最直覺的方式。頻率學派這時會先假設H0成立，推導出H0底下檢定統計量的分布 (也就是如果兩組真的沒差，重複做實驗會得到的結果分布)，並人為定義一個切點α (型一誤差，常見切點為0.05)。如果我們資料的結果在H0分布裡很難出現 (例如出現機率0.01 &lt; 0.05)，我們就可以說這個結果很難在H0成立時出現，因此我們拒絕H0 (reject H0)，推論他們是有差的 (即對立假設H1成立)。此時這個「在H0成立時，得到和我們觀察到的結果一樣或更極端的機率」即為p-value。</p>
+<p>在頻率學派 (frequentist) 的觀點中，<strong><em>我們不是直接證明兩組有差 (A ≠ B)，而是藉由拒絕兩組沒差 (A = B，即為虛無假設H0) 來推論他們有差</em></strong>。這可能有點不直覺，但你試想，「兩組沒差」是一個很明確的假設：A − B = 0，只有一個數值，我們能根據這個假設算出結果分布應該長什麼樣子；但「兩組有差」就會接續著差多少這個問題，差5、差10、差20都算有差，沒有一個明確的數值可以拿來計算。如果我們假設A − B = 10結果檢定不顯著，那還會有會不會是我猜錯差多少的疑慮，因此否證A − B = 0其實是最直覺的方式。頻率學派這時會先假設H0成立，推導出H0底下檢定統計量的分布 (也就是如果兩組真的沒差，重複做實驗會得到的結果分布)，並人為定義一個切點α (型一誤差，常見切點為0.05)。如果我們資料的結果在H0分布裡很難出現 (例如出現機率0.01 &lt; 0.05)，我們就可以說這個結果很難在H0成立時出現，因此我們拒絕H0 (reject H0)，推論他們是有差的 (即對立假設H1成立)。此時這個「<strong><em>在H0成立時，得到和我們觀察到的結果一樣或更極端的機率</em></strong>」即為p-value。</p>
 <blockquote class="blockquote">
 <p><strong><em>“The p-value is the probability of observing a result at least as extreme as this one, assuming H0 is true.”</em></strong></p>
 </blockquote>
@@ -42,7 +63,7 @@
 <div class="dark-panel">
 <p>拉動下面的滑桿，看看答案如何改變。</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="39" data-source-offset="-0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 38;"><span id="cb1-39">viewof prior <span class="op" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="41" data-source-offset="-0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 40;"><span id="cb1-41">viewof prior <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -57,7 +78,7 @@ background-color: null;
 font-style: inherit;">0.9</span>]<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span> {</span>
-<span id="cb1-40">  <span class="dt" style="color: #AD0000;
+<span id="cb1-42">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">value</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -82,7 +103,7 @@ background-color: null;
 font-style: inherit;">"真正有效的比例 (H1)"</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb1-41">  <span class="dt" style="color: #AD0000;
+<span id="cb1-43">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">format</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -96,8 +117,8 @@ background-color: null;
 font-style: inherit;">toFixed</span>(<span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2</span>)</span>
-<span id="cb1-42">})</span>
-<span id="cb1-43">viewof alpha <span class="op" style="color: #5E5E5E;
+<span id="cb1-44">})</span>
+<span id="cb1-45">viewof alpha <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -112,7 +133,7 @@ background-color: null;
 font-style: inherit;">0.1</span>]<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span> {</span>
-<span id="cb1-44">  <span class="dt" style="color: #AD0000;
+<span id="cb1-46">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">value</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -137,7 +158,7 @@ background-color: null;
 font-style: inherit;">"顯著水準 α"</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb1-45">  <span class="dt" style="color: #AD0000;
+<span id="cb1-47">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">format</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -151,8 +172,8 @@ background-color: null;
 font-style: inherit;">toFixed</span>(<span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">3</span>)</span>
-<span id="cb1-46">})</span>
-<span id="cb1-47">viewof power <span class="op" style="color: #5E5E5E;
+<span id="cb1-48">})</span>
+<span id="cb1-49">viewof power <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -167,7 +188,7 @@ background-color: null;
 font-style: inherit;">0.99</span>]<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span> {</span>
-<span id="cb1-48">  <span class="dt" style="color: #AD0000;
+<span id="cb1-50">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">value</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -192,7 +213,7 @@ background-color: null;
 font-style: inherit;">"檢定力 (power)"</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb1-49">  <span class="dt" style="color: #AD0000;
+<span id="cb1-51">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">format</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -206,7 +227,7 @@ background-color: null;
 font-style: inherit;">toFixed</span>(<span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2</span>)</span>
-<span id="cb1-50">})</span></code></pre></div></div>
+<span id="cb1-52">})</span></code></pre></div></div>
 <div class="cell-output cell-output-display">
 <div>
 <div id="ojs-cell-1-1" data-nodetype="declaration">
@@ -230,12 +251,12 @@ font-style: inherit;">2</span>)</span>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="55" data-source-offset="-0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 54;"><span id="cb2-55">N <span class="op" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="57" data-source-offset="-0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 56;"><span id="cb2-57">N <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1000</span></span>
-<span id="cb2-56">nTrue <span class="op" style="color: #5E5E5E;
+<span id="cb2-58">nTrue <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="bu" style="color: null;
 background-color: null;
@@ -246,12 +267,12 @@ background-color: null;
 font-style: inherit;">round</span>(N <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">*</span> prior)</span>
-<span id="cb2-57">nNull <span class="op" style="color: #5E5E5E;
+<span id="cb2-59">nNull <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> N <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">-</span> nTrue</span>
-<span id="cb2-58">TP <span class="op" style="color: #5E5E5E;
+<span id="cb2-60">TP <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="bu" style="color: null;
 background-color: null;
@@ -262,7 +283,7 @@ background-color: null;
 font-style: inherit;">round</span>(nTrue <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">*</span> power)</span>
-<span id="cb2-59">FP <span class="op" style="color: #5E5E5E;
+<span id="cb2-61">FP <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="bu" style="color: null;
 background-color: null;
@@ -273,34 +294,34 @@ background-color: null;
 font-style: inherit;">round</span>(nNull <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">*</span> alpha)</span>
-<span id="cb2-60">FN <span class="op" style="color: #5E5E5E;
+<span id="cb2-62">FN <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> nTrue <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">-</span> TP</span>
-<span id="cb2-61">TN <span class="op" style="color: #5E5E5E;
+<span id="cb2-63">TN <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> nNull <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">-</span> FP</span>
-<span id="cb2-62">sig <span class="op" style="color: #5E5E5E;
+<span id="cb2-64">sig <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> TP <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> FP</span>
-<span id="cb2-63">ppv <span class="op" style="color: #5E5E5E;
+<span id="cb2-65">ppv <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> TP <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">/</span> sig</span>
-<span id="cb2-64"></span>
-<span id="cb2-65"><span class="co" style="color: #5E5E5E;
+<span id="cb2-66"></span>
+<span id="cb2-67"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">// 找最接近的「每d個有n個」，d不超過10</span></span>
-<span id="cb2-66">frac <span class="op" style="color: #5E5E5E;
+<span id="cb2-68">frac <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> {</span>
-<span id="cb2-67">  <span class="kw" style="color: #003B4F;
+<span id="cb2-69">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">let</span> best <span class="op" style="color: #5E5E5E;
@@ -331,7 +352,7 @@ font-weight: bold;
 font-style: inherit;">Infinity</span>}<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb2-68">  <span class="cf" style="color: #003B4F;
+<span id="cb2-70">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">for</span> (<span class="kw" style="color: #003B4F;
@@ -352,7 +373,7 @@ background-color: null;
 font-style: inherit;">;</span> d<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">++</span>) {</span>
-<span id="cb2-69">    <span class="kw" style="color: #003B4F;
+<span id="cb2-71">    <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> n <span class="op" style="color: #5E5E5E;
@@ -368,7 +389,7 @@ background-color: null;
 font-style: inherit;">*</span> d)<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb2-70">    <span class="kw" style="color: #003B4F;
+<span id="cb2-72">    <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> err <span class="op" style="color: #5E5E5E;
@@ -386,7 +407,7 @@ background-color: null;
 font-style: inherit;">-</span> ppv)<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb2-71">    <span class="cf" style="color: #003B4F;
+<span id="cb2-73">    <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">if</span> (err <span class="op" style="color: #5E5E5E;
@@ -408,54 +429,54 @@ background-color: null;
 font-style: inherit;">,</span> err}<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb2-72">  }</span>
-<span id="cb2-73">  <span class="cf" style="color: #003B4F;
+<span id="cb2-74">  }</span>
+<span id="cb2-75">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">return</span> best<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb2-74">}</span>
-<span id="cb2-75"></span>
-<span id="cb2-76"><span class="fu" style="color: #4758AB;
+<span id="cb2-76">}</span>
+<span id="cb2-77"></span>
+<span id="cb2-78"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">html</span><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">`&lt;table class="table ppv-table"&gt;</span></span>
-<span id="cb2-77"><span class="vs" style="color: #20794D;
-background-color: null;
-font-style: inherit;">  &lt;thead&gt;</span></span>
-<span id="cb2-78"><span class="vs" style="color: #20794D;
-background-color: null;
-font-style: inherit;">    &lt;tr&gt;</span></span>
 <span id="cb2-79"><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">      &lt;th&gt;實驗結果&lt;/th&gt;</span></span>
+font-style: inherit;">  &lt;thead&gt;</span></span>
 <span id="cb2-80"><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">      &lt;th&gt;H0 為真&lt;br&gt;（治療無效）&lt;/th&gt;</span></span>
+font-style: inherit;">    &lt;tr&gt;</span></span>
 <span id="cb2-81"><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">      &lt;th&gt;H0 為假&lt;br&gt;（治療有效）&lt;/th&gt;</span></span>
+font-style: inherit;">      &lt;th&gt;實驗結果&lt;/th&gt;</span></span>
 <span id="cb2-82"><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">      &lt;th&gt;總計&lt;/th&gt;</span></span>
+font-style: inherit;">      &lt;th&gt;H0 為真&lt;br&gt;（治療無效）&lt;/th&gt;</span></span>
 <span id="cb2-83"><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">    &lt;/tr&gt;</span></span>
+font-style: inherit;">      &lt;th&gt;H0 為假&lt;br&gt;（治療有效）&lt;/th&gt;</span></span>
 <span id="cb2-84"><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">  &lt;/thead&gt;</span></span>
+font-style: inherit;">      &lt;th&gt;總計&lt;/th&gt;</span></span>
 <span id="cb2-85"><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">  &lt;tbody&gt;</span></span>
+font-style: inherit;">    &lt;/tr&gt;</span></span>
 <span id="cb2-86"><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">    &lt;tr&gt;</span></span>
+font-style: inherit;">  &lt;/thead&gt;</span></span>
 <span id="cb2-87"><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">      &lt;td&gt;不拒絕 H0&lt;/td&gt;</span></span>
+font-style: inherit;">  &lt;tbody&gt;</span></span>
 <span id="cb2-88"><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">    &lt;tr&gt;</span></span>
+<span id="cb2-89"><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">      &lt;td&gt;不拒絕 H0&lt;/td&gt;</span></span>
+<span id="cb2-90"><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">      &lt;td&gt;</span><span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -478,16 +499,16 @@ background-color: null;
 font-style: inherit;">}</span><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">&lt;/td&gt;</span></span>
-<span id="cb2-89"><span class="vs" style="color: #20794D;
-background-color: null;
-font-style: inherit;">    &lt;/tr&gt;</span></span>
-<span id="cb2-90"><span class="vs" style="color: #20794D;
-background-color: null;
-font-style: inherit;">    &lt;tr&gt;</span></span>
 <span id="cb2-91"><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">      &lt;td&gt;拒絕 H0（p值顯著）&lt;/td&gt;</span></span>
+font-style: inherit;">    &lt;/tr&gt;</span></span>
 <span id="cb2-92"><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">    &lt;tr&gt;</span></span>
+<span id="cb2-93"><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">      &lt;td&gt;拒絕 H0（p值顯著）&lt;/td&gt;</span></span>
+<span id="cb2-94"><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">      &lt;td class="fp"&gt;</span><span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -508,16 +529,16 @@ background-color: null;
 font-style: inherit;">}</span><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">&lt;/b&gt;&lt;/td&gt;</span></span>
-<span id="cb2-93"><span class="vs" style="color: #20794D;
-background-color: null;
-font-style: inherit;">    &lt;/tr&gt;</span></span>
-<span id="cb2-94"><span class="vs" style="color: #20794D;
-background-color: null;
-font-style: inherit;">    &lt;tr&gt;</span></span>
 <span id="cb2-95"><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">      &lt;td&gt;總計&lt;/td&gt;</span></span>
+font-style: inherit;">    &lt;/tr&gt;</span></span>
 <span id="cb2-96"><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">    &lt;tr&gt;</span></span>
+<span id="cb2-97"><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">      &lt;td&gt;總計&lt;/td&gt;</span></span>
+<span id="cb2-98"><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">      &lt;td&gt;</span><span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -538,16 +559,16 @@ background-color: null;
 font-style: inherit;">}</span><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">&lt;/td&gt;</span></span>
-<span id="cb2-97"><span class="vs" style="color: #20794D;
-background-color: null;
-font-style: inherit;">    &lt;/tr&gt;</span></span>
-<span id="cb2-98"><span class="vs" style="color: #20794D;
-background-color: null;
-font-style: inherit;">  &lt;/tbody&gt;</span></span>
 <span id="cb2-99"><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">&lt;/table&gt;</span></span>
+font-style: inherit;">    &lt;/tr&gt;</span></span>
 <span id="cb2-100"><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">  &lt;/tbody&gt;</span></span>
+<span id="cb2-101"><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">&lt;/table&gt;</span></span>
+<span id="cb2-102"><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">&lt;p class="ppv-summary"&gt;顯著的p值中，大約每 &lt;b&gt;</span><span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -685,7 +706,7 @@ font-style: inherit;">%）。&lt;/p&gt;`</span></span></code></pre></div></div>
  ]]></description>
   <category>p-value series</category>
   <category>中文</category>
-  <guid>https://your-website-url.example.com/posts/zh-p-value/</guid>
+  <guid>https://your-website-url.example.com/posts/zh-p-value-def/</guid>
   <pubDate>Tue, 15 Dec 2026 08:00:00 GMT</pubDate>
 </item>
 </channel>

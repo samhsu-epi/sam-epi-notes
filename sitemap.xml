@@ -2,15 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://your-website-url.example.com/about.html</loc>
-    <lastmod>2026-12-15T22:29:35.714Z</lastmod>
+    <lastmod>2026-12-15T22:49:51.807Z</lastmod>
   </url>
   <url>
-    <loc>https://your-website-url.example.com/posts/zh-p-value/index.html</loc>
-    <lastmod>2026-12-15T22:29:35.717Z</lastmod>
+    <loc>https://your-website-url.example.com/posts/zh-p-value-def/index.html</loc>
+    <lastmod>2026-12-15T23:13:12.260Z</lastmod>
   </url>
   <url>
     <loc>https://your-website-url.example.com/map.html</loc>
     <lastmod>2026-12-15T22:29:35.716Z</lastmod>
+  </url>
+  <url>
+    <loc>https://your-website-url.example.com/posts/zh-p-value-flowchart/index.html</loc>
+    <lastmod>2026-12-15T23:02:03.513Z</lastmod>
   </url>
   <url>
     <loc>https://your-website-url.example.com/index.html</loc>
