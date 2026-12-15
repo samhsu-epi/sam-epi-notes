@@ -1,0 +1,45 @@
+/* css styles */
+
+/* ===== 黑底互動區 ===== */
+.dark-panel {
+  background: #1e1e1e;
+  color: #eee;
+  padding: 1.5em;
+  border-radius: 8px;
+  margin: 1.5em 0;
+}
+
+/* 滑桿與輸入框 */
+.dark-panel label { color: #eee; }
+.dark-panel input[type="number"] {
+  background: #2b2b2b;
+  color: #eee;
+  border: 1px solid #555;
+}
+.dark-panel input[type="range"] { accent-color: #4a90e2; }
+
+/* 表格 */
+.dark-panel .ppv-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #eee;
+  color: #eee;
+  margin-top: 1em;
+}
+.dark-panel .ppv-table th,
+.dark-panel .ppv-table td {
+  border-color: #444 !important;
+  text-align: center;
+  vertical-align: middle;
+}
+.dark-panel .ppv-table th:first-child,
+.dark-panel .ppv-table td:first-child { text-align: left; }
+
+/* 顏色：黑底上用亮一點的紅綠 */
+.dark-panel .fp { color: #ff6b6b; font-weight: bold; }
+.dark-panel .tp { color: #6bcb77; font-weight: bold; }
+
+/* 結論句 */
+.dark-panel .ppv-summary {
+  font-size: 1.3em;
+  margin: 1em 0 0;
+}
