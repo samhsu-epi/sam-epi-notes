@@ -1,0 +1,9 @@
+---
+title: "p-value：判別流程"
+date: "2026-12-16"
+author:
+  - name: Sam Hsu
+  - name: 王小明
+    affiliation: "審稿"
+categories: [p-value series, 中文]
+---
