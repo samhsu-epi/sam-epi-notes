@@ -34,6 +34,17 @@
 .dark-panel .ppv-table th:first-child,
 .dark-panel .ppv-table td:first-child { text-align: left; }
 
+/* 表頭：蓋掉主題的白底 */
+.dark-panel .ppv-table thead,
+.dark-panel .ppv-table thead tr,
+.dark-panel .ppv-table thead th {
+  background: transparent !important;
+  color: #eee !important;
+}
+.dark-panel .ppv-table thead th {
+  border-bottom: 2px solid #666 !important;
+}
+
 /* 顏色：黑底上用亮一點的紅綠 */
 .dark-panel .fp { color: #ff6b6b; font-weight: bold; }
 .dark-panel .tp { color: #6bcb77; font-weight: bold; }
