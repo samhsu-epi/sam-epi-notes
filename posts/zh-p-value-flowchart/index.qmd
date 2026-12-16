@@ -6,5 +6,28 @@ author:
   - name: 
     affiliation: "審稿"
 categories: [p-value series, 中文]
+bibliography: references.bib
+csl: ama.csl
+nocite: |
+  @*
+lang: zh-TW
 draft: true
 ---
+
+
+
+
+
+
+
+
+
+
+## 參考文獻
+
+::: {#refs}
+:::
+
+::: {.post-nav}
+...
+:::
