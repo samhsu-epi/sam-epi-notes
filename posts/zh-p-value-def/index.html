@@ -246,23 +246,23 @@ div.csl-indent {
 </section>
 <section id="p-value的陽性預測值" class="level3">
 <h3 class="anchored" data-anchor-id="p-value的陽性預測值">P-value的陽性預測值</h3>
-<p>先不討論這個有歷史淵源的切點α = 0.05是如何得到的，假定一個合理的情形：1000個臨床試驗中有10%是真的有差的 (H1 is true)，而大部分試驗因為收案人數過少，檢定力 (power，真的有差的情形下檢定也有差的機率) 都只能達到50%，而顯著的切點沿用0.05 (α，沒有差的情形下檢定出有差的犯錯機率)，那在p &lt; 0.05的試驗中，有多少比例是真的有差的呢？100個真的有差的試驗中，有100 × 50% = 50個會顯著；900個沒差的試驗中，也會有900 × 5% = 45個因為犯錯而顯著<span class="citation" data-cites="sterne2001"><sup><a href="#ref-sterne2001" role="doc-biblioref">2</a>, table 2</sup></span>。我們可以得到95個p &lt; 0.05，但只有50個是真的有差的，意即每2個只有1個是真的，看起來說服力瞬間降低很多，對吧？如果我們將切點改到0.01，900 × 1% = 9個偽陽性，則大約每7個有6個是真的 (50/59)。</p>
-<p>這其實就跟開頭的CRP是同一件事：檢定力就像敏感度，α就像偽陽性率 (1 − 特異度)，而真的有差的試驗比例就像疾病的盛行率 (事前機率)，我們剛剛算的正是p-value的陽性預測值 (positive predictive value, PPV)。就像CRP升高不代表一定是細菌感染，<strong><em>p &lt; 0.05也不代表一定真的有差，也因此我們不該把p-value當成唯一指標</em></strong>。</p>
+<p>先不討論 α = 0.05 這個有歷史淵源的切點是怎麼來的，我們先看一個情境：投資顧問巴逆逆自創了一個選股指標，你付費加入了她的群組。假設 1000 支台股中，之後真的會漲的有 100 支。她的指標能抓出其中 50% 會漲的股票（power，真的有差的情形下檢定也有差的機率），但不會漲的股票也有 5% 會被誤判成會漲（α，沒有差的情形下檢定出有差的犯錯機率）。</p>
+<p>100 支會漲的股票中，有 100 × 50% = 50 支被她選中；900 支不會漲的股票中，也有 900 × 5% = 45 支因為誤判被選中。她總共報出 95 支明牌，真的會漲的只有 50 支。也就是說，跟著她買明牌，每 100 支大約只有 53 支會漲，跟擲硬幣差不多。</p>
+<p>這個情境裡有幾個變數，大家可以拉動下方的滑桿看看變化：</p>
 <div class="dark-panel">
-<p>拉動下面的滑桿，看看答案如何改變。</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="43" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 42;"><span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>viewof prior <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.01</span><span class="op">,</span> <span class="fl">0.5</span>]<span class="op">,</span> {</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="dt">value</span><span class="op">:</span> <span class="fl">0.1</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"真正有效的比例 (H1)"</span><span class="op">,</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> x <span class="kw">=&gt;</span> x<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>viewof alpha <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.001</span><span class="op">,</span> <span class="fl">0.1</span>]<span class="op">,</span> {</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  <span class="dt">value</span><span class="op">:</span> <span class="fl">0.05</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.001</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"顯著水準 α"</span><span class="op">,</span></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> x <span class="kw">=&gt;</span> x<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>viewof power <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.10</span><span class="op">,</span> <span class="fl">0.99</span>]<span class="op">,</span> {</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  <span class="dt">value</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"檢定力 (power)"</span><span class="op">,</span></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> x <span class="kw">=&gt;</span> x<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="44" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 43;"><span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>viewof prior <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.01</span><span class="op">,</span> <span class="fl">0.5</span>]<span class="op">,</span> {</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="dt">value</span><span class="op">:</span> <span class="fl">0.1</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"真正有效的比例 (H1)"</span><span class="op">,</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> x <span class="kw">=&gt;</span> x<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>viewof alpha <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.001</span><span class="op">,</span> <span class="fl">0.1</span>]<span class="op">,</span> {</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="dt">value</span><span class="op">:</span> <span class="fl">0.05</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.001</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"顯著水準 α"</span><span class="op">,</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> x <span class="kw">=&gt;</span> x<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>viewof power <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.10</span><span class="op">,</span> <span class="fl">0.99</span>]<span class="op">,</span> {</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  <span class="dt">value</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"檢定力 (power)"</span><span class="op">,</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> x <span class="kw">=&gt;</span> x<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <div id="ojs-cell-1-1" data-nodetype="declaration">
@@ -286,52 +286,52 @@ div.csl-indent {
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="59" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 58;"><span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">1000</span></span>
-<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>nTrue <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(N <span class="op">*</span> prior)</span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>nNull <span class="op">=</span> N <span class="op">-</span> nTrue</span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>TP <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(nTrue <span class="op">*</span> power)</span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>FP <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(nNull <span class="op">*</span> alpha)</span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>FN <span class="op">=</span> nTrue <span class="op">-</span> TP</span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>TN <span class="op">=</span> nNull <span class="op">-</span> FP</span>
-<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>sig <span class="op">=</span> TP <span class="op">+</span> FP</span>
-<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>ppv <span class="op">=</span> TP <span class="op">/</span> sig</span>
-<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="co">// 找最接近的「每d個有n個」，d不超過10</span></span>
-<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>frac <span class="op">=</span> {</span>
-<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> best <span class="op">=</span> {<span class="dt">d</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">n</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">err</span><span class="op">:</span> <span class="kw">Infinity</span>}<span class="op">;</span></span>
-<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> d <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> d <span class="op">&lt;=</span> <span class="dv">10</span><span class="op">;</span> d<span class="op">++</span>) {</span>
-<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> n <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(ppv <span class="op">*</span> d)<span class="op">;</span></span>
-<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> err <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(n <span class="op">/</span> d <span class="op">-</span> ppv)<span class="op">;</span></span>
-<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (err <span class="op">&lt;</span> best<span class="op">.</span><span class="at">err</span> <span class="op">-</span> <span class="fl">1e-9</span>) best <span class="op">=</span> {d<span class="op">,</span> n<span class="op">,</span> err}<span class="op">;</span></span>
-<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> best<span class="op">;</span></span>
-<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;table class="table ppv-table"&gt;</span></span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;thead&gt;</span></span>
-<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;tr&gt;</span></span>
-<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;th&gt;實驗結果&lt;/th&gt;</span></span>
-<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;th&gt;H0 為真&lt;br&gt;（治療無效）&lt;/th&gt;</span></span>
-<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;th&gt;H0 為假&lt;br&gt;（治療有效）&lt;/th&gt;</span></span>
-<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;th&gt;總計&lt;/th&gt;</span></span>
-<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/tr&gt;</span></span>
-<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/thead&gt;</span></span>
-<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;tbody&gt;</span></span>
-<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;tr&gt;</span></span>
-<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;td&gt;不拒絕 H0&lt;/td&gt;</span></span>
-<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;td&gt;</span><span class="sc">${</span>TN<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>FN<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>TN <span class="op">+</span> FN<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/tr&gt;</span></span>
-<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;tr&gt;</span></span>
-<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;td&gt;拒絕 H0（p值顯著）&lt;/td&gt;</span></span>
-<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;td class="fp"&gt;</span><span class="sc">${</span>FP<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td class="tp"&gt;</span><span class="sc">${</span>TP<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;&lt;b&gt;</span><span class="sc">${</span>sig<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/td&gt;</span></span>
-<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/tr&gt;</span></span>
-<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;tr&gt;</span></span>
-<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;td&gt;總計&lt;/td&gt;</span></span>
-<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;td&gt;</span><span class="sc">${</span>nNull<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>nTrue<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>N<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/tr&gt;</span></span>
-<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/tbody&gt;</span></span>
-<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/table&gt;</span></span>
-<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;p class="ppv-summary"&gt;顯著的p值中，大約每 &lt;b&gt;</span><span class="sc">${</span>frac<span class="op">.</span><span class="at">d</span><span class="sc">}</span><span class="vs">&lt;/b&gt; 個有 &lt;b class="tp"&gt;</span><span class="sc">${</span>frac<span class="op">.</span><span class="at">n</span><span class="sc">}</span><span class="vs">&lt;/b&gt; 個是真的（</span><span class="sc">${</span>TP<span class="sc">}</span><span class="vs">/</span><span class="sc">${</span>sig<span class="sc">}</span><span class="vs">，</span><span class="sc">${</span>(ppv <span class="op">*</span> <span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%）。&lt;/p&gt;`</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="60" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 59;"><span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">1000</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>nTrue <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(N <span class="op">*</span> prior)</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>nNull <span class="op">=</span> N <span class="op">-</span> nTrue</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>TP <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(nTrue <span class="op">*</span> power)</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>FP <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(nNull <span class="op">*</span> alpha)</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>FN <span class="op">=</span> nTrue <span class="op">-</span> TP</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>TN <span class="op">=</span> nNull <span class="op">-</span> FP</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>sig <span class="op">=</span> TP <span class="op">+</span> FP</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>ppv <span class="op">=</span> TP <span class="op">/</span> sig</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="co">// 找最接近的「每d個有n個」，d不超過10</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>frac <span class="op">=</span> {</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> best <span class="op">=</span> {<span class="dt">d</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">n</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">err</span><span class="op">:</span> <span class="kw">Infinity</span>}<span class="op">;</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> d <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> d <span class="op">&lt;=</span> <span class="dv">10</span><span class="op">;</span> d<span class="op">++</span>) {</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> n <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(ppv <span class="op">*</span> d)<span class="op">;</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> err <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(n <span class="op">/</span> d <span class="op">-</span> ppv)<span class="op">;</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (err <span class="op">&lt;</span> best<span class="op">.</span><span class="at">err</span> <span class="op">-</span> <span class="fl">1e-9</span>) best <span class="op">=</span> {d<span class="op">,</span> n<span class="op">,</span> err}<span class="op">;</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> best<span class="op">;</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;table class="table ppv-table"&gt;</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;thead&gt;</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;tr&gt;</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;th&gt;實驗結果&lt;/th&gt;</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;th&gt;H0 為真&lt;br&gt;（治療無效）&lt;/th&gt;</span></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;th&gt;H0 為假&lt;br&gt;（治療有效）&lt;/th&gt;</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;th&gt;總計&lt;/th&gt;</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/tr&gt;</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/thead&gt;</span></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;tbody&gt;</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;tr&gt;</span></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;td&gt;不拒絕 H0&lt;/td&gt;</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;td&gt;</span><span class="sc">${</span>TN<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>FN<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>TN <span class="op">+</span> FN<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/tr&gt;</span></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;tr&gt;</span></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;td&gt;拒絕 H0（p值顯著）&lt;/td&gt;</span></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;td class="fp"&gt;</span><span class="sc">${</span>FP<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td class="tp"&gt;</span><span class="sc">${</span>TP<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;&lt;b&gt;</span><span class="sc">${</span>sig<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/td&gt;</span></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/tr&gt;</span></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;tr&gt;</span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;td&gt;總計&lt;/td&gt;</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;td&gt;</span><span class="sc">${</span>nNull<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>nTrue<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>N<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/tr&gt;</span></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/tbody&gt;</span></span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/table&gt;</span></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;p class="ppv-summary"&gt;顯著的p值中，大約每 &lt;b&gt;</span><span class="sc">${</span>frac<span class="op">.</span><span class="at">d</span><span class="sc">}</span><span class="vs">&lt;/b&gt; 個有 &lt;b class="tp"&gt;</span><span class="sc">${</span>frac<span class="op">.</span><span class="at">n</span><span class="sc">}</span><span class="vs">&lt;/b&gt; 個是真的（</span><span class="sc">${</span>TP<span class="sc">}</span><span class="vs">/</span><span class="sc">${</span>sig<span class="sc">}</span><span class="vs">，</span><span class="sc">${</span>(ppv <span class="op">*</span> <span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%）。&lt;/p&gt;`</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <div id="ojs-cell-2-1" data-nodetype="declaration">
@@ -411,6 +411,12 @@ div.csl-indent {
 </div>
 </div>
 </div>
+<ol type="1">
+<li><strong><em>更嚴格的切點</em></strong>(即 p 值常用的顯著切點 α)：切點越嚴格，不會漲的股票被誤判成會漲的就越少。例如把切點改成 0.01，900 × 1% = 9 支被誤判，買 100 支明牌約會中 85 支。</li>
+<li><strong><em>提高檢定力</em></strong>：讓巴逆逆更認真地通靈，抓出 80% 會漲的股票，買 100 支明牌約會中 64 支。</li>
+<li><strong><em>真實世界中會漲的比例</em></strong>：假如現在是台股大牛市，1000 支股票裡有 800 支會漲，她會選中 800 × 50% = 400 支會漲的股票。即使錯誤率放寬到 10%，200 支不會漲的股票中也只有 200 × 10% = 20 支被誤判，買 100 支明牌約會中 95 支。</li>
+</ol>
+<p>同樣的道理，假如 1000 個臨床試驗中有 10% 是真的有差（H1 is true），而多數試驗因為收案人數太少，檢定力只有 50%。在常用的顯著切點 0.05 下，95 個 p &lt; 0.05 的試驗中只有約 50 個是真的有差<span class="citation" data-cites="sterne2001"><sup><a href="#ref-sterne2001" role="doc-biblioref">2</a>, table 2</sup></span>，也就是大約每 2 個只有 1 個是真的。這樣看來，p &lt; 0.05 好像沒那麼有說服力了，對吧？</p>
 </section>
 </section>
 <section id="參考文獻" class="level2">
