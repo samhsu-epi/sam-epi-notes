@@ -6,6 +6,10 @@ author:
     affiliation: "審稿"
 date: "2026-12-15"
 categories: [p-value series, 中文]
+bibliography: references.bib
+csl: ama.csl
+nocite: |
+  @*
 lang: zh-TW
 ---
 
@@ -101,4 +105,13 @@ html`<table class="table ppv-table">
 </table>
 <p class="ppv-summary">顯著的p值中，大約每 <b>${frac.d}</b> 個有 <b class="tp">${frac.n}</b> 個是真的（${TP}/${sig}，${(ppv * 100).toFixed(1)}%）。</p>`
 ```
+:::
+
+## 參考文獻
+
+::: {#refs}
+:::
+
+::: {.post-nav}
+...
 :::
