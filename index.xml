@@ -6,15 +6,1215 @@
       version="2.0">
 <channel>
 <title>Sam&#39;s EPI Notes</title>
-<link>https://your-website-url.example.com/</link>
-<atom:link href="https://your-website-url.example.com/index.xml" rel="self" type="application/rss+xml"/>
+<link>https://samhsu-epi.github.io/sam-epi-notes/</link>
+<atom:link href="https://samhsu-epi.github.io/sam-epi-notes/index.xml" rel="self" type="application/rss+xml"/>
 <description>Notes on epidemiology: core concepts, study designs, and paper commentary</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Tue, 15 Dec 2026 08:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 08:00:00 GMT</lastBuildDate>
+<item>
+  <title>p-value：判別流程</title>
+  <dc:creator>Sam Hsu</dc:creator>
+  <link>https://samhsu-epi.github.io/sam-epi-notes/posts/zh-p-value-flowchart/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<section id="前言" class="level2">
+<h2 class="anchored" data-anchor-id="前言">前言</h2>
+<p>在討論假說檢定的結果（p-value）時，我們心中要先有兩個概念：</p>
+<ol type="1">
+<li>假說檢定的前提是實驗設計沒有錯誤。如果研究中存在嚴重的偏差（bias），即使結果顯著，也不代表真實。</li>
+<li>用假說檢定證明有關聯（association），不代表證明了因果關係（causality），後者需要在嚴謹的研究設計下才能成立。</li>
+</ol>
+<p>在認知這些限制的情形下，我們可以跟著以下流程圖判讀：</p>
+<style>
+.fc-wrap {
+  --fc-bg: #f7f7f9; --fc-node: #ffffff; --fc-border: #c9ccd3; --fc-text: #333;
+  --fc-muted: #777; --fc-accent: #2c6fbb; --fc-accent-bg: #e8f0fa;
+  --fc-sig: #2e8b57; --fc-nonsig: #c0392b; --fc-warn: #c58b1a; --fc-end-bg: #eef0f3;
+  --fc-g1: 5.5em; --fc-g2: 4.2em;
+  background: var(--fc-bg);
+  border-radius: 8px;
+  padding: 1.2em 1em 1.5em;
+  margin: 1.5em 0;
+  color: var(--fc-text);
+  font-size: 0.95em;
+}
+/* ===== 配色主題：data-theme ===== */
+.fc-wrap[data-theme="dark"] {
+  --fc-bg: #1e1e1e; --fc-node: #2a2a2a; --fc-border: #444; --fc-text: #eee;
+  --fc-muted: #aaa; --fc-accent: #5aa0f2; --fc-accent-bg: #23364d;
+  --fc-sig: #6bcb77; --fc-nonsig: #ff6b6b; --fc-warn: #f0b449; --fc-end-bg: #333;
+}
+.fc-wrap[data-theme="warm"] {
+  --fc-bg: #faf6ef; --fc-node: #fffdf8; --fc-border: #d9cfbf; --fc-text: #3b3a36;
+  --fc-muted: #8a8172; --fc-accent: #b5532c; --fc-accent-bg: #f6e6dc;
+  --fc-sig: #5b7f3a; --fc-nonsig: #b03a2e; --fc-warn: #c08a1e; --fc-end-bg: #f1ebe0;
+}
+.fc-wrap[data-theme="mono"] {
+  --fc-bg: #ffffff; --fc-node: #ffffff; --fc-border: #222; --fc-text: #111;
+  --fc-muted: #666; --fc-accent: #111; --fc-accent-bg: #f0f0f0;
+  --fc-sig: #1f7a6d; --fc-nonsig: #b5532c; --fc-warn: #a07a10; --fc-end-bg: #f3f3f3;
+  border: 1px solid #ddd;
+}
+.fc-wrap[data-theme="teal"] {
+  --fc-bg: #f1f8f7; --fc-node: #ffffff; --fc-border: #b9d8d4; --fc-text: #22333b;
+  --fc-muted: #6b7f86; --fc-accent: #127c75; --fc-accent-bg: #dff1ee;
+  --fc-sig: #2a9d8f; --fc-nonsig: #e76f51; --fc-warn: #d4a017; --fc-end-bg: #e6f0ef;
+}
+/* ===== 字體：data-font（不加則沿用網站字體）===== */
+.fc-wrap[data-font="sans"]  { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+.fc-wrap[data-font="serif"] { font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; }
+.fc-wrap[data-font="round"] { font-family: "Yuanti TC", "Arial Rounded MT Bold", "PingFang TC", sans-serif; }
+
+.fc-heading { text-align: center; font-weight: 700; font-size: 1.15em; margin: 0 0 0.6em; color: var(--fc-accent); }
+.fc-bar {
+  display: flex; justify-content: flex-end; align-items: center;
+  flex-wrap: wrap; gap: 0.5em; margin-bottom: 1em;
+}
+.fc-hint { color: var(--fc-muted); font-size: 0.78em; margin: -0.3em 0 0.6em; text-align: center; }
+.fc-toggle { font-size: 0.9em; cursor: pointer; user-select: none; display: flex; align-items: center; gap: 0.4em; }
+.fc-toggle input { accent-color: var(--fc-accent); cursor: pointer; }
+
+/* ===== 樹狀圖版面（12 欄格線）===== */
+.fc-tree {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: auto var(--fc-g1) auto var(--fc-g2) auto var(--fc-g2) auto var(--fc-g2) auto;
+  max-width: 58em;
+  margin: 0 auto;
+}
+.fc-tree > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.fc-tree path.fc-conn { fill: none; stroke: var(--fc-muted); stroke-width: 2; stroke-linejoin: miter; }
+.fc-tree marker path { fill: var(--fc-muted); }
+.fc-tree path.fc-halo { fill: none; stroke: var(--fc-bg); stroke-width: 8; }
+.fc-tree path.fc-conn.sig { stroke: var(--fc-sig); }
+.fc-tree path.fc-conn.nonsig { stroke: var(--fc-nonsig); }
+.fc-tree #fc-head-sig path { fill: var(--fc-sig); }
+.fc-tree #fc-head-nonsig path { fill: var(--fc-nonsig); }
+.fc-cell { display: flex; justify-content: center; align-items: flex-start; padding: 0 0.35em; position: relative; z-index: 1; }
+
+.fc-node {
+  background: var(--fc-node);
+  border: 1.5px solid var(--fc-border);
+  border-radius: 8px;
+  padding: 0.6em 0.8em;
+  width: 100%;
+  max-width: 16em;
+  text-align: center;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  line-height: 1.45;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.fc-node:hover { border-color: var(--fc-accent); transform: translateY(-1px); }
+.fc-node.fc-static { cursor: default; }
+.fc-node.fc-static:hover { border-color: var(--fc-border); transform: none; }
+.fc-node.sig { border-left: 5px solid var(--fc-sig); }
+.fc-node.nonsig { border-left: 5px solid var(--fc-nonsig); }
+/* 結局方塊 */
+.fc-node.fc-end { background: var(--fc-end-bg); border-style: dashed; }
+.fc-node.fc-end.o-none   { border-left: 5px solid var(--fc-muted); }
+.fc-node.fc-end.o-weak   { border-left: 5px solid var(--fc-warn); }
+.fc-node.fc-end.o-strong { border-left: 5px solid var(--fc-sig); }
+.fc-node.active { border-color: var(--fc-accent); background: var(--fc-accent-bg); }
+.fc-node.active .fc-t { font-weight: 700; }
+.fc-t { display: block; }
+.fc-k { display: none; font-size: 0.8em; color: var(--fc-muted); margin-top: 0.25em; line-height: 1.4; font-weight: normal; }
+
+/* 箭頭旁的標籤 */
+.fc-lbl, .fc-elbl { position: absolute; z-index: 2; }
+.fc-lbl {
+  background: none; border: none; padding: 0.15em 0.3em;
+  font: inherit; font-size: 0.92em; font-weight: 600; line-height: 1.35;
+  cursor: pointer; border-radius: 4px; max-width: calc(25% - 10px);
+}
+.fc-lbl:hover .fc-t { text-decoration: underline; }
+.fc-lbl.sig { color: var(--fc-sig); text-align: right; }
+.fc-lbl.nonsig { color: var(--fc-nonsig); text-align: left; }
+.fc-lbl.active { background: var(--fc-accent-bg); }
+.fc-elbl { font-size: 0.8em; font-weight: 600; color: var(--fc-muted); white-space: nowrap; }
+.fc-qlbl { position: absolute; z-index: 2; font-size: 0.82em; font-weight: 700; color: var(--fc-nonsig); max-width: 23%; line-height: 1.35; }
+.fc-elbl.wrap { white-space: normal; max-width: 22%; line-height: 1.35; }
+
+/* 信賴區間示意圖 */
+.fc-ci { max-width: 34em; margin: 1.4em auto 0; }
+.fc-ci-cap { text-align: center; font-size: 0.78em; color: var(--fc-muted); margin: 0 0 0.4em; }
+.fc-ci-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.fc-ci-svg text { font-family: inherit; fill: var(--fc-text); }
+.fc-ci-svg .axis { stroke: var(--fc-muted); stroke-width: 1.2; }
+.fc-ci-svg .tick { fill: var(--fc-muted); font-size: 12px; }
+.fc-ci-svg .ref { stroke-width: 1.5; stroke-dasharray: 5 4; }
+.fc-ci-svg .ref-null { stroke: var(--fc-muted); }
+.fc-ci-svg .ref-mcid { stroke: var(--fc-accent); }
+.fc-ci-svg .ref-lbl { font-size: 12px; font-weight: 700; }
+.fc-ci-svg .zone { fill: var(--fc-accent-bg); opacity: 0.55; }
+.fc-ci-svg .bar line { stroke-width: 2.5; }
+.fc-ci-svg .bar .pt { stroke: none; }
+.fc-ci-svg .bar.sig line { stroke: var(--fc-sig); }
+.fc-ci-svg .bar.sig .pt { fill: var(--fc-sig); }
+.fc-ci-svg .bar.nonsig line { stroke: var(--fc-nonsig); }
+.fc-ci-svg .bar.nonsig .pt { fill: var(--fc-nonsig); }
+.fc-ci-svg .bar .num { font-size: 15px; font-weight: 700; }
+.fc-ci-svg .bar { transition: opacity .15s; cursor: pointer; }
+.fc-ci-svg.dim .bar { opacity: 0.25; }
+.fc-ci-svg.dim .bar.on { opacity: 1; }
+.fc-ci-svg .bar.on line { stroke-width: 5; }
+.fc-node.fc-hl { border-color: var(--fc-accent) !important; box-shadow: 0 0 0 3px var(--fc-accent-bg); }
+
+/* 說明面板 */
+.fc-panel {
+  margin: 1.5em auto 0;
+  max-width: 42em;
+  background: var(--fc-node);
+  border: 1.5px solid var(--fc-accent);
+  border-radius: 8px;
+  padding: 1em 1.3em 1.2em;
+}
+.fc-p-title { margin: 0; font-size: 1.1em; font-weight: 700; color: var(--fc-accent); }
+.fc-p-key {
+  margin: 0.3em 0 0.9em; padding-bottom: 0.6em;
+  font-size: 0.9em; font-weight: 600; color: var(--fc-muted);
+  border-bottom: 1.5px solid var(--fc-border);
+}
+.fc-p-desc { line-height: 1.75; }
+.fc-p-desc p { margin: 0 0 0.7em; }
+.fc-p-desc ul, .fc-p-desc ol { margin: 0.2em 0 0.9em; padding-left: 1.3em; }
+.fc-p-desc li { margin-bottom: 0.25em; }
+.fc-p-desc :last-child { margin-bottom: 0; }
+.fc-p-desc .fc-cite { color: var(--fc-accent); text-decoration: none; }
+.fc-p-desc .fc-cite:hover { text-decoration: underline; }
+.fc-p-desc .fc-more { margin-top: 1em; font-size: 0.92em; color: var(--fc-muted); }
+.fc-p-desc .fc-more a { color: var(--fc-accent); font-weight: 600; text-decoration: none; }
+.fc-p-desc .fc-more a:hover { text-decoration: underline; }
+.fc-p-desc .fc-quote {
+  margin: 0.5em 0 0.2em; padding: 0.2em 0 0.2em 0.9em;
+  border-left: 4px solid var(--fc-border);
+  font-weight: 700; font-style: italic; color: var(--fc-muted);
+  font-size: 1.05em; line-height: 1.6;
+}
+.fc-p-desc .fc-note { font-size: 0.85em; color: var(--fc-muted); line-height: 1.6; }
+.fc-p-desc .fc-todo { color: var(--fc-muted); font-style: italic; }
+.fc-p-desc .fc-formula { text-align: center; padding: 0.5em; margin: 0.4em 0 0.9em; background: var(--fc-bg); border-radius: 4px; font-weight: 600; }
+/* 可展開區塊 */
+.fc-p-desc .fc-acc {
+  border: 1px solid var(--fc-border); border-radius: 6px;
+  margin: 0.6em 0; background: var(--fc-bg);
+}
+.fc-p-desc .fc-acc > summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.55em 0.9em; font-weight: 700; color: var(--fc-accent);
+}
+.fc-p-desc .fc-acc > summary::-webkit-details-marker { display: none; }
+.fc-p-desc .fc-acc > summary::after { content: "＋"; font-weight: 400; }
+.fc-p-desc .fc-acc[open] > summary::after { content: "－"; }
+.fc-p-desc .fc-acc[open] > summary { border-bottom: 1px solid var(--fc-border); }
+.fc-acc-body { padding: 0.7em 0.9em 0.8em; }
+/* 內文表格 */
+.fc-p-desc details { margin: 0.3em 0 0.9em; }
+.fc-p-desc summary { cursor: pointer; font-weight: 600; color: var(--fc-accent); }
+.fc-tbl-wrap { overflow-x: auto; margin-top: 0.6em; }
+.fc-tbl { border-collapse: collapse; width: 100%; font-size: 0.82em; line-height: 1.4; }
+.fc-tbl caption { caption-side: top; text-align: left; color: var(--fc-muted); margin-bottom: 0.4em; }
+.fc-tbl th, .fc-tbl td { padding: 0.3em 0.5em; border-bottom: 1px solid var(--fc-border); text-align: left; vertical-align: top; }
+.fc-tbl thead th { border-bottom: 2px solid var(--fc-text); font-weight: 600; }
+.fc-tbl .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fc-tbl td.hl { background: var(--fc-accent-bg); font-weight: 600; }
+.fc-tbl td.fc-tbl-group { font-weight: 700; color: var(--fc-accent); background: var(--fc-bg); padding-top: 0.5em; }
+.fc-tbl-note { font-size: 0.78em; color: var(--fc-muted); margin: 0.4em 0 0; }
+
+/* Overview 模式 */
+.fc-wrap.overview { --fc-g1: 8em; }
+.fc-wrap.overview .fc-k { display: block; }
+.fc-wrap.overview .fc-panel { display: none; }
+
+@media (max-width: 600px) {
+  .fc-wrap { padding: 1em 0.5em 1.2em; }
+  .fc-cell { padding: 0 0.15em; }
+  .fc-node { padding: 0.45em 0.35em; font-size: 0.78em; }
+  .fc-lbl { font-size: 0.78em; }
+  .fc-elbl { font-size: 0.72em; }
+  .fc-qlbl { font-size: 0.72em; }
+}
+</style>
+
+<div class="fc-wrap" id="fc-appraisal" data-theme="warm" data-font="sans">
+  <p class="fc-heading">Decision tree when looking at p-value</p>
+  <p class="fc-hint">點選任一步驟，下方會顯示說明</p>
+  <div class="fc-bar">
+    <label class="fc-toggle"><input type="checkbox" class="fc-ov"> 顯示所有重點（overview）</label>
+  </div>
+
+  <div class="fc-tree">
+    
+
+    <!-- 第 1 層 -->
+    <div class="fc-cell" style="grid-row:1; grid-column:4 / 8;"><button class="fc-node" data-key="pval"></button></div>
+
+    <!-- 第 2 層 -->
+    <div class="fc-cell" style="grid-row:3; grid-column:1 / 6;"><button class="fc-node sig" data-key="sampleQ"></button></div>
+    <div class="fc-cell" style="grid-row:3; grid-column:6 / 11;"><button class="fc-node nonsig" data-key="power"></button></div>
+
+    <!-- 第 3 層 -->
+    <div class="fc-cell" style="grid-row:5; grid-column:1 / 5;"><button class="fc-node sig" data-key="chance"></button></div>
+
+    <!-- 第 4 層 -->
+    <div class="fc-cell" style="grid-row:7; grid-column:4 / 8;"><button class="fc-node sig" data-key="clinQ"></button></div>
+
+    <!-- 最下層：所有結論 -->
+    <div class="fc-cell" style="grid-row:9; grid-column:1 / 3;"><button class="fc-node fc-end fc-static" data-key="endChance"></button></div>
+    <div class="fc-cell" style="grid-row:9; grid-column:3 / 5;"><button class="fc-node fc-end o-none fc-static" data-key="out1"></button></div>
+    <div class="fc-cell" style="grid-row:9; grid-column:5 / 7;"><button class="fc-node fc-end o-weak fc-static" data-key="out2"></button></div>
+    <div class="fc-cell" style="grid-row:9; grid-column:7 / 9;"><button class="fc-node fc-end o-strong fc-static" data-key="out3"></button></div>
+    <div class="fc-cell" style="grid-row:9; grid-column:9 / 11;"><button class="fc-node fc-end fc-static" data-key="endNoDiff"></button></div>
+
+    <!-- 第一層分岔的可點選標籤 -->
+    <button class="fc-lbl sig" data-key="sigbr"></button>
+    <button class="fc-lbl nonsig" data-key="nonsigbr"></button>
+  </div>
+
+  <div class="fc-ci">
+    <p class="fc-ci-cap">示意圖：滑鼠移到（或點一下）上方的結論 ①–④，對應的 95% CI 會亮起來</p>
+    <svg class="fc-ci-svg" aria-label="四種結論對應的 95% 信賴區間示意圖"></svg>
+  </div>
+
+  <div class="fc-panel" aria-live="polite">
+    <p class="fc-p-title"></p>
+    <p class="fc-p-key"></p>
+    <div class="fc-p-desc"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // ===== 每個步驟：title 大標題 / key 小標題 / desc 內文（可用 HTML）=====
+  const powerNote = `<p>檢定力（power）是從「真的有差」的族群中檢驗出「有差」的能力，也就是正確拒絕 H0 的機率。結果不顯著時，才需要擔心是不是檢定力不足，以致沒能正確拒絕 H0。</p>`;
+  const todo = `<p class="fc-todo">（內容待補）</p>`;
+
+  const content = {
+    pval: {
+      title: "看到文獻中的 p-value",
+      key: "H0 成立時，得到一樣或更極端結果的機率",
+      desc: `<p>p-value 是在 H0 成立時，得到和觀察結果一樣或更極端的機率。它建立在研究設計和資料蒐集沒有明顯瑕疵的前提上，也不代表結果有多「重要」。</p>`
+    },
+    sigbr: {
+      title: "p < 0.05（顯著）",
+      key: "不用擔心檢定力不足，要擔心的是偽陽性。",
+      desc: powerNote
+    },
+    nonsigbr: {
+      title: "p ≥ 0.05（不顯著）",
+      key: "要檢視檢定力是否足夠。",
+      desc: powerNote
+    },
+    sampleQ: {
+      title: "這個 p-value 有助於鑑別隨機誤差嗎？",
+      key: "檢查樣本數（sample size）：大樣本研究不需看 p-value",
+      desc: `
+        <p>p-value 在計算時，會把抽樣造成的變異（標準誤，standard error，SE）列入考慮，也就是說，p-value 可以告訴我們「觀察到的差異有多容易單純由隨機波動造成」。但<strong>在大樣本的研究中（例如 population study、nationwide study），抽樣波動非常小，即使很小的差距也很容易達到顯著</strong><sup><a class="fc-cite" data-cite="sainani2012" href="#ref-sainani2012"></a></sup>。</p>
+        <p class="fc-formula">z = 兩組差異 ／ SE，　SE ∝ 1 ／ √N　⇒　z ∝ √N</p>
+        <p>樣本數越大，z 越大，p-value 就越小。在這類研究中，隨機誤差已經不是主要問題，p-value 幾乎一定很小，無法幫我們判斷這個差異是否重要，應直接看效果量和信賴區間。</p>
+        <details class="fc-acc">
+          <summary>不同樣本數下，達到顯著（P &lt; .05）所需的最小相關係數</summary>
+          <div class="fc-acc-body">
+          <div class="fc-tbl-wrap">
+            
+<table class="fc-tbl caption-top" data-quarto-postprocess="true" style="max-width:26em">
+<thead>
+<tr class="header">
+<th class="num" data-quarto-table-cell-role="th">Sample size</th>
+<th class="num" data-quarto-table-cell-role="th">Minimum correlation coefficient (P &lt; .05)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="num">10</td>
+<td class="num">.63</td>
+</tr>
+<tr class="even">
+<td class="num">100</td>
+<td class="num">.20</td>
+</tr>
+<tr class="odd">
+<td class="num">1,000</td>
+<td class="num">.06</td>
+</tr>
+<tr class="even">
+<td class="num">10,000</td>
+<td class="num">.02</td>
+</tr>
+<tr class="odd">
+<td class="num">100,000</td>
+<td class="num">.006</td>
+</tr>
+<tr class="even">
+<td class="num">1,000,000</td>
+<td class="num">.002</td>
+</tr>
+</tbody>
+</table>
+
+          </div>
+          <p class="fc-tbl-note">Adapted from Sainani (2012), Table 2. Calculated using the approximation r = 2 ／ √n.</p>
+          </div>
+        </details>
+        <details class="fc-acc">
+          <summary>Example</summary>
+          <div class="fc-acc-body">
+            <p>ARIC 研究分析咖啡攝取量與急性腎損傷的關係<sup><a class="fc-cite" data-cite="tommerdahl2022" href="#ref-tommerdahl2022"></a></sup>，共納入 14,207 人，依每天喝幾杯咖啡分成 5 組，每組約兩千到三千多人。</p>
+            <div class="fc-tbl-wrap">
+              
+<table class="fc-tbl caption-top" style="width:100%;" data-quarto-postprocess="true">
+<caption>Baseline characteristics by coffee consumption（節錄）</caption>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th class="num" data-quarto-table-cell-role="th">Never<br />
+(n = 3792)</th>
+<th class="num" data-quarto-table-cell-role="th">&lt;1 cup/d<br />
+(n = 1948)</th>
+<th class="num" data-quarto-table-cell-role="th">1 cup/d<br />
+(n = 2710)</th>
+<th class="num" data-quarto-table-cell-role="th">2–3 cups/d<br />
+(n = 3323)</th>
+<th class="num" data-quarto-table-cell-role="th">&gt;3 cups/d<br />
+(n = 2434)</th>
+<th class="num" data-quarto-table-cell-role="th">P</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td colspan="7" class="fc-tbl-group">數值差異大</td>
+</tr>
+<tr class="even">
+<td>Never smoker (%)</td>
+<td class="num">1990 (52.5)</td>
+<td class="num">944 (48.5)</td>
+<td class="num">1238 (45.7)</td>
+<td class="num">1231 (37.0)</td>
+<td class="num">553 (22.7)</td>
+<td rowspan="2" class="num">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td>Current smoker (%)</td>
+<td class="num">729 (19.2)</td>
+<td class="num">373 (19.2)</td>
+<td class="num">616 (22.7)</td>
+<td class="num">893 (26.9)</td>
+<td class="num">1038 (42.7)</td>
+</tr>
+<tr class="even">
+<td>Hypertension (%)</td>
+<td class="num">1464 (38.6)</td>
+<td class="num">673 (34.6)</td>
+<td class="num">1100 (40.6)</td>
+<td class="num">990 (29.8)</td>
+<td class="num">549 (22.6)</td>
+<td class="num">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td>Diabetes (%)</td>
+<td class="num">465 (12.3)</td>
+<td class="num">208 (10.7)</td>
+<td class="num">337 (12.4)</td>
+<td class="num">304 (9.2)</td>
+<td class="num">143 (5.9)</td>
+<td class="num">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td>Alcohol: never (%)</td>
+<td class="num">1309 (34.5)</td>
+<td class="num">478 (24.5)</td>
+<td class="num">809 (29.9)</td>
+<td class="num">629 (18.9)</td>
+<td class="num">286 (11.8)</td>
+<td rowspan="2" class="num">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td>Alcohol: current heavy (%)</td>
+<td class="num">1485 (39.2)</td>
+<td class="num">976 (50.1)</td>
+<td class="num">1154 (42.6)</td>
+<td class="num">1733 (52.2)</td>
+<td class="num">1332 (54.7)</td>
+</tr>
+<tr class="even">
+<td colspan="7" class="fc-tbl-group">數值差異小但顯著</td>
+</tr>
+<tr class="odd">
+<td>Age (yr)</td>
+<td class="num">54 ± 6</td>
+<td class="num">54 ± 6</td>
+<td class="num">55 ± 6</td>
+<td class="num">54 ± 6</td>
+<td class="num">54 ± 6</td>
+<td class="num">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td>Physical activity index score</td>
+<td class="num">2.4 ± 0.8</td>
+<td class="num">2.5 ± 0.8</td>
+<td class="num">2.4 ± 0.8</td>
+<td class="num">2.5 ± 0.8</td>
+<td class="num">2.5 ± 0.8</td>
+<td class="num">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td>eGFR (ml/min per 1.73 m²)</td>
+<td class="num">104 ± 15</td>
+<td class="num">103 ± 15</td>
+<td class="num">104 ± 15</td>
+<td class="num">102 ± 13</td>
+<td class="num">102 ± 12</td>
+<td class="num">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td>ACE inhibitors (%)</td>
+<td class="num">130 (3.4)</td>
+<td class="num">52 (2.7)</td>
+<td class="num">95 (3.5)</td>
+<td class="num">78 (2.4)</td>
+<td class="num">55 (2.3)</td>
+<td class="num">0.005</td>
+</tr>
+</tbody>
+</table>
+
+            </div>
+            <p class="fc-tbl-note">Adapted from Tommerdahl et al. (2022), Table 1. Categorical variables: n (%), χ² test; continuous variables: mean ± SD, ANOVA.</p>
+            <ol>
+              <li>幾乎每個變項都是 p &lt; 0.01，看起來各組之間都有差異。</li>
+              <li>部分數字用看的就差很多，例如每天喝超過 3 杯的人，目前吸菸的比例（42.7%）是從不喝咖啡者（19.2%）的兩倍多，糖尿病和高血壓的比例反而較低。這種程度的差異，就算每組只有一兩百人也會顯著。</li>
+              <li>但很多變項看起來幾乎一樣，卻是 p &lt; 0.01：年齡只差約 1 歲、身體活動分數差 0.1 分（1–5 分）、eGFR 差 2 ml/min、ACE inhibitors 使用率差約 1 個百分點，臨床上幾乎沒有意義，卻都達到顯著。以年齡為例，每組約三千人時，SE ≈ 6 × √(1/2710 + 1/3792) ≈ 0.15，差 1 歲就有 z ≈ 6.6，p 遠小於 0.001。</li>
+            </ol>
+            <p><strong>所以在大樣本研究的 Table 1，p 值幾乎沒有參考價值，應該直接看各組數字差多少。</strong></p>
+          </div>
+        </details>`
+    },
+    chance: {
+      title: "這是巧合嗎（chance finding）？",
+      key: "是否用同一組資料重複檢定（multiple testing）？檢視顯著的比例、p 值大小與結果的一致性",
+      desc: `
+        <p>文獻中常見的<strong>多個結果或預測變數（multiple outcomes／predictors）</strong>、<strong>次族群分析（subgroup analysis）</strong>，以及<strong>多次測量（repeated measures at multiple time points、multiple interim analyses）</strong><sup><a class="fc-cite" data-cite="sainani2009" href="#ref-sainani2009"></a></sup>，其實都是對同一群研究對象做多次檢定。記得，在沒有真正差異（H0 為真）時，每次檢定都有 5% 的機會誤判為顯著。進行 14 次檢定時，至少出現一次偽陽性的機率就超過一半（1 − 0.95¹⁴ ≈ 0.51）。這種情況下，每次檢定都應該採用更嚴格的標準。</p>
+        <details class="fc-acc">
+          <summary>巧合的顯著結果（chance finding）的特徵</summary>
+          <div class="fc-acc-body">
+            <ul>
+              <li>分析是探索性的（exploratory）：事先沒有假說。</li>
+              <li>顯著的結果很少：純機率下，每 20 次檢定約有 1 次 p &lt; 0.05。</li>
+              <li>p 值只是勉強顯著：落在 0.01 到 0.05 之間。</li>
+              <li>結果缺乏一致性（inconsistent）：例如中劑量顯著但高劑量不顯著，或年輕和年長族群顯著、中間年齡層卻不顯著。</li>
+            </ul>
+          </div>
+        </details>
+        <details class="fc-acc">
+          <summary>解決方式</summary>
+          <div class="fc-acc-body">
+            <ul>
+              <li>多個時間點或多組比較：先做整體檢定（global test，如 ANOVA）</li>
+              <li>校正顯著切點：Bonferroni、Holm、Hochberg 校正</li>
+              <li>試驗前訂好明確的 protocol，指定主要結果與分析計畫</li>
+            </ul>
+          </div>
+        </details>
+        <details class="fc-acc">
+          <summary>Example</summary>
+          <div class="fc-acc-body">
+          <p>加拿大研究者 Austin 等人做了一個刻意荒謬的研究<sup><a class="fc-cite" data-cite="austin2006" href="#ref-austin2006"></a></sup>。他們取得安大略省 2000 年所有 18 到 100 歲居民的資料，共 10,674,945 人，依生日分成 12 個星座，再把所有人隨機分成兩半。</p>
+          <p>在第一半資料中，他們把 223 種最常見的住院原因逐一拿來比較：某個星座的人因這種病住院的機率，是否高於其他星座合併？結果找到了一堆「顯著」的關聯，例如獅子座較容易因腸胃道出血住院（p = 0.0041），射手座較容易因肱骨骨折住院（p = 0.0458），雙魚座較容易因心衰竭住院（p = 0.0013）。</p>
+          <details>
+            <summary>查看 Table 1：推導組（derivation cohort）的「顯著」結果</summary>
+            <div class="fc-tbl-wrap">
+              
+<table class="fc-tbl caption-top" data-quarto-postprocess="true">
+<caption>Diagnoses for which residents with a given astrological sign had a higher probability of hospitalization compared to residents born under the remaining signs combined</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Sign</th>
+<th data-quarto-table-cell-role="th">ICD-9</th>
+<th data-quarto-table-cell-role="th">Diagnosis</th>
+<th class="num" data-quarto-table-cell-role="th">P-value</th>
+<th class="num" data-quarto-table-cell-role="th">RR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td rowspan="2">Aries</td>
+<td>733</td>
+<td>Other disorders of bone and cartilage</td>
+<td class="num">0.0402</td>
+<td class="num">1.27</td>
+</tr>
+<tr class="even">
+<td>008</td>
+<td>Intestinal infections due to other organisms</td>
+<td class="num">0.0058</td>
+<td class="num">1.41</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">Taurus</td>
+<td>820</td>
+<td>Fracture of neck of femur</td>
+<td class="num">0.0368</td>
+<td class="num">1.11</td>
+</tr>
+<tr class="even">
+<td>562</td>
+<td>Diverticula of intestine</td>
+<td class="num">0.0006</td>
+<td class="num">1.27</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">Gemini</td>
+<td>998</td>
+<td>Other complications of procedures, NEC</td>
+<td class="num">0.0330</td>
+<td class="num">1.15</td>
+</tr>
+<tr class="even">
+<td>303</td>
+<td>Alcohol dependence syndrome</td>
+<td class="num">0.0154</td>
+<td class="num">1.30</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">Cancer</td>
+<td>560</td>
+<td>Intestinal obstruction without mention of hernia</td>
+<td class="num">0.0475</td>
+<td class="num">1.12</td>
+</tr>
+<tr class="even">
+<td>285</td>
+<td>Other and unspecified anemias</td>
+<td class="num">0.0388</td>
+<td class="num">1.27</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">Leo</td>
+<td class="hl">578</td>
+<td class="hl">Gastrointestinal hemorrhage</td>
+<td class="num hl">0.0041</td>
+<td class="num hl">1.23</td>
+</tr>
+<tr class="even">
+<td>V58</td>
+<td>Encounter for other and unspecified procedure and aftercare</td>
+<td class="num">0.0397</td>
+<td class="num">1.17</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">Virgo</td>
+<td>823</td>
+<td>Fracture of tibia and fibula</td>
+<td class="num">0.0355</td>
+<td class="num">1.26</td>
+</tr>
+<tr class="even">
+<td>643</td>
+<td>Excessive vomiting in pregnancy</td>
+<td class="num">0.0344</td>
+<td class="num">1.40</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">Libra</td>
+<td>808</td>
+<td>Fracture of pelvis</td>
+<td class="num">0.0108</td>
+<td class="num">1.37</td>
+</tr>
+<tr class="even">
+<td>430</td>
+<td>Subarachnoid hemorrhage</td>
+<td class="num">0.0377</td>
+<td class="num">1.44</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">Scorpio</td>
+<td>566</td>
+<td>Abscess of anal and rectal region</td>
+<td class="num">0.0123</td>
+<td class="num">1.57</td>
+</tr>
+<tr class="even">
+<td>204</td>
+<td>Lymphoid leukemia</td>
+<td class="num">0.0395</td>
+<td class="num">1.80</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">Sagittarius</td>
+<td>784</td>
+<td>Symptoms involving head and neck</td>
+<td class="num">0.0376</td>
+<td class="num">1.30</td>
+</tr>
+<tr class="even">
+<td class="hl">812</td>
+<td class="hl">Fracture of humerus</td>
+<td class="num hl">0.0458</td>
+<td class="num hl">1.28</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">Capricorn</td>
+<td>799</td>
+<td>Other ill-defined and unknown causes of morbidity and mortality</td>
+<td class="num">0.0105</td>
+<td class="num">1.29</td>
+</tr>
+<tr class="even">
+<td>634</td>
+<td>Abortion</td>
+<td class="num">0.0242</td>
+<td class="num">1.28</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">Aquarius</td>
+<td>413</td>
+<td>Angina pectoris</td>
+<td class="num">0.0071</td>
+<td class="num">1.23</td>
+</tr>
+<tr class="even">
+<td>481</td>
+<td>Other bacterial pneumonia</td>
+<td class="num">0.0375</td>
+<td class="num">1.33</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">Pisces</td>
+<td class="hl">428</td>
+<td class="hl">Heart failure</td>
+<td class="num hl">0.0013</td>
+<td class="num hl">1.13</td>
+</tr>
+<tr class="even">
+<td>411</td>
+<td>Other acute and subacute forms of ischemic heart disease</td>
+<td class="num">0.0182</td>
+<td class="num">1.10</td>
+</tr>
+</tbody>
+</table>
+
+            </div>
+            <p class="fc-tbl-note">Adapted from Austin et al. (2006), Table 1. NEC = not elsewhere classified; RR = relative risk. 底色標示的是上文提到的三個例子。</p>
+          </details>
+          <ul>
+            <li>原先沒有任何假說支持。</li>
+            <li>做了大量檢定（223 種診斷 × 12 個星座），只得到少量顯著結果。</li>
+            <li>做了多重比較校正後，所有顯著結果全部消失。</li>
+          </ul>
+          </div>
+        </details>
+        <p class="fc-more">▶ 延伸觀看：<a href="https://evidence.nejm.org/doi/full/10.1056/EVIDstat2200171" target="_blank" rel="noopener">NEJM Evidence｜The Problem of Multiple Comparisons（影片）</a></p>`
+    },
+    endChance: {
+      title: "可能是巧合，暫不採信",
+      key: "顯著可能只是多重檢定下的偽陽性",
+      desc: `<p>符合巧合的特徵（探索性分析、顯著結果很少、p 值勉強顯著、結果不一致）時，這個顯著結果很可能是偽陽性，不宜據此改變臨床做法。可以把它當成新的假說，等待事先規劃的研究來驗證。</p>` + todo
+    },
+    clinQ: {
+      title: "這個結果是否有臨床意義（clinical significance）？",
+      key: "檢查 95% 信賴區間，評估效果量（effect size）",
+      desc: `
+        <p>統計顯著性（statistical significance）講的是 95% 信賴區間是否跨過虛無值，而臨床意義（clinical significance）講的是這個效果是否夠大、值得關注<sup><a class="fc-cite" data-cite="sainani2012" href="#ref-sainani2012"></a></sup>。後者沒有絕對的切點，會因疾病的性質、治療的成本等而不同。</p>
+        <p>我們假設有四種減肥藥，各自在臨床試驗中與安慰劑比較。假定嚴格飲食控制三個月可以減少 5% 的體重，因此藥物至少要比安慰劑多減 5%，才有臨床意義：</p>
+        <div class="fc-tbl-wrap">
+          
+<table class="fc-tbl caption-top" style="width:100%;" data-quarto-postprocess="true">
+<caption>三個月體重下降百分比（%）；數據為虛構</caption>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th class="num" data-quarto-table-cell-role="th">每組人數</th>
+<th class="num" data-quarto-table-cell-role="th">藥物組<br />
+mean (95% CI)</th>
+<th class="num" data-quarto-table-cell-role="th">安慰劑組<br />
+mean (95% CI)</th>
+<th class="num" data-quarto-table-cell-role="th">差異<br />
+mean (95% CI)</th>
+<th class="num" data-quarto-table-cell-role="th">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A 藥</td>
+<td class="num">5,000</td>
+<td class="num">2.8 (2.7–2.9)</td>
+<td class="num">2.0 (1.9–2.1)</td>
+<td class="num">0.8 (0.6 to 1.0)</td>
+<td class="num">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td>B 藥</td>
+<td class="num">500</td>
+<td class="num">3.5 (3.0–4.0)</td>
+<td class="num">2.0 (1.5–2.5)</td>
+<td class="num">1.5 (0.8 to 2.2)</td>
+<td class="num">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td>C 藥</td>
+<td class="num">300</td>
+<td class="num">8.0 (7.3–8.7)</td>
+<td class="num">2.0 (1.3–2.7)</td>
+<td class="num">6.0 (5.0 to 7.0)</td>
+<td class="num">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td>D 藥</td>
+<td class="num">10</td>
+<td class="num">7.5 (1.1–13.9)</td>
+<td class="num">2.0 (−4.4 to 8.4)</td>
+<td class="num">5.5 (−3.0 to 14.0)</td>
+<td class="num">0.19</td>
+</tr>
+</tbody>
+</table>
+
+        </div>
+        <ul>
+          <li><strong>A 藥</strong>：N 大，不需要看 p-value；差異太小，沒有臨床意義。</li>
+          <li><strong>B 藥</strong>：有統計顯著；差異太小，沒有臨床意義。</li>
+          <li><strong>C 藥</strong>：有統計顯著，且有臨床意義。</li>
+          <li><strong>D 藥</strong>：沒有統計顯著，但可能有臨床意義。沒有達到統計顯著，可能是因為樣本數太小；但真實的差異可能落在 −3.0% 到 14.0% 之間，因此不能說它沒有臨床意義。</li>
+        </ul>
+        <details class="fc-acc">
+          <summary>Example 1：有臨床意義與可能有臨床意義</summary>
+          <div class="fc-acc-body">
+            <p>Kang 等人使用韓國全民健保資料庫進行回溯性世代研究，納入 2014 年 9 月至 2023 年 12 月間，40 歲以上、同時有 COPD 和第二型糖尿病，並開始使用 SGLT2 抑制劑（5,651 人）的病人，對照開始使用 sulfonylurea（9,276 人）的病人<sup><a class="fc-cite" data-cite="kang2026" href="#ref-kang2026"></a></sup>。主要結果是新診斷的肺癌，次要結果是嚴重 COPD 急性惡化和全死因死亡，中位追蹤時間約 3 年；研究以多變項校正（adjusted）和逆機率加權（IPTW）兩種方法處理兩組間的干擾因子。</p>
+            <div class="fc-tbl-wrap">
+              
+<table class="fc-tbl caption-top" data-quarto-postprocess="true">
+<caption>Primary and secondary outcomes（節錄）</caption>
+<thead>
+<tr class="header">
+<th rowspan="2" data-quarto-table-cell-role="th">Outcome</th>
+<th colspan="2" class="num" data-quarto-table-cell-role="th">4-year cumulative incidence, n (%)</th>
+<th colspan="2" class="num" data-quarto-table-cell-role="th">Hazard ratio (95% CI)</th>
+</tr>
+<tr class="even">
+<th class="num" data-quarto-table-cell-role="th">SGLT2 inhibitor</th>
+<th class="num" data-quarto-table-cell-role="th">Sulfonylurea</th>
+<th class="num" data-quarto-table-cell-role="th">Adjusted</th>
+<th class="num" data-quarto-table-cell-role="th">IPTW</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td colspan="5" class="fc-tbl-group">Primary outcome</td>
+</tr>
+<tr class="even">
+<td>Lung cancer</td>
+<td class="num">46 (1.6)</td>
+<td class="num">188 (2.7)</td>
+<td class="num">0.70 (0.49–0.99)</td>
+<td class="num">0.73 (0.60–0.90)</td>
+</tr>
+<tr class="odd">
+<td colspan="5" class="fc-tbl-group">Secondary outcomes</td>
+</tr>
+<tr class="even">
+<td>Severe COPD exacerbations</td>
+<td class="num">330 (10.6)</td>
+<td class="num">1,108 (14.8)</td>
+<td class="num">0.83 (0.73–0.96)</td>
+<td class="num">0.77 (0.71–0.83)</td>
+</tr>
+<tr class="odd">
+<td>All-cause mortality</td>
+<td class="num">325 (12.4)</td>
+<td class="num">1,824 (27.3)</td>
+<td class="num">0.75 (0.66–0.85)</td>
+<td class="num">0.81 (0.75–0.88)</td>
+</tr>
+</tbody>
+</table>
+
+            </div>
+            <p class="fc-tbl-note">Adapted from Kang et al. (2026), Tables 2 and 3. IPTW = inverse probability of treatment weighting.</p>
+            <ol>
+              <li>這是一篇大型資料庫研究，因此可以略過 p-value，直接看 95% CI。</li>
+              <li>假設肺癌和全死因死亡（硬性結果，hard outcome）的風險只要降低 10%（HR ≤ 0.90）就具有臨床意義：
+                <ul>
+                  <li>肺癌（Adjusted）：HR 0.70（0.49–0.99），95% CI 沒有跨過 1，但上限超過 0.90，代表有保護效果，但只能說<strong>可能有臨床意義</strong>。</li>
+                  <li>肺癌（IPTW）：HR 0.73（0.60–0.90），95% CI 上限剛好落在 0.90，整個區間都達到門檻，屬於邊緣的<strong>有臨床意義</strong>。</li>
+                  <li>全死因死亡的下降更明顯，兩種校正方法的 95% CI 上限都沒有碰到 0.90，代表<strong>明確有臨床意義</strong>。</li>
+                </ul>
+              </li>
+              <li>假設嚴重 COPD 急性惡化的風險要降低 20%（HR ≤ 0.80）才具有臨床意義。在兩種校正方法下，95% CI 都沒有跨過 1，但都跨過了 0.80，代表有保護效果，但只能說<strong>可能有臨床意義</strong>。</li>
+              <li>至於有沒有因果關係，要回到研究設計來判斷；這是一篇觀察性研究，這裡只能討論有沒有關聯（association）。</li>
+            </ol>
+          </div>
+        </details>
+        <details class="fc-acc">
+          <summary>Example 2：沒有臨床意義？</summary>
+          <div class="fc-acc-body">
+            <p>Moore 等人進行了一個國際、雙盲的第三期隨機分派試驗，將 569 位無法切除、局部晚期或轉移性胰臟癌的病人，以 1:1 分配到 gemcitabine 加 erlotinib（一種 EGFR 標靶藥物）或 gemcitabine 加安慰劑<sup><a class="fc-cite" data-cite="moore2007" href="#ref-moore2007"></a></sup>。主要結果是整體存活（overall survival）。</p>
+            <div class="fc-tbl-wrap">
+              
+<table class="fc-tbl caption-top" data-quarto-postprocess="true">
+<caption>Key outcomes（摘要節錄）</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Outcome</th>
+<th class="num" data-quarto-table-cell-role="th">Erlotinib + gemcitabine</th>
+<th class="num" data-quarto-table-cell-role="th">Placebo + gemcitabine</th>
+<th class="num" data-quarto-table-cell-role="th">HR (95% CI)</th>
+<th class="num" data-quarto-table-cell-role="th">P</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Overall survival（primary）, median</td>
+<td class="num">6.24 months</td>
+<td class="num">5.91 months</td>
+<td class="num">0.82 (0.69–0.99)</td>
+<td class="num">0.038</td>
+</tr>
+<tr class="even">
+<td>1-year survival</td>
+<td class="num">23%</td>
+<td class="num">17%</td>
+<td class="num">—</td>
+<td class="num">0.023</td>
+</tr>
+<tr class="odd">
+<td>Progression-free survival</td>
+<td class="num">—</td>
+<td class="num">—</td>
+<td class="num">0.77 (0.64–0.92)</td>
+<td class="num">0.004</td>
+</tr>
+</tbody>
+</table>
+
+            </div>
+            <p class="fc-tbl-note">Adapted from Moore et al. (2007), Abstract. Overall survival HR adjusted for stratification factors.</p>
+            <ol>
+              <li>如果用 RCT 的標準來看，作者預設有臨床意義的效果是風險下降 25%（HR 0.75）。整體存活的 HR 是 0.82（95% CI 0.69–0.99），區間跨過了 0.75，所以從 HR 來看屬於<strong>可能有臨床意義</strong>。但仔細看兩組的 median overall survival，差距只有 0.33 個月，也就是多吃一種藥，只能多活大約 10 天！</li>
+              <li>評估臨床意義時，除了看相對風險（例如 HR），也應該同時考量絕對風險的指標，例如 NNT（number needed to treat）。不過換個絕對指標，印象可能完全不同：以一年存活率來看，絕對差異是 23% − 17% = 6%，NNT ≈ 1 ÷ 0.06 ≈ 17，也就是大約治療 17 位病人，就能讓其中 1 位多活過一年，看起來並不差。</li>
+              <li>這兩個數字看似矛盾，其實描述的是存活曲線的不同位置：中位存活幾乎沒變，代表大部分病人沒有受益；一年存活率的差異，則來自少數受益較多的病人。臨床意義沒有單一指標可以決定，需要綜合相對與絕對效益、不確定性、副作用和成本來判斷。</li>
+            </ol>
+          </div>
+        </details>`
+    },
+    out1: {
+      title: "① 沒有臨床意義",
+      key: "整個 95% CI 都未達臨床意義的門檻",
+      desc: todo
+    },
+    out2: {
+      title: "② 可能有臨床意義",
+      key: "95% CI 同時包含沒有臨床意義和有臨床意義的效果",
+      desc: todo
+    },
+    out3: {
+      title: "③ 有臨床意義",
+      key: "整個 95% CI 都達到臨床意義的門檻",
+      desc: todo
+    },
+    power: {
+      title: "檢定力（power）夠嗎？",
+      key: "無法證明有效果，也可能是偽陰性；不需計算，直接看 95% 信賴區間",
+      desc: `
+        <p>檢定力（power）是在 H1 為真時，能正確檢測出差異的機率。效果量（effect size）小、樣本數（sample size）少或變異（variability）大，都會讓檢定力下降：</p>
+        <p class="fc-formula">Power ≈ Φ( Δ ／ SE − z<sub>1−α/2</sub> )，　SE = σ × √( 1/n<sub>1</sub> + 1/n<sub>2</sub> )</p>
+        <p class="fc-note">Δ 是兩組的真實差異，σ 是標準差，n<sub>1</sub>、n<sub>2</sub> 是兩組的樣本數，Φ 是標準常態分布的累積機率。Δ 越大、σ 越小、n 越大，檢定力就越高。</p>
+        <p>在研究中，<strong>最小組別的樣本數對檢定力的影響最大，而非總樣本數</strong><sup><a class="fc-cite" data-cite="sainani2013" href="#ref-sainani2013"></a></sup>。從公式也看得出來，√(1/n<sub>1</sub> + 1/n<sub>2</sub>) 主要由比較小的那組決定。例如總共 1,050 人：如果分成 1,000 人和 50 人，√(1/1000 + 1/50) ≈ 0.145；如果兩組各 525 人，則只有 ≈ 0.062，SE 相差兩倍多。也因此在次族群分析（subgroup analysis）中，原本的樣本會被切成大小不一的小組，幾乎無法保有足夠的檢定力。</p>
+        <p>但對讀文獻的人來說，檢定力已經由試驗前的所有條件決定，並內化在 95% 信賴區間裡了。如果<strong>這個區間不包含有臨床意義的效果</strong>（例如有意義的門檻是降低 20% 風險，但結果是 RR 0.95–1.08），就<strong>可以說我們沒有觀察到有興趣的差異，在決策上接受 H0</strong>，這時檢定力夠不夠已經不重要了；如果這個區間同時包含有意義和沒有意義的範圍（例如 RR 0.66–1.01），那就是檢定力不足。</p>
+        <blockquote class="fc-quote">“Failure to prove an effect is not proof of no effect.”</blockquote>`
+    },
+    endNoDiff: {
+      title: "④ 可能真的沒有差",
+      key: "檢定力足夠：可排除臨床上重要的差異",
+      desc: todo
+    }
+  };
+
+  // ===== 箭頭：from → to，label 是可點的標籤（data-key），text 是純文字標籤 =====
+  const conns = [
+    { from: "pval",    to: "sampleQ",   label: "sigbr",     lane: "sig" },
+    { from: "pval",    to: "power",     label: "nonsigbr",  lane: "nonsig" },
+    { from: "sampleQ", to: "chance",    text: "是",         lane: "sig" },
+    { from: "sampleQ", to: "clinQ",     text: "否：大樣本", lane: "sig",    toDx: -28, side: "left" },
+    { from: "chance",  to: "endChance", text: "是",         lane: "sig" },
+    { from: "chance",  to: "clinQ",     text: "否",         lane: "sig",    toDx: -28, side: "left" },
+    { from: "power",   to: "endNoDiff", text: "否",         lane: "nonsig" },
+    { from: "power",   to: "clinQ",     text: "是",         lane: "nonsig", toDx: 28, side: "right" },
+    // 離開「臨床意義」：綠線（顯著）可到三個結局；紅線（不顯著）直直往下到「可能有臨床意義」
+    { from: "clinQ",   to: "out1",      lane: "sig",    fromDx: -28 },
+    { from: "clinQ",   to: "out2",      lane: "sig",    fromDx: -28, toDx: -28 },
+    { from: "clinQ",   to: "out3",      lane: "sig",    fromDx: -28 },
+    { from: "clinQ",   to: "out2",      lane: "nonsig", fromDx: 28, toDx: 28 }
+  ];
+  // 各方塊分岔線離方塊底部的距離（px），沒寫就是 24
+  const busOffset = { power: 56 };
+  // 分岔處的問題（寫在交界點正下方）
+  const questions = { power: "95% CI 包含有意義的效果？" };
+  // ====================================================================
+
+  const root = document.getElementById("fc-appraisal");
+  const tree = root.querySelector(".fc-tree");
+  const svg = tree.querySelector("svg");
+  const items = root.querySelectorAll("[data-key]");
+  const ov = root.querySelector(".fc-ov");
+  const pTitle = root.querySelector(".fc-p-title");
+  const pKey = root.querySelector(".fc-p-key");
+  const pDesc = root.querySelector(".fc-p-desc");
+  const el = k => tree.querySelector(`.fc-node[data-key="${k}"]`);
+  let current = "pval";
+
+  items.forEach(n => {
+    const c = content[n.dataset.key];
+    n.innerHTML = '<span class="fc-t"></span><span class="fc-k"></span>';
+    n.querySelector(".fc-t").textContent = c.title;
+    n.querySelector(".fc-k").textContent = c.key;
+  });
+
+  function show(key) {
+    current = key;
+    items.forEach(n => n.classList.toggle("active", n.dataset.key === key));
+    pTitle.textContent = content[key].title;
+    pKey.textContent = content[key].key;
+    pDesc.innerHTML = content[key].desc;
+    pDesc.querySelectorAll(".fc-cite").forEach(a => {
+      const ref = document.getElementById("ref-" + a.dataset.cite);
+      const num = ref && ref.querySelector(".csl-left-margin");
+      a.textContent = num ? num.textContent.replace(/[^\d]/g, "") : "*";
+    });
+  }
+
+  items.forEach(n => n.classList.contains("fc-static") || n.addEventListener("click", () => {
+    if (ov.checked) { ov.checked = false; setOverview(false); }
+    show(n.dataset.key);
+  }));
+
+  function setOverview(on) {
+    root.classList.toggle("overview", on);
+    if (on) items.forEach(n => n.classList.remove("active"));
+    else show(current);
+    draw();
+  }
+  ov.addEventListener("change", () => setOverview(ov.checked));
+
+  // 建立線條與純文字標籤
+  const NS = "http://www.w3.org/2000/svg";
+  conns.forEach(c => {
+    c.line = document.createElementNS(NS, "path");
+    c.line.setAttribute("class", "fc-conn" + (c.lane ? " " + c.lane : ""));
+    c.line.setAttribute("marker-end", `url(#fc-head${c.lane ? "-" + c.lane : ""})`);
+    if (c.lane === "nonsig") {
+      c.halo = document.createElementNS(NS, "path");
+      c.halo.setAttribute("class", "fc-halo");
+    }
+    svg.appendChild(c.line);
+    if (c.label) c.lbl = tree.querySelector(`.fc-lbl[data-key="${c.label}"]`);
+    else if (c.text) {
+      c.lbl = document.createElement("span");
+      c.lbl.className = "fc-elbl" + (c.wrap ? " wrap" : "");
+      c.lbl.textContent = c.text;
+      tree.appendChild(c.lbl);
+    }
+  });
+
+  // 直角連線：父方塊底部 → 往下到匯流線 → 水平移到子方塊上方 → 往下進入子方塊
+  conns.filter(c => c.halo).forEach(c => { svg.appendChild(c.halo); svg.appendChild(c.line); });
+
+  const qEls = {};
+  Object.entries(questions).forEach(([k, t]) => {
+    const q = document.createElement("span");
+    q.className = "fc-qlbl";
+    q.textContent = t;
+    tree.appendChild(q);
+    qEls[k] = q;
+  });
+
+  function draw() {
+    const T = tree.getBoundingClientRect();
+    svg.setAttribute("viewBox", `0 0 ${T.width} ${T.height}`);
+    const box = k => {
+      const r = el(k).getBoundingClientRect();
+      return { cx: r.left + r.width / 2 - T.left, top: r.top - T.top, bottom: r.bottom - T.top };
+    };
+    // 每個父方塊的匯流線高度 = 底部往下一小段（不超過到最近子方塊的一半）
+    const busY = {};
+    conns.forEach(c => {
+      if (c.late) return;
+      const a = box(c.from), b = box(c.to);
+      const off = (busOffset[c.from] || 24);
+      const d = Math.min(off, (b.top - a.bottom) / 2);
+      const k = c.from + (c.lane || "");
+      busY[k] = Math.min(busY[k] ?? Infinity, a.bottom + d);
+    });
+    conns.forEach(c => {
+      const a = box(c.from), b = box(c.to);
+      const x1 = a.cx + (c.fromDx || 0), y1 = a.bottom + 1;
+      const x2 = b.cx + (c.toDx || 0), y2 = b.top - 3;
+      // late：先直直往下，到子方塊正上方才轉彎（避免和其他匯流線重疊）
+      const yb = c.late ? b.top - 16 : busY[c.from + (c.lane || "")];
+      const d = Math.abs(x2 - x1) < 1 ? `M${x1},${y1} V${y2}` : `M${x1},${y1} V${yb} H${x2} V${y2}`;
+      c.line.setAttribute("d", d);
+      if (c.halo) c.halo.setAttribute("d", d);
+      if (c.lbl) {
+        const gap = 6;
+        if (c.late) {
+          // 標籤放在父方塊下方那段垂直線旁
+          c.lbl.style.top = (a.bottom + 20) + "px";
+          if (x2 < x1 - 1) { c.lbl.style.left = "auto"; c.lbl.style.right = (T.width - x1 + gap) + "px"; }
+          else { c.lbl.style.right = "auto"; c.lbl.style.left = (x1 + gap) + "px"; }
+        } else {
+          // mid：標籤放在最後那段垂直線的中間（適合很長的線）
+          c.lbl.style.top = (c.mid ? (yb + y2) / 2 - c.lbl.offsetHeight / 2 : yb + 4) + "px";
+          const leftSide = c.side ? c.side === "left" : (x2 < x1 - 1);
+          if (c.wrap) c.lbl.style.textAlign = leftSide ? "right" : "left";
+          if (leftSide) { c.lbl.style.left = "auto"; c.lbl.style.right = (T.width - x2 + gap) + "px"; }
+          else { c.lbl.style.right = "auto"; c.lbl.style.left = (x2 + gap) + "px"; }
+        }
+      }
+    });
+    Object.entries(qEls).forEach(([k, q]) => {
+      const lane = conns.find(c => c.from === k && !c.late);
+      const yb = busY[k + (lane && lane.lane || "")];
+      const a = box(k);
+      q.style.top = ((a.bottom + yb) / 2 - q.offsetHeight / 2) + "px";
+      q.style.right = "auto";
+      q.style.left = (a.cx + 8) + "px";
+    });
+  }
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(tree);
+  window.addEventListener("resize", draw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+
+  // ===== 信賴區間示意圖：key 對應結論方塊；RR 的 lo / pt / hi =====
+  const ciBars = [
+    { n: "①", key: "out1",      lane: "sig",    lo: 0.84, pt: 0.91, hi: 0.97 },
+    { n: "②", key: "out2",      lane: "sig",    lo: 0.70, pt: 0.79, hi: 0.89 },
+    { n: "②", key: "out2",      lane: "nonsig", lo: 0.66, pt: 0.82, hi: 1.01 },
+    { n: "③", key: "out3",      lane: "sig",    lo: 0.59, pt: 0.67, hi: 0.75 },
+    { n: "④", key: "endNoDiff", lane: "nonsig", lo: 0.95, pt: 1.01, hi: 1.08 }
+  ];
+  const ciSvg = root.querySelector(".fc-ci-svg");
+  (function buildCI() {
+    const W = 560, L = 50, R = 30, top = 34, row = 34, H = top + row * ciBars.length + 34;
+    const xmin = 0.5, xmax = 1.2, X = v => L + (v - xmin) / (xmax - xmin) * (W - L - R);
+    ciSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const yAxis = top + row * ciBars.length + 6;
+    let h = "";
+    h += `<rect class="zone" x="${X(xmin)}" y="${top - 8}" width="${X(0.8) - X(xmin)}" height="${yAxis - top + 8}"/>`;
+    h += `<line class="ref ref-mcid" x1="${X(0.8)}" y1="${top - 10}" x2="${X(0.8)}" y2="${yAxis}"/>`;
+    h += `<line class="ref ref-null" x1="${X(1)}" y1="${top - 10}" x2="${X(1)}" y2="${yAxis}"/>`;
+    h += `<text class="ref-lbl" x="${X(0.8)}" y="${top - 16}" text-anchor="middle" style="fill:var(--fc-accent)">0.8 臨床意義門檻</text>`;
+    h += `<text class="ref-lbl" x="${X(1)}" y="${top - 16}" text-anchor="middle" style="fill:var(--fc-muted)">1 無差異</text>`;
+    ciBars.forEach((b, i) => {
+      const y = top + row * i + row / 2;
+      h += `<g class="bar ${b.lane}" data-key="${b.key}">
+              <text class="num" x="${L - 30}" y="${y + 5}">${b.n}</text>
+              <line x1="${X(b.lo)}" y1="${y}" x2="${X(b.hi)}" y2="${y}"/>
+              <line x1="${X(b.lo)}" y1="${y - 6}" x2="${X(b.lo)}" y2="${y + 6}"/>
+              <line x1="${X(b.hi)}" y1="${y - 6}" x2="${X(b.hi)}" y2="${y + 6}"/>
+              <circle class="pt" cx="${X(b.pt)}" cy="${y}" r="5"/>
+            </g>`;
+    });
+    h += `<line class="axis" x1="${L}" y1="${yAxis}" x2="${W - R}" y2="${yAxis}"/>`;
+    [0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2].forEach(v => {
+      h += `<line class="axis" x1="${X(v)}" y1="${yAxis}" x2="${X(v)}" y2="${yAxis + 5}"/>`;
+      h += `<text class="tick" x="${X(v)}" y="${yAxis + 19}" text-anchor="middle">${v.toFixed(1)}</text>`;
+    });
+    h += `<text class="tick" x="${W - R}" y="${yAxis + 33}" text-anchor="end">RR（95% CI）</text>`;
+    ciSvg.innerHTML = h;
+  })();
+
+  let ciPinned = null;
+  function highlight(key) {
+    ciSvg.classList.toggle("dim", !!key);
+    ciSvg.querySelectorAll(".bar").forEach(g => g.classList.toggle("on", g.dataset.key === key));
+    tree.querySelectorAll(".fc-node.fc-end").forEach(n => n.classList.toggle("fc-hl", n.dataset.key === key));
+  }
+  const ciKeys = new Set(ciBars.map(b => b.key));
+  tree.querySelectorAll(".fc-node.fc-end").forEach(n => {
+    if (!ciKeys.has(n.dataset.key)) return;
+    n.style.cursor = "pointer";
+    n.addEventListener("mouseenter", () => highlight(n.dataset.key));
+    n.addEventListener("mouseleave", () => highlight(ciPinned));
+    n.addEventListener("click", () => { ciPinned = ciPinned === n.dataset.key ? null : n.dataset.key; highlight(ciPinned); });
+  });
+  ciSvg.querySelectorAll(".bar").forEach(g => {
+    g.addEventListener("mouseenter", () => highlight(g.dataset.key));
+    g.addEventListener("mouseleave", () => highlight(ciPinned));
+    g.addEventListener("click", () => { ciPinned = ciPinned === g.dataset.key ? null : g.dataset.key; highlight(ciPinned); });
+  });
+
+  show("pval");
+  draw();
+})();
+</script>
+</section>
+<section id="參考文獻" class="level2">
+<h2 class="anchored" data-anchor-id="參考文獻">參考文獻</h2>
+<div id="refs" class="references csl-bib-body">
+<div id="ref-sainani2012" class="csl-entry">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Sainani KL. Clinical Versus Statistical Significance. <em>PM&amp;R</em>. 2012;4(6):442–445. doi:<a href="https://doi.org/10.1016/j.pmrj.2012.04.014">10.1016/j.pmrj.2012.04.014</a></div>
+</div>
+<div id="ref-tommerdahl2022" class="csl-entry">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Tommerdahl KL, Hu EA, Selvin E, et al. Coffee Consumption May Mitigate the Risk for Acute Kidney Injury: Results From the Atherosclerosis Risk in Communities Study. <em>Kidney International Reports</em>. 2022;7(7):1665–1672. doi:<a href="https://doi.org/10.1016/j.ekir.2022.04.091">10.1016/j.ekir.2022.04.091</a></div>
+</div>
+<div id="ref-sainani2009" class="csl-entry">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Sainani KL. The Problem of Multiple Testing. <em>PM&amp;R</em>. 2009;1(12):1098–1103. doi:<a href="https://doi.org/10.1016/j.pmrj.2009.10.004">10.1016/j.pmrj.2009.10.004</a></div>
+</div>
+<div id="ref-austin2006" class="csl-entry">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Austin PC, Mamdani MM, Juurlink DN, Hux JE. Testing Multiple Statistical Hypotheses Resulted in Spurious Associations: A Study of Astrological Signs and Health. <em>Journal of Clinical Epidemiology</em>. 2006;59(9):964–969. doi:<a href="https://doi.org/10.1016/j.jclinepi.2006.01.012">10.1016/j.jclinepi.2006.01.012</a></div>
+</div>
+<div id="ref-kang2026" class="csl-entry">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Kang D, Yoo JW, Lee M, et al. Reduced Risk of Lung Cancer Associated With Sodium-Glucose Cotransporter-2 Inhibitors in Patients With <span>COPD</span> and Type 2 Diabetes Mellitus. <em>CHEST</em>. 2026;170(6):2000–2010. doi:<a href="https://doi.org/10.1016/j.chest.2026.07.5208">10.1016/j.chest.2026.07.5208</a></div>
+</div>
+<div id="ref-moore2007" class="csl-entry">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Moore MJ, Goldstein D, Hamm J, et al. Erlotinib Plus Gemcitabine Compared With Gemcitabine Alone in Patients With Advanced Pancreatic Cancer: A Phase <span>III</span> Trial of the National Cancer Institute of Canada Clinical Trials Group. <em>Journal of Clinical Oncology</em>. 2007;25(15):1960–1966. doi:<a href="https://doi.org/10.1200/JCO.2006.07.9525">10.1200/JCO.2006.07.9525</a></div>
+</div>
+<div id="ref-sainani2013" class="csl-entry">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Sainani KL. Interpreting <span>「Null」</span> Results. <em>PM&amp;R</em>. 2013;5(6):520–523. doi:<a href="https://doi.org/10.1016/j.pmrj.2013.05.003">10.1016/j.pmrj.2013.05.003</a></div>
+</div>
+</div>
+<div class="post-nav">
+<p><a href="../../posts/zh-p-value-def/index.html">← 上一篇：p-value：定義與預測力</a> <span></span></p>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>p-value series</category>
+  <category>中文</category>
+  <guid>https://samhsu-epi.github.io/sam-epi-notes/posts/zh-p-value-flowchart/</guid>
+  <pubDate>Wed, 16 Dec 2026 08:00:00 GMT</pubDate>
+</item>
 <item>
   <title>p-value：定義與預測力</title>
   <dc:creator>Sam Hsu</dc:creator>
-  <link>https://your-website-url.example.com/posts/zh-p-value-def/</link>
+  <link>https://samhsu-epi.github.io/sam-epi-notes/posts/zh-p-value-def/</link>
   <description><![CDATA[ 
 
 
@@ -699,7 +1899,7 @@ font-style: inherit;">%）。&lt;/p&gt;`</span></span></code></pre></div></div>
 </div>
 </div>
 <div class="post-nav">
-<p>…</p>
+<p><span></span> <a href="../../posts/zh-p-value-flowchart/index.html">下一篇：p-value：判別流程 →</a></p>
 </div>
 
 
@@ -708,7 +1908,7 @@ font-style: inherit;">%）。&lt;/p&gt;`</span></span></code></pre></div></div>
  ]]></description>
   <category>p-value series</category>
   <category>中文</category>
-  <guid>https://your-website-url.example.com/posts/zh-p-value-def/</guid>
+  <guid>https://samhsu-epi.github.io/sam-epi-notes/posts/zh-p-value-def/</guid>
   <pubDate>Tue, 15 Dec 2026 08:00:00 GMT</pubDate>
 </item>
 </channel>

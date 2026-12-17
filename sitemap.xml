@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://your-website-url.example.com/about.html</loc>
+    <loc>https://samhsu-epi.github.io/sam-epi-notes/about.html</loc>
     <lastmod>2026-12-15T23:44:27.592Z</lastmod>
   </url>
   <url>
-    <loc>https://your-website-url.example.com/posts/zh-p-value-def/index.html</loc>
-    <lastmod>2026-12-16T20:14:38.046Z</lastmod>
+    <loc>https://samhsu-epi.github.io/sam-epi-notes/posts/zh-p-value-def/index.html</loc>
+    <lastmod>2026-12-17T08:05:19.631Z</lastmod>
   </url>
   <url>
-    <loc>https://your-website-url.example.com/map.html</loc>
+    <loc>https://samhsu-epi.github.io/sam-epi-notes/map.html</loc>
     <lastmod>2026-12-15T22:29:35.716Z</lastmod>
   </url>
   <url>
-    <loc>https://your-website-url.example.com/index.html</loc>
+    <loc>https://samhsu-epi.github.io/sam-epi-notes/posts/zh-p-value-flowchart/index.html</loc>
+    <lastmod>2026-12-17T08:05:19.632Z</lastmod>
+  </url>
+  <url>
+    <loc>https://samhsu-epi.github.io/sam-epi-notes/index.html</loc>
     <lastmod>2026-12-15T22:29:35.714Z</lastmod>
   </url>
 </urlset>

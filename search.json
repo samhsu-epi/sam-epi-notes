@@ -25,7 +25,7 @@
     "href": "posts/zh-p-value-def/index.html#參考文獻",
     "title": "p-value：定義與預測力",
     "section": "參考文獻",
-    "text": "參考文獻\n\n\n1. Wassertheil-Smoller S, Smoller J. Biostatistics and Epidemiology: A Primer for Health and Biomedical Professionals. 5th ed. Springer; 2024. doi:10.1007/978-3-031-53043-2\n\n\n2. Sterne JAC, Davey Smith G. Sifting the Evidence—What’s Wrong with Significance Tests? BMJ. 2001;322(7280):226–231. doi:10.1136/bmj.322.7280.226\n\n\n3. Sullivan LM. Hypothesis Testing Procedures. In: Essentials of Biostatistics in Public Health. 4th ed. Jones & Bartlett Learning; 2023:chap 7.\n\n\n\n…"
+    "text": "參考文獻\n\n\n1. Wassertheil-Smoller S, Smoller J. Biostatistics and Epidemiology: A Primer for Health and Biomedical Professionals. 5th ed. Springer; 2024. doi:10.1007/978-3-031-53043-2\n\n\n2. Sterne JAC, Davey Smith G. Sifting the Evidence—What’s Wrong with Significance Tests? BMJ. 2001;322(7280):226–231. doi:10.1136/bmj.322.7280.226\n\n\n3. Sullivan LM. Hypothesis Testing Procedures. In: Essentials of Biostatistics in Public Health. 4th ed. Jones & Bartlett Learning; 2023:chap 7.\n\n\n\n 下一篇：p-value：判別流程 →"
   },
   {
     "objectID": "map.html",
@@ -35,10 +35,31 @@
     "text": "Hover over a dot to see its connections. Click a dot to open the post. Drag dots to move them, and scroll to zoom.\n\n\n\n\n\n\n{\n  const width = 900, height = 650;\n  const nodes = graph.nodes.map(d =&gt; Object.assign({}, d));\n  const links = graph.links.map(d =&gt; Object.assign({}, d));\n\n  const degree = new Map(nodes.map(d =&gt; [d.id, 0]));\n  const neighbors = new Map(nodes.map(d =&gt; [d.id, new Set([d.id])]));\n  links.forEach(l =&gt; {\n    degree.set(l.source, degree.get(l.source) + 1);\n    degree.set(l.target, degree.get(l.target) + 1);\n    neighbors.get(l.source).add(l.target);\n    neighbors.get(l.target).add(l.source);\n  });\n\n  const sim = d3.forceSimulation(nodes)\n    .force(\"link\", d3.forceLink(links).id(d =&gt; d.id).distance(70))\n    .force(\"charge\", d3.forceManyBody().strength(-150))\n    .force(\"x\", d3.forceX(width / 2).strength(0.05))\n    .force(\"y\", d3.forceY(height / 2).strength(0.05))\n    .force(\"collide\", d3.forceCollide(14));\n\n  const svg = d3.create(\"svg\")\n    .attr(\"viewBox\", [0, 0, width, height])\n    .style(\"width\", \"100%\").style(\"height\", \"auto\")\n    .style(\"font-family\", \"sans-serif\");\n  const g = svg.append(\"g\");\n  svg.call(d3.zoom().scaleExtent([0.3, 4])\n    .on(\"zoom\", e =&gt; g.attr(\"transform\", e.transform)));\n\n  const link = g.append(\"g\").selectAll(\"line\").data(links).join(\"line\")\n    .attr(\"stroke\", \"#bbb\").attr(\"stroke-opacity\", 0.5);\n\n  const node = g.append(\"g\").selectAll(\"circle\").data(nodes).join(\"circle\")\n    .attr(\"r\", d =&gt; (d.type === \"category\" ? 7 : 4) + Math.sqrt(degree.get(d.id)) * 2)\n    .attr(\"fill\", d =&gt; d.type === \"category\" ? \"#8b5cf6\" : \"#888\")\n    .style(\"cursor\", \"pointer\")\n    .on(\"click\", (e, d) =&gt; { window.location.href = d.url; })\n    .call(d3.drag()\n      .on(\"start\", (e, d) =&gt; { if (!e.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })\n      .on(\"drag\",  (e, d) =&gt; { d.fx = e.x; d.fy = e.y; })\n      .on(\"end\",   (e, d) =&gt; { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));\n\n  const label = g.append(\"g\").selectAll(\"text\").data(nodes).join(\"text\")\n    .text(d =&gt; d.label)\n    .attr(\"font-size\", 11).attr(\"text-anchor\", \"middle\").attr(\"dy\", -12)\n    .attr(\"fill\", \"#333\").attr(\"pointer-events\", \"none\")\n    .attr(\"opacity\", d =&gt; d.type === \"category\" ? 1 : 0);\n\n  const touches = (l, d) =&gt; l.source.id === d.id || l.target.id === d.id;\n  node.on(\"mouseover\", (e, d) =&gt; {\n      const nb = neighbors.get(d.id);\n      node.attr(\"opacity\", n =&gt; nb.has(n.id) ? 1 : 0.15);\n      link.attr(\"stroke\", l =&gt; touches(l, d) ? \"#8b5cf6\" : \"#bbb\")\n          .attr(\"stroke-opacity\", l =&gt; touches(l, d) ? 1 : 0.1);\n      label.attr(\"opacity\", n =&gt; nb.has(n.id) ? 1 : 0);\n    })\n    .on(\"mouseout\", () =&gt; {\n      node.attr(\"opacity\", 1);\n      link.attr(\"stroke\", \"#bbb\").attr(\"stroke-opacity\", 0.5);\n      label.attr(\"opacity\", n =&gt; n.type === \"category\" ? 1 : 0);\n    });\n\n  sim.on(\"tick\", () =&gt; {\n    link.attr(\"x1\", d =&gt; d.source.x).attr(\"y1\", d =&gt; d.source.y)\n        .attr(\"x2\", d =&gt; d.target.x).attr(\"y2\", d =&gt; d.target.y);\n    node.attr(\"cx\", d =&gt; d.x).attr(\"cy\", d =&gt; d.y);\n    label.attr(\"x\", d =&gt; d.x).attr(\"y\", d =&gt; d.y);\n  });\n  invalidation.then(() =&gt; sim.stop());\n  return svg.node();\n}"
   },
   {
+    "objectID": "posts/zh-p-value-flowchart/index.html",
+    "href": "posts/zh-p-value-flowchart/index.html",
+    "title": "p-value：判別流程",
+    "section": "",
+    "text": "在討論假說檢定的結果（p-value）時，我們心中要先有兩個概念：\n\n假說檢定的前提是實驗設計沒有錯誤。如果研究中存在嚴重的偏差（bias），即使結果顯著，也不代表真實。\n用假說檢定證明有關聯（association），不代表證明了因果關係（causality），後者需要在嚴謹的研究設計下才能成立。\n\n在認知這些限制的情形下，我們可以跟著以下流程圖判讀：\n\n\n\n  Decision tree when looking at p-value\n  點選任一步驟，下方會顯示說明\n  \n     顯示所有重點（overview）\n  \n\n  \n    \n      \n        \n          \n        \n        \n          \n        \n        \n          \n        \n      \n    \n\n    \n    \n\n    \n    \n    \n\n    \n    \n\n    \n    \n\n    \n    \n    \n    \n    \n    \n\n    \n    \n    \n  \n\n  \n    示意圖：滑鼠移到（或點一下）上方的結論 ①–④，對應的 95% CI 會亮起來"
+  },
+  {
+    "objectID": "posts/zh-p-value-flowchart/index.html#前言",
+    "href": "posts/zh-p-value-flowchart/index.html#前言",
+    "title": "p-value：判別流程",
+    "section": "",
+    "text": "在討論假說檢定的結果（p-value）時，我們心中要先有兩個概念：\n\n假說檢定的前提是實驗設計沒有錯誤。如果研究中存在嚴重的偏差（bias），即使結果顯著，也不代表真實。\n用假說檢定證明有關聯（association），不代表證明了因果關係（causality），後者需要在嚴謹的研究設計下才能成立。\n\n在認知這些限制的情形下，我們可以跟著以下流程圖判讀：\n\n\n\n  Decision tree when looking at p-value\n  點選任一步驟，下方會顯示說明\n  \n     顯示所有重點（overview）\n  \n\n  \n    \n      \n        \n          \n        \n        \n          \n        \n        \n          \n        \n      \n    \n\n    \n    \n\n    \n    \n    \n\n    \n    \n\n    \n    \n\n    \n    \n    \n    \n    \n    \n\n    \n    \n    \n  \n\n  \n    示意圖：滑鼠移到（或點一下）上方的結論 ①–④，對應的 95% CI 會亮起來"
+  },
+  {
+    "objectID": "posts/zh-p-value-flowchart/index.html#參考文獻",
+    "href": "posts/zh-p-value-flowchart/index.html#參考文獻",
+    "title": "p-value：判別流程",
+    "section": "參考文獻",
+    "text": "參考文獻\n\n\n1. Sainani KL. Clinical Versus Statistical Significance. PM&R. 2012;4(6):442–445. doi:10.1016/j.pmrj.2012.04.014\n\n\n2. Tommerdahl KL, Hu EA, Selvin E, et al. Coffee Consumption May Mitigate the Risk for Acute Kidney Injury: Results From the Atherosclerosis Risk in Communities Study. Kidney International Reports. 2022;7(7):1665–1672. doi:10.1016/j.ekir.2022.04.091\n\n\n3. Sainani KL. The Problem of Multiple Testing. PM&R. 2009;1(12):1098–1103. doi:10.1016/j.pmrj.2009.10.004\n\n\n4. Austin PC, Mamdani MM, Juurlink DN, Hux JE. Testing Multiple Statistical Hypotheses Resulted in Spurious Associations: A Study of Astrological Signs and Health. Journal of Clinical Epidemiology. 2006;59(9):964–969. doi:10.1016/j.jclinepi.2006.01.012\n\n\n5. Kang D, Yoo JW, Lee M, et al. Reduced Risk of Lung Cancer Associated With Sodium-Glucose Cotransporter-2 Inhibitors in Patients With COPD and Type 2 Diabetes Mellitus. CHEST. 2026;170(6):2000–2010. doi:10.1016/j.chest.2026.07.5208\n\n\n6. Moore MJ, Goldstein D, Hamm J, et al. Erlotinib Plus Gemcitabine Compared With Gemcitabine Alone in Patients With Advanced Pancreatic Cancer: A Phase III Trial of the National Cancer Institute of Canada Clinical Trials Group. Journal of Clinical Oncology. 2007;25(15):1960–1966. doi:10.1200/JCO.2006.07.9525\n\n\n7. Sainani KL. Interpreting 「Null」 Results. PM&R. 2013;5(6):520–523. doi:10.1016/j.pmrj.2013.05.003\n\n\n\n← 上一篇：p-value：定義與預測力"
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Sam’s EPI Notes",
     "section": "",
-    "text": "p-value：定義與預測力\n\n\n\np-value series\n\n中文\n\n\n\n\n\n\nDec 15, 2026\n\n\n\n\n\nNo matching items"
+    "text": "p-value：判別流程\n\n\n\np-value series\n\n中文\n\n\n\n\n\n\nDec 16, 2026\n\n\n\n\n\n\n\np-value：定義與預測力\n\n\n\np-value series\n\n中文\n\n\n\n\n\n\nDec 15, 2026\n\n\n\n\n\nNo matching items"
   }
 ]
