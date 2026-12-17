@@ -3,7 +3,7 @@ project:
 
 website:
   description: "Notes on epidemiology: core concepts, study designs, and paper commentary"
-  site-url: https://your-website-url.example.com # you must change this appropriately for RSS feeds to work properly
+  site-url: https://samhsu-epi.github.io/sam-epi-notes/
   title: "Sam's EPI Notes"
   navbar:
     right:

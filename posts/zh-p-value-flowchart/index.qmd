@@ -3,24 +3,24 @@ title: "p-value：判別流程"
 date: "2026-12-16"
 author:
   - name: Sam Hsu
-  - name: 
-    affiliation: "審稿"
 categories: [p-value series, 中文]
 bibliography: references.bib
 csl: ama.csl
 nocite: |
   @*
 lang: zh-TW
-draft: true
 ---
 
+## 前言
 
+在討論假說檢定的結果（p-value）時，我們心中要先有兩個概念：
 
+1. 假說檢定的前提是實驗設計沒有錯誤。如果研究中存在嚴重的偏差（bias），即使結果顯著，也不代表真實。
+2. 用假說檢定證明有關聯（association），不代表證明了因果關係（causality），後者需要在嚴謹的研究設計下才能成立。
 
+在認知這些限制的情形下，我們可以跟著以下流程圖判讀：
 
-
-
-
+{{< include _flowchart.qmd >}}
 
 
 ## 參考文獻
@@ -29,5 +29,6 @@ draft: true
 :::
 
 ::: {.post-nav}
-...
+[← 上一篇：p-value：定義與預測力](../zh-p-value-def/index.qmd)
+<span></span>
 :::

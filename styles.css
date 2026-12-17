@@ -54,3 +54,35 @@
   font-size: 1.3em;
   margin: 1em 0 0;
 }
+
+/* ===== 上一篇／下一篇 ===== */
+.post-nav {
+  margin: 3em 0 1em;
+  padding-top: 1.5em;
+  border-top: 1px solid #ddd;
+}
+/* Quarto 會把連結包在 <p> 裡，所以排版要設在 <p> 上 */
+.post-nav > p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  margin: 0;
+}
+.post-nav a {
+  display: inline-block;
+  padding: 0.6em 1.1em;
+  border: 1.5px solid #d9cfbf;
+  border-radius: 8px;
+  background: #faf6ef;
+  color: #b5532c;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.post-nav a:hover { background: #f6e6dc; border-color: #b5532c; }
+@media (max-width: 600px) {
+  .post-nav > p { flex-direction: column; align-items: stretch; }
+  .post-nav span:empty { display: none; }
+  .post-nav a { text-align: center; }
+}
