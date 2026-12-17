@@ -19,3 +19,4 @@ format:
       - cosmo
       - brand
     css: styles.css
+    include-in-header: goatcounter.html
