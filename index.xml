@@ -166,6 +166,20 @@
 .fc-ci-svg .bar.on line { stroke-width: 5; }
 .fc-node.fc-hl { border-color: var(--fc-accent) !important; box-shadow: 0 0 0 3px var(--fc-accent-bg); }
 
+/* 事後檢定力曲線 */
+.fc-pw { max-width: 26em; margin: 0.6em auto 0; }
+.fc-pw-svg { width: 100%; height: auto; display: block; }
+.fc-pw-svg text { font-family: inherit; }
+.fc-pw-svg .ax { stroke: var(--fc-muted); stroke-width: 1.2; }
+.fc-pw-svg .tk { fill: var(--fc-muted); font-size: 12px; }
+.fc-pw-svg .curve { fill: none; stroke: var(--fc-accent); stroke-width: 2.5; }
+.fc-pw-svg .guide { stroke: var(--fc-muted); stroke-width: 1; stroke-dasharray: 4 3; }
+.fc-pw-svg .guide.hl { stroke: var(--fc-nonsig); }
+.fc-pw-svg .dot { fill: var(--fc-muted); }
+.fc-pw-svg .dot.hl { fill: var(--fc-nonsig); }
+.fc-pw-svg .lbl { font-size: 12px; font-weight: 700; fill: var(--fc-text); }
+.fc-pw-svg .lbl.hl { fill: var(--fc-nonsig); }
+
 /* 說明面板 */
 .fc-panel {
   margin: 1.5em auto 0;
@@ -186,7 +200,7 @@
 .fc-p-desc ul, .fc-p-desc ol { margin: 0.2em 0 0.9em; padding-left: 1.3em; }
 .fc-p-desc li { margin-bottom: 0.25em; }
 .fc-p-desc :last-child { margin-bottom: 0; }
-.fc-p-desc .fc-cite { color: var(--fc-accent); text-decoration: none; }
+.fc-p-desc .fc-cite, .fc-p-key .fc-cite { color: var(--fc-accent); text-decoration: none; }
 .fc-p-desc .fc-cite:hover { text-decoration: underline; }
 .fc-p-desc .fc-more { margin-top: 1em; font-size: 0.92em; color: var(--fc-muted); }
 .fc-p-desc .fc-more a { color: var(--fc-accent); font-weight: 600; text-decoration: none; }
@@ -940,13 +954,278 @@ mean (95% CI)</th>
     power: {
       title: "檢定力（power）夠嗎？",
       key: "無法證明有效果，也可能是偽陰性；不需計算，直接看 95% 信賴區間",
+      keyCite: ["riffenburgh2012", "goodman1994"],
       desc: `
-        <p>檢定力（power）是在 H1 為真時，能正確檢測出差異的機率。效果量（effect size）小、樣本數（sample size）少或變異（variability）大，都會讓檢定力下降：</p>
-        <p class="fc-formula">Power ≈ Φ( Δ ／ SE − z<sub>1−α/2</sub> )，　SE = σ × √( 1/n<sub>1</sub> + 1/n<sub>2</sub> )</p>
-        <p class="fc-note">Δ 是兩組的真實差異，σ 是標準差，n<sub>1</sub>、n<sub>2</sub> 是兩組的樣本數，Φ 是標準常態分布的累積機率。Δ 越大、σ 越小、n 越大，檢定力就越高。</p>
-        <p>在研究中，<strong>最小組別的樣本數對檢定力的影響最大，而非總樣本數</strong><sup><a class="fc-cite" data-cite="sainani2013" href="#ref-sainani2013"></a></sup>。從公式也看得出來，√(1/n<sub>1</sub> + 1/n<sub>2</sub>) 主要由比較小的那組決定。例如總共 1,050 人：如果分成 1,000 人和 50 人，√(1/1000 + 1/50) ≈ 0.145；如果兩組各 525 人，則只有 ≈ 0.062，SE 相差兩倍多。也因此在次族群分析（subgroup analysis）中，原本的樣本會被切成大小不一的小組，幾乎無法保有足夠的檢定力。</p>
+        <p>檢定力（power）是在 H1 為真時，能正確檢測出差異的機率。效果量（effect size）小、樣本數（sample size）少或變異（variability）大，都會讓檢定力下降。</p>
+        <p>在研究中，<strong>最小組別的樣本數對檢定力的影響最大，而非總樣本數</strong><sup><a class="fc-cite" data-cite="sainani2013" href="#ref-sainani2013"></a></sup>，也因此在次族群分析（subgroup analysis）中，原本的樣本會被切成大小不一的小組，幾乎無法保有足夠的檢定力。</p>
+        <details class="fc-acc">
+          <summary>延伸：哪個樣本數量決定了檢定力</summary>
+          <div class="fc-acc-body">
+            <p>比較兩組時，檢定力可以寫成：</p>
+            <p class="fc-formula">Power ≈ Φ( 效果 ／ SE − z<sub>1−α/2</sub> )</p>
+            <p>其中的「效果」和 SE，會依結果的類型而不同：</p>
+            <div class="fc-tbl-wrap">
+              
+<table class="fc-tbl caption-top" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">結果類型</th>
+<th data-quarto-table-cell-role="th">例子</th>
+<th data-quarto-table-cell-role="th">效果</th>
+<th data-quarto-table-cell-role="th">SE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>連續變項</td>
+<td>血壓、血紅素</td>
+<td>Δ（兩組平均差）</td>
+<td>σ × √( 1/n<sub>1</sub> + 1/n<sub>2</sub> )</td>
+</tr>
+<tr class="even">
+<td>二元變項（binary）</td>
+<td>有沒有發生 AMI</td>
+<td>|ln RR|</td>
+<td>≈ √( 1/d<sub>1</sub> + 1/d<sub>2</sub> )</td>
+</tr>
+<tr class="odd">
+<td>存活分析</td>
+<td>死亡、癌症的發生時間</td>
+<td>|ln HR|</td>
+<td>≈ √( 1/d<sub>1</sub> + 1/d<sub>2</sub> )</td>
+</tr>
+</tbody>
+</table>
+
+            </div>
+            <p class="fc-note">n<sub>1</sub>、n<sub>2</sub> 是兩組的樣本數，d<sub>1</sub>、d<sub>2</sub> 是兩組發生事件的人數，σ 是標準差，z<sub>1−α/2</sub> 是臨界值（α = 0.05 時為 1.96），Φ 是標準常態分布的累積機率。二元變項的 SE 是事件不常見時的近似值。效果越大、SE 越小，檢定力就越高。</p>
+            <p>從公式也看得出來，√(1/n<sub>1</sub> + 1/n<sub>2</sub>) 主要由比較小的那組決定。例如總共 1,050 人：如果分成 1,000 人和 50 人，√(1/1000 + 1/50) ≈ 0.145；如果兩組各 525 人，則只有 ≈ 0.062，SE 相差兩倍多。不過這是針對連續變項而言，因為每個參與者都能提供一個有意義的數值。對二元變項或存活分析來說，只有發生事件的人是 1，其他人都是 0，主要的資訊來自發生事件的人，所以 SE 裡的 n 換成了 d，決定檢定力的是<strong>事件數</strong>，而不是總人數。</p>
+          </div>
+        </details>
+        <details class="fc-acc">
+          <summary>Example</summary>
+          <div class="fc-acc-body">
+            <p>Zhang 等人在 Women's Health Study 中進行前瞻性世代研究，納入 38,454 位基線時沒有癌症和心血管疾病的美國女性，以問卷評估每日飲酒量（g/day），平均追蹤約 10 年（1992–2004），共發現 1,484 例乳癌<sup><a class="fc-cite" data-cite="zhang2007" href="#ref-zhang2007"></a></sup>。</p>
+            <div class="fc-tbl-wrap">
+              
+<table class="fc-tbl caption-top" data-quarto-postprocess="true">
+<caption>Relative risks of breast cancer according to alcohol consumption（節錄）</caption>
+<thead>
+<tr class="header">
+<th rowspan="2" data-quarto-table-cell-role="th">Breast cancer</th>
+<th colspan="6" class="num" data-quarto-table-cell-role="th">Alcohol consumption (g/day)</th>
+<th rowspan="2" class="num" data-quarto-table-cell-role="th">p for trend</th>
+</tr>
+<tr class="even">
+<th class="num" data-quarto-table-cell-role="th">None</th>
+<th class="num" data-quarto-table-cell-role="th">0.1–4.9</th>
+<th class="num" data-quarto-table-cell-role="th">5.0–9.9</th>
+<th class="num" data-quarto-table-cell-role="th">10.0–14.9</th>
+<th class="num" data-quarto-table-cell-role="th">15.0–29.9</th>
+<th class="num" data-quarto-table-cell-role="th">≥30.0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td colspan="8" class="fc-tbl-group">Invasive and in situ tumors（n = 1,484）</td>
+</tr>
+<tr class="even">
+<td>No. of cases</td>
+<td class="num">516</td>
+<td class="num">549</td>
+<td class="num">181</td>
+<td class="num">109</td>
+<td class="num">88</td>
+<td class="num">41</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>RR (95% CI)</td>
+<td class="num">1.00</td>
+<td class="num">1.02 (0.90–1.15)</td>
+<td class="num">1.13 (0.95–1.34)</td>
+<td class="num">1.14 (0.92–1.40)</td>
+<td class="num">1.16 (0.92–1.45)</td>
+<td class="num">1.32 (0.96–1.82)</td>
+<td class="num">0.02</td>
+</tr>
+<tr class="even">
+<td colspan="8" class="fc-tbl-group">Invasive tumors（n = 1,190）</td>
+</tr>
+<tr class="odd">
+<td>No. of cases</td>
+<td class="num">421</td>
+<td class="num">438</td>
+<td class="num">133</td>
+<td class="num">89</td>
+<td class="num">73</td>
+<td class="num">36</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>RR (95% CI)</td>
+<td class="num">1.00</td>
+<td class="num">1.00 (0.88–1.15)</td>
+<td class="num">1.03 (0.84–1.25)</td>
+<td class="num">1.16 (0.92–1.47)</td>
+<td class="num">1.19 (0.93–1.53)</td>
+<td class="num">1.43 (1.02–2.02)</td>
+<td class="num">0.01</td>
+</tr>
+<tr class="odd">
+<td colspan="8" class="fc-tbl-group">ER+PR+ tumors（n = 804）</td>
+</tr>
+<tr class="even">
+<td>No. of cases</td>
+<td class="num">286</td>
+<td class="num">295</td>
+<td class="num">84</td>
+<td class="num">66</td>
+<td class="num">50</td>
+<td class="num">23</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>RR (95% CI)</td>
+<td class="num">1.00</td>
+<td class="num">1.00 (0.84–1.18)</td>
+<td class="num">0.96 (0.75–1.24)</td>
+<td class="num">1.29 (0.98–1.70)</td>
+<td class="num">1.23 (0.91–1.68)</td>
+<td class="num">1.39 (0.90–2.15)</td>
+<td class="num">0.02</td>
+</tr>
+<tr class="even">
+<td colspan="8" class="fc-tbl-group">ER+PR− tumors（n = 125）</td>
+</tr>
+<tr class="odd">
+<td>No. of cases</td>
+<td class="num">41</td>
+<td class="num">49</td>
+<td class="num">16</td>
+<td class="num">8</td>
+<td class="num">9</td>
+<td class="num hl">2</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>RR (95% CI)</td>
+<td class="num">1.00</td>
+<td class="num">1.13 (0.74–1.72)</td>
+<td class="num">1.21 (0.67–2.18)</td>
+<td class="num">1.01 (0.47–2.17)</td>
+<td class="num">1.39 (0.67–2.90)</td>
+<td class="num hl">0.69 (0.17–2.88)</td>
+<td class="num">0.97</td>
+</tr>
+</tbody>
+</table>
+
+            </div>
+            <p class="fc-tbl-note">Adapted from Zhang et al. (2007), Table 2. RR from multivariable models (adjusted for age, randomized treatment assignment, reproductive factors, menopausal status and hormone use, body mass index, family history, benign breast disease, physical activity, multivitamin use, and total energy intake).</p>
+            <ol>
+              <li>這篇用的是存活分析，因此檢定力要看發生乳癌的<strong>事件數</strong>；事件數越多，估計越精確，95% 信賴區間也就越窄。</li>
+              <li>比較單純的分類，例如所有乳癌或侵襲性乳癌，原本的事件數就多，即使拆成不同的飲酒級距，95% 信賴區間的範圍也還可以接受。不過要注意，飲酒量越高的組別，個案數越少，95% 信賴區間也越寬；但整體來看，趨勢檢定是顯著的（p for trend &lt; 0.05）。</li>
+              <li>少見的分型（ER+PR−）個案數很少，在各個分組中 95% 信賴區間都很寬，趨勢檢定也不顯著（p for trend = 0.97）。例如每天飲酒 ≥ 30 g 的組別只有 2 例，RR 0.69（0.17–2.88），幾乎無法下任何結論。</li>
+            </ol>
+          </div>
+        </details>
         <p>但對讀文獻的人來說，檢定力已經由試驗前的所有條件決定，並內化在 95% 信賴區間裡了。如果<strong>這個區間不包含有臨床意義的效果</strong>（例如有意義的門檻是降低 20% 風險，但結果是 RR 0.95–1.08），就<strong>可以說我們沒有觀察到有興趣的差異，在決策上接受 H0</strong>，這時檢定力夠不夠已經不重要了；如果這個區間同時包含有意義和沒有意義的範圍（例如 RR 0.66–1.01），那就是檢定力不足。</p>
-        <blockquote class="fc-quote">“Failure to prove an effect is not proof of no effect.”</blockquote>`
+        <blockquote class="fc-quote">“Failure to prove an effect is not proof of no effect.”</blockquote>
+        <details class="fc-acc">
+          <summary>延伸：為什麼不需要事後計算檢定力（post hoc power analysis）？</summary>
+          <div class="fc-acc-body">
+            <p>檢定力的估算只有在設計研究時有意義，事後（我們讀文章時）並不能提供更多的證據。常見的論述是：當 p-value 不顯著時，我們需要鑑別 (1) 是檢定力不夠，所以測不出有差（偽陰性），或 (2) 真的沒有差（H0 為真），此時需要利用檢定力來判別。但問題是，此時檢定力真的能提供更多的資訊嗎？</p>
+            <p><em><u>我們假設一個情境：</u></em>很多人想知道 statin 能不能降低 65 歲以上高風險族群急性心肌梗塞（AMI）的發生率。臨床上認為要降低 20%（RR ≤ 0.80）才有意義，其他依照常見的設定，α = 0.05、檢定力 80%；過去文獻告訴我們，這個族群未使用 statin 的 AMI 發生率約為 5%。所以我們的假設是：</p>
+            <ul>
+              <li>H0：RR = 1（statin 組和對照組的 AMI 發生率相同）</li>
+              <li>H1：RR = 0.80（statin 讓 AMI 發生率降低 20%）</li>
+            </ul>
+            <p>在這些條件下，每組只需要收約 6,800 人（總共約 610 個 AMI 事件），就有 80% 的機會偵測到 20% 的風險降低。後來我們讀到一篇大型資料庫研究，使用相同的假設，每組收了 40,000 人，結果如下表，p = 0.51，不顯著。</p>
+            <div class="fc-tbl-wrap">
+              
+<table class="fc-tbl caption-top" data-quarto-postprocess="true">
+<caption>假設情境的研究結果（數據為虛構）</caption>
+<thead>
+<tr class="header">
+<th class="num" data-quarto-table-cell-role="th">每組人數</th>
+<th class="num" data-quarto-table-cell-role="th">AMI：statin 組</th>
+<th class="num" data-quarto-table-cell-role="th">AMI：未使用組</th>
+<th class="num" data-quarto-table-cell-role="th">RR (95% CI)</th>
+<th class="num" data-quarto-table-cell-role="th">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="num">40,000</td>
+<td class="num">1,960 (4.9%)</td>
+<td class="num">2,000 (5.0%)</td>
+<td class="num">0.98 (0.92–1.04)</td>
+<td class="num">0.51</td>
+</tr>
+</tbody>
+</table>
+
+            </div>
+            <p>如果算事後檢定力，代入論文觀察到的 RR = 0.98，只得到 10%，看起來檢定力嚴重不足；但依照事前的設定，針對 RR 0.80，這麼大的樣本數，檢定力幾乎是 100%。那這個研究到底是不是檢定力不足？</p>
+            <p>問題出在事後檢定力代入的是「觀察到的效果」。觀察到的效果除以標準誤，正好就是算 p 值用的檢定統計量，所以<strong>事後檢定力完全由 p 值決定</strong>：</p>
+            <div class="fc-tbl-wrap">
+              
+<table class="fc-tbl fc-steps caption-top" data-quarto-postprocess="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">步驟</th>
+<th data-quarto-table-cell-role="th">怎麼算</th>
+<th class="num" data-quarto-table-cell-role="th">本例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>① 檢定統計量 z</td>
+<td>觀察到的效果 ÷ 標準誤<br />
+= ln(RR) ÷ SE</td>
+<td class="num">ln(0.98) ÷ 0.031 ≈ −0.65</td>
+</tr>
+<tr class="even">
+<td>② p-value</td>
+<td>用 |z| 查常態分布</td>
+<td class="num">|z| = 0.65 → p = 0.51</td>
+</tr>
+<tr class="odd">
+<td>③ 事後檢定力</td>
+<td><strong>同一個 |z|</strong>，減掉 1.96 再查常態分布</td>
+<td class="num">0.65 − 1.96 = −1.31 → 10%</td>
+</tr>
+</tbody>
+</table>
+
+            </div>
+            <p class="fc-note">1.96 是 α = 0.05（雙尾）的臨界值；「查常態分布」就是用標準常態分布換算成機率。</p>
+            <p>② 和 ③ 用的是同一個 z，所以只要知道 p，事後檢定力就跟著確定了：p = 0.05 時一定是 50%，p 越大就越低（見下圖）。換句話說，<strong>只要結果不顯著，事後檢定力就一定低於 50%，沒有提供任何新的資訊</strong><sup><a class="fc-cite" data-cite="hoenig2001" href="#ref-hoenig2001"></a></sup>。檢定力的假設是「如果真實效果是 X，這個研究有多少機會測到？」，但事後檢定力把 X 偷換成觀察到的 RR，而這個 RR 不等於真實效果，更<strong>不能拿來否決我們原本設定的 H1</strong>。</p>
+            <div class="fc-pw">
+              <svg class="fc-pw-svg" viewBox="0 0 420 300" role="img" aria-label="事後檢定力與 p 值的關係">
+                <line class="ax" x1="52" y1="256" x2="404" y2="256"/>
+                <line class="ax" x1="52" y1="256" x2="52" y2="14"/>
+                <line class="ax" x1="52.0" y1="256" x2="52.0" y2="261"/><text class="tk" x="52.0" y="274" text-anchor="middle">0.0</text><line class="ax" x1="122.4" y1="256" x2="122.4" y2="261"/><text class="tk" x="122.4" y="274" text-anchor="middle">0.2</text><line class="ax" x1="192.8" y1="256" x2="192.8" y2="261"/><text class="tk" x="192.8" y="274" text-anchor="middle">0.4</text><line class="ax" x1="263.2" y1="256" x2="263.2" y2="261"/><text class="tk" x="263.2" y="274" text-anchor="middle">0.6</text><line class="ax" x1="333.6" y1="256" x2="333.6" y2="261"/><text class="tk" x="333.6" y="274" text-anchor="middle">0.8</text><line class="ax" x1="404.0" y1="256" x2="404.0" y2="261"/><text class="tk" x="404.0" y="274" text-anchor="middle">1.0</text><line class="ax" x1="47" y1="256.0" x2="52" y2="256.0"/><text class="tk" x="44" y="260.0" text-anchor="end">0%</text><line class="ax" x1="47" y1="207.6" x2="52" y2="207.6"/><text class="tk" x="44" y="211.6" text-anchor="end">20%</text><line class="ax" x1="47" y1="159.2" x2="52" y2="159.2"/><text class="tk" x="44" y="163.2" text-anchor="end">40%</text><line class="ax" x1="47" y1="110.8" x2="52" y2="110.8"/><text class="tk" x="44" y="114.8" text-anchor="end">60%</text><line class="ax" x1="47" y1="62.4" x2="52" y2="62.4"/><text class="tk" x="44" y="66.4" text-anchor="end">80%</text><line class="ax" x1="47" y1="14.0" x2="52" y2="14.0"/><text class="tk" x="44" y="18.0" text-anchor="end">100%</text>
+                <line class="guide" x1="52" y1="135.0" x2="69.6" y2="135.0"/><line class="guide" x1="69.6" y1="135.0" x2="69.6" y2="256"/>
+                <line class="guide hl" x1="52" y1="232.6" x2="231.5" y2="232.6"/><line class="guide hl" x1="231.5" y1="232.6" x2="231.5" y2="256"/>
+                <path class="curve" d="M52.2,29.5 L52.6,43.5 L53.1,52.2 L53.5,58.9 L54.0,64.5 L54.4,69.3 L54.9,73.5 L55.3,77.4 L55.8,80.9 L56.2,84.1 L56.6,87.1 L57.1,89.9 L57.5,92.5 L58.0,95.0 L58.4,97.4 L58.9,99.6 L59.3,101.8 L59.8,103.8 L60.2,105.8 L60.7,107.6 L61.1,109.4 L61.6,111.2 L62.0,112.9 L62.5,114.5 L62.9,116.0 L63.3,117.6 L63.8,119.0 L64.2,120.5 L64.7,121.9 L65.1,123.2 L65.6,124.5 L66.0,125.8 L66.5,127.1 L66.9,128.3 L67.4,129.5 L67.8,130.6 L68.3,131.8 L68.7,132.9 L69.2,133.9 L69.6,135.0 L69.6,135.0 L72.4,141.2 L75.2,146.7 L78.0,151.6 L80.8,156.1 L83.7,160.2 L86.5,164.0 L89.3,167.5 L92.1,170.7 L94.9,173.8 L97.7,176.6 L100.5,179.3 L103.3,181.8 L106.1,184.2 L108.9,186.4 L111.8,188.6 L114.6,190.6 L117.4,192.6 L120.2,194.4 L123.0,196.2 L125.8,197.9 L128.6,199.5 L131.4,201.0 L134.2,202.5 L137.0,204.0 L139.9,205.3 L142.7,206.7 L145.5,207.9 L148.3,209.2 L151.1,210.4 L153.9,211.5 L156.7,212.6 L159.5,213.7 L162.3,214.7 L165.1,215.7 L168.0,216.7 L170.8,217.6 L173.6,218.6 L176.4,219.4 L179.2,220.3 L182.0,221.1 L184.8,221.9 L187.6,222.7 L190.4,223.5 L193.2,224.2 L196.1,225.0 L198.9,225.7 L201.7,226.4 L204.5,227.0 L207.3,227.7 L210.1,228.3 L212.9,228.9 L215.7,229.5 L218.5,230.1 L221.3,230.7 L224.2,231.2 L227.0,231.8 L229.8,232.3 L232.6,232.8 L235.4,233.3 L238.2,233.8 L241.0,234.3 L243.8,234.8 L246.6,235.2 L249.4,235.7 L252.3,236.1 L255.1,236.5 L257.9,236.9 L260.7,237.4 L263.5,237.8 L266.3,238.1 L269.1,238.5 L271.9,238.9 L274.7,239.3 L277.5,239.6 L280.4,240.0 L283.2,240.3 L286.0,240.6 L288.8,241.0 L291.6,241.3 L294.4,241.6 L297.2,241.9 L300.0,242.2 L302.8,242.5 L305.6,242.8 L308.5,243.1 L311.3,243.4 L314.1,243.6 L316.9,243.9 L319.7,244.2 L322.5,244.4 L325.3,244.7 L328.1,244.9 L330.9,245.1 L333.7,245.4 L336.6,245.6 L339.4,245.8 L342.2,246.1 L345.0,246.3 L347.8,246.5 L350.6,246.7 L353.4,246.9 L356.2,247.1 L359.0,247.3 L361.8,247.5 L364.7,247.7 L367.5,247.9 L370.3,248.0 L373.1,248.2 L375.9,248.4 L378.7,248.6 L381.5,248.7 L384.3,248.9 L387.1,249.0 L389.9,249.2 L392.8,249.4 L395.6,249.5 L398.4,249.7 L401.2,249.8 L404.0,250.0"/>
+                <circle class="dot" cx="69.6" cy="135.0" r="4"/>
+                <circle class="dot hl" cx="231.5" cy="232.6" r="5"/>
+                <text class="lbl" x="77.6" y="129.0">p = 0.05 → 50%</text>
+                <text class="lbl hl" x="239.5" y="222.6">本研究：p = 0.51 → 10%</text>
+                <text class="tk" x="228.0" y="294" text-anchor="middle">p-value（雙尾）</text>
+                <text class="tk" x="14" y="135.0" text-anchor="middle" transform="rotate(-90 14 135.0)">事後檢定力</text>
+              </svg>
+              <p class="fc-tbl-note">依 Hoenig &amp; Heisey (2001) Figure 1 的概念繪製，改為雙尾檢定（α = 0.05）。</p>
+            </div>
+          </div>
+        </details>`
     },
     endNoDiff: {
       title: "④ 可能真的沒有差",
@@ -1000,8 +1279,15 @@ mean (95% CI)</th>
     items.forEach(n => n.classList.toggle("active", n.dataset.key === key));
     pTitle.textContent = content[key].title;
     pKey.textContent = content[key].key;
+    // 小標題的引用（只顯示在下方說明面板）
+    if (content[key].keyCite) {
+      const cites = [].concat(content[key].keyCite);
+      const sup = document.createElement("sup");
+      sup.innerHTML = cites.map(c => `<a class="fc-cite" data-cite="${c}" href="#ref-${c}"></a>`).join(",");
+      pKey.appendChild(sup);
+    }
     pDesc.innerHTML = content[key].desc;
-    pDesc.querySelectorAll(".fc-cite").forEach(a => {
+    root.querySelectorAll(".fc-panel .fc-cite").forEach(a => {
       const ref = document.getElementById("ref-" + a.dataset.cite);
       const num = ref && ref.querySelector(".csl-left-margin");
       a.textContent = num ? num.textContent.replace(/[^\d]/g, "") : "*";
@@ -1172,6 +1458,11 @@ mean (95% CI)</th>
   draw();
 })();
 </script>
+<hr>
+</section>
+<section id="結論" class="level2">
+<h2 class="anchored" data-anchor-id="結論">結論</h2>
+<p>看到 p-value 時，我們常常陷入二分法的思維，把結果壓縮成「顯著」和「不顯著」。但更重要的是估計的觀點：「這個暴露或介入能產生多大的影響？」p-value 只是判斷結果是否可能來自隨機誤差的其中一個指標，效果有多大、估計有多精確，要看效果量和 95% 信賴區間。</p>
 </section>
 <section id="參考文獻" class="level2">
 <h2 class="anchored" data-anchor-id="參考文獻">參考文獻</h2>
@@ -1194,8 +1485,20 @@ mean (95% CI)</th>
 <div id="ref-moore2007" class="csl-entry">
 <div class="csl-left-margin">6. </div><div class="csl-right-inline">Moore MJ, Goldstein D, Hamm J, et al. Erlotinib Plus Gemcitabine Compared With Gemcitabine Alone in Patients With Advanced Pancreatic Cancer: A Phase <span>III</span> Trial of the National Cancer Institute of Canada Clinical Trials Group. <em>Journal of Clinical Oncology</em>. 2007;25(15):1960–1966. doi:<a href="https://doi.org/10.1200/JCO.2006.07.9525">10.1200/JCO.2006.07.9525</a></div>
 </div>
+<div id="ref-riffenburgh2012" class="csl-entry">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Riffenburgh RH. Managing Results of Analysis. In: <em>Statistics in Medicine</em>. 3rd ed. Elsevier; 2012. doi:<a href="https://doi.org/10.1016/B978-0-12-384864-2.00015-9">10.1016/B978-0-12-384864-2.00015-9</a></div>
+</div>
+<div id="ref-goodman1994" class="csl-entry">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Goodman SN, Berlin JA. The Use of Predicted Confidence Intervals When Planning Experiments and the Misuse of Power When Interpreting Results. <em>Annals of Internal Medicine</em>. 1994;121(3):200–206. doi:<a href="https://doi.org/10.7326/0003-4819-121-3-199408010-00008">10.7326/0003-4819-121-3-199408010-00008</a></div>
+</div>
 <div id="ref-sainani2013" class="csl-entry">
-<div class="csl-left-margin">7. </div><div class="csl-right-inline">Sainani KL. Interpreting <span>「Null」</span> Results. <em>PM&amp;R</em>. 2013;5(6):520–523. doi:<a href="https://doi.org/10.1016/j.pmrj.2013.05.003">10.1016/j.pmrj.2013.05.003</a></div>
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">Sainani KL. Interpreting <span>「Null」</span> Results. <em>PM&amp;R</em>. 2013;5(6):520–523. doi:<a href="https://doi.org/10.1016/j.pmrj.2013.05.003">10.1016/j.pmrj.2013.05.003</a></div>
+</div>
+<div id="ref-zhang2007" class="csl-entry">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">Zhang SM, Lee IM, Manson JE, Cook NR, Willett WC, Buring JE. Alcohol Consumption and Breast Cancer Risk in the <span>Women’s Health Study</span>. <em>American Journal of Epidemiology</em>. 2007;165(6):667–676. doi:<a href="https://doi.org/10.1093/aje/kwk054">10.1093/aje/kwk054</a></div>
+</div>
+<div id="ref-hoenig2001" class="csl-entry">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">Hoenig JM, Heisey DM. The Abuse of Power: The Pervasive Fallacy of Power Calculations for Data Analysis. <em>The American Statistician</em>. 2001;55(1):19–24. doi:<a href="https://doi.org/10.1198/000313001300339897">10.1198/000313001300339897</a></div>
 </div>
 </div>
 <div class="post-nav">
