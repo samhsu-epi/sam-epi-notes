@@ -1,0 +1,16 @@
+---
+title: "p-value：比較"
+author:
+  - name: Sam Hsu
+date: "2026-12-18"
+categories: [p-value series, 中文]
+bibliography: references.bib
+csl: ama.csl
+nocite: |
+  @*
+lang: zh-TW
+draft: true
+---
+
+## 前言
+
