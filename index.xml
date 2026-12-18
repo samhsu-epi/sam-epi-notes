@@ -142,7 +142,7 @@
 .fc-elbl.wrap { white-space: normal; max-width: 22%; line-height: 1.35; }
 
 /* 信賴區間示意圖 */
-.fc-ci { max-width: 34em; margin: 1.4em auto 0; }
+.fc-ci { max-width: 38em; margin: 1.4em auto 0; }
 .fc-ci-cap { text-align: center; font-size: 0.78em; color: var(--fc-muted); margin: 0 0 0.4em; }
 .fc-ci-svg { width: 100%; height: auto; display: block; overflow: visible; }
 .fc-ci-svg text { font-family: inherit; fill: var(--fc-text); }
@@ -160,6 +160,9 @@
 .fc-ci-svg .bar.nonsig line { stroke: var(--fc-nonsig); }
 .fc-ci-svg .bar.nonsig .pt { fill: var(--fc-nonsig); }
 .fc-ci-svg .bar .num { font-size: 15px; font-weight: 700; }
+.fc-ci-svg .sigtxt { font-size: 14px; font-weight: 700; }
+.fc-ci-svg .sigtxt.sig { fill: var(--fc-sig); }
+.fc-ci-svg .sigtxt.nonsig { fill: var(--fc-nonsig); }
 .fc-ci-svg .bar { transition: opacity .15s; cursor: pointer; }
 .fc-ci-svg.dim .bar { opacity: 0.25; }
 .fc-ci-svg.dim .bar.on { opacity: 1; }
@@ -1405,7 +1408,7 @@ mean (95% CI)</th>
   ];
   const ciSvg = root.querySelector(".fc-ci-svg");
   (function buildCI() {
-    const W = 560, L = 50, R = 30, top = 34, row = 34, H = top + row * ciBars.length + 34;
+    const W = 640, L = 130, R = 30, top = 34, row = 34, H = top + row * ciBars.length + 34;
     const xmin = 0.5, xmax = 1.2, X = v => L + (v - xmin) / (xmax - xmin) * (W - L - R);
     ciSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const yAxis = top + row * ciBars.length + 6;
@@ -1418,7 +1421,8 @@ mean (95% CI)</th>
     ciBars.forEach((b, i) => {
       const y = top + row * i + row / 2;
       h += `<g class="bar ${b.lane}" data-key="${b.key}">
-              <text class="num" x="${L - 30}" y="${y + 5}">${b.n}</text>
+              <text class="num" x="6" y="${y + 5}">${b.n}</text>
+              <text class="sigtxt ${b.lane}" x="72" y="${y + 5}" text-anchor="middle">${(b.hi < 1 || b.lo > 1) ? "✓" : "✕"}</text>
               <line x1="${X(b.lo)}" y1="${y}" x2="${X(b.hi)}" y2="${y}"/>
               <line x1="${X(b.lo)}" y1="${y - 6}" x2="${X(b.lo)}" y2="${y + 6}"/>
               <line x1="${X(b.hi)}" y1="${y - 6}" x2="${X(b.hi)}" y2="${y + 6}"/>
@@ -1431,6 +1435,7 @@ mean (95% CI)</th>
       h += `<text class="tick" x="${X(v)}" y="${yAxis + 19}" text-anchor="middle">${v.toFixed(1)}</text>`;
     });
     h += `<text class="tick" x="${W - R}" y="${yAxis + 33}" text-anchor="end">RR（95% CI）</text>`;
+    h += `<text class="ref-lbl" x="72" y="${top - 16}" text-anchor="middle" style="fill:var(--fc-text)">p &lt; 0.05？</text>`;
     ciSvg.innerHTML = h;
   })();
 
@@ -1462,7 +1467,7 @@ mean (95% CI)</th>
 </section>
 <section id="結論" class="level2">
 <h2 class="anchored" data-anchor-id="結論">結論</h2>
-<p>看到 p-value 時，我們常常陷入二分法的思維，把結果壓縮成「顯著」和「不顯著」。但更重要的是估計的觀點：「這個暴露或介入能產生多大的影響？」p-value 只是判斷結果是否可能來自隨機誤差的其中一個指標，效果有多大、估計有多精確，要看效果量和 95% 信賴區間。</p>
+<p>看到 p-value 時，我們常常陷入二分法的思維，把結果壓縮成「顯著」和「不顯著」。但更重要的是估計觀點：「這個暴露或介入能產生多大的影響？」p-value 只是判斷結果是否可能來自隨機誤差的其中一個指標，效果有多大、估計有多精確，要看效果量和 95% 信賴區間。</p>
 </section>
 <section id="參考文獻" class="level2">
 <h2 class="anchored" data-anchor-id="參考文獻">參考文獻</h2>
