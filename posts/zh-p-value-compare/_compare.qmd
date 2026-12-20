@@ -1,0 +1,69 @@
+```{=html}
+<div id="pv-widget" style="max-width:720px;margin:0 auto;padding:20px 24px;background:#191919;color:#efefef;border:1px solid #333;border-radius:12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;box-sizing:border-box;">
+<style>
+#pv-widget .row{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+#pv-widget .row label{font-size:14px;color:#9c9c9c;width:190px;flex-shrink:0}
+#pv-widget .row input[type=range]{flex:1;min-width:0;accent-color:#378ADD}
+#pv-widget .out{font-size:14px;font-weight:600;width:64px;flex-shrink:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#efefef}
+#pv-widget .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+#pv-widget .card{background:#262626;border-radius:8px;padding:12px 16px}
+#pv-widget .card .l{font-size:13px;color:#9c9c9c}
+#pv-widget .card .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:#efefef}
+#pv-widget .lg{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:#9c9c9c;margin-top:6px}
+#pv-widget .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+#pv-widget svg text{font-family:inherit}
+#pv-widget .note{margin:14px 0 0;font-size:15px;color:#efefef}
+#pv-widget .note b{color:#5AA2EE;font-variant-numeric:tabular-nums}
+@media (max-width:520px){#pv-widget .row{flex-wrap:wrap}#pv-widget .row label{width:100%}}
+</style>
+<div class="row"><label>變化量的標準差（σ）</label><input type="range" data-k="s" min="1" max="30" step="1" value="10"><div class="out" data-o="s"></div></div>
+<div class="row"><label>樣本數（n）</label><input type="range" data-k="n" min="30" max="200" step="1" value="30"><div class="out" data-o="n"></div></div>
+<div class="cards">
+<div class="card"><div class="l">標準誤 SE = σ/√n</div><div class="v" data-o="se"></div></div>
+<div class="card"><div class="l">達到顯著所需的最小觀察差異 = 1.96 × SE</div><div class="v" data-o="mde" style="color:#5AA2EE"></div></div>
+</div>
+<svg data-o="g" viewBox="0 0 680 300" width="100%" role="img" aria-label="虛無假設下的抽樣分布、顯著門檻與觀察到的效果"></svg>
+<div class="lg">
+<span><i style="background:#378ADD"></i>顯著門檻（p = 0.05）</span>
+<span><i style="background:#E76624;opacity:.45"></i>效果落在此區即顯著</span>
+</div>
+<p class="note">觀察到的 HbA1c 平均下降量至少需要 <b data-o="need"></b>，才能達到 p &lt; 0.05。</p>
+<script>
+(function(){
+const root=document.getElementById('pv-widget');
+const q=s=>root.querySelector(s);
+const inS=q('[data-k="s"]'),inN=q('[data-k="n"]');
+const X0=-1.5,X1=1.5,L=40,R=660,T=20,B=250;
+const sx=x=>L+(x-X0)/(X1-X0)*(R-L);
+function draw(){
+const s=parseInt(inS.value,10)/10,n=parseInt(inN.value,10);
+if(!(s>0&&n>0))return;
+q('[data-o="s"]').textContent=s.toFixed(1)+'%';
+q('[data-o="n"]').textContent=n;
+const se=s/Math.sqrt(n),crit=1.96*se;
+q('[data-o="se"]').textContent=se.toFixed(3)+'%';
+q('[data-o="mde"]').textContent=crit.toFixed(3)+'%';
+q('[data-o="need"]').textContent=crit.toFixed(2)+'%';
+const pdf=x=>Math.exp(-.5*(x/se)**2)/(se*Math.sqrt(2*Math.PI));
+const peak=pdf(0),sy=y=>B-y/peak*(B-T-30);
+const N=800,pts=[];
+for(let i=0;i<=N;i++){const x=X0+(X1-X0)*i/N;pts.push([x,pdf(x)]);}
+const area=(a,b)=>{const pp=pts.filter(v=>v[0]>=a&&v[0]<=b);if(!pp.length)return'';return'M'+sx(pp[0][0])+','+B+pp.map(v=>'L'+sx(v[0])+','+sy(v[1])).join('')+'L'+sx(pp[pp.length-1][0])+','+B+'Z';};
+let h='';
+h+='<path d="'+area(X0,-crit)+'" fill="#E76624" fill-opacity=".4"/><path d="'+area(crit,X1)+'" fill="#E76624" fill-opacity=".4"/>';
+h+='<path d="M'+pts.map(v=>sx(v[0])+','+sy(v[1])).join('L')+'" fill="none" stroke="#efefef" stroke-width="2"/>';
+h+='<line x1="'+L+'" y1="'+B+'" x2="'+R+'" y2="'+B+'" stroke="#474747"/>';
+for(let i=0;i<=6;i++){const t=-1.5+i*0.5;h+='<line x1="'+sx(t)+'" y1="'+B+'" x2="'+sx(t)+'" y2="'+(B+4)+'" stroke="#474747"/><text x="'+sx(t)+'" y="'+(B+18)+'" text-anchor="middle" font-size="12" fill="#9c9c9c">'+t.toFixed(1)+'</text>';}
+h+='<text x="'+sx(0)+'" y="'+(B+38)+'" text-anchor="middle" font-size="12" fill="#9c9c9c">觀察到的 HbA1c 平均下降量（效果量，effect size）</text>';
+h+='<line x1="'+sx(-crit)+'" y1="'+(T+20)+'" x2="'+sx(-crit)+'" y2="'+B+'" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="6 4"/>';
+const right=crit<0.8,dx=right?8:-8,anc=right?'start':'end';
+h+='<line x1="'+sx(crit)+'" y1="'+T+'" x2="'+sx(crit)+'" y2="'+B+'" stroke="#378ADD" stroke-width="4"/>';
+h+='<text x="'+(sx(crit)+dx)+'" y="'+(T+12)+'" text-anchor="'+anc+'" font-size="13" font-weight="600" fill="#5AA2EE">顯著門檻 '+crit.toFixed(2)+'%</text>';
+h+='<text x="'+(sx(crit)+dx)+'" y="'+(T+30)+'" text-anchor="'+anc+'" font-size="12" font-weight="600" fill="#F06363">下降量 ≥ 此值 → p &lt; 0.05</text>';
+q('[data-o="g"]').innerHTML=h;
+}
+[inS,inN].forEach(el=>el.addEventListener('input',draw));draw();
+})();
+</script>
+</div>
+```

@@ -36,5 +36,5 @@ lang: zh-TW
 
 ::: {.post-nav}
 [← 上一篇：p-value：定義與預測力](../zh-p-value-def/index.qmd)
-<span></span>
+[下一篇：p-value：可以互相比較嗎？ →](../zh-p-value-compare/index.qmd)
 :::

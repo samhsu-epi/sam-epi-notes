@@ -1,16 +1,276 @@
 ---
-title: "p-value：比較"
+title: "p-value：可以互相比較嗎？"
 author:
   - name: Sam Hsu
-date: "2026-12-18"
+date: "2026-12-20"
 categories: [p-value series, 中文]
 bibliography: references.bib
 csl: ama.csl
 nocite: |
   @*
 lang: zh-TW
-draft: true
 ---
 
 ## 前言
 
+即使 p-value 在判讀時有種種限制，也不妨礙它是一個好用的統計指標（是的……臨床醫師就是這麼容易便宜行事）。不過，除了錯誤地用它來判斷臨床意義之外，另一個常見的錯誤，是把不同假說下的 p-value 拿來互相比較，而這類錯誤往往極具誤導性。
+
+## 影響 p-value 的因素
+
+如〈[p-value：定義與預測力](../zh-p-value-def/index.qmd)〉中提到的：「p-value 是在 H0 成立時，得到和我們觀察到的結果一樣或更極端的機率。」所以我們要先知道，哪些因素會影響 p-value。
+
+影響 p-value 的因素包括：樣本數（sample size）、變異程度（standard deviation 或 variability）和效果量（effect size）。假設現在的 H0 是「實驗組和對照組的平均血糖差 = 0」，大家可以透過下方的滑桿感受這些因素的變化：
+
+1. 首先，我們用手上的資料（抽樣資料），根據中央極限定理，以樣本數和變異程度推算出 H0 成立時的抽樣分布。樣本數越多，抽樣分布越集中；資料越分散（標準差越大），抽樣分布也越分散。
+2. 在這個分布上，比觀察到的效果量更極端的那一段曲線下面積，就是 p-value，也就是在 H0 成立時，觀察到一樣或更極端效果的機率。
+3. 我們把雙尾 α = 0.05 的右側臨界值畫出來，也就是要達到 p ≤ 0.05，至少需要觀察到多大的組間差異。可以看到，抽樣分布越分散，就需要越大的差異才能達到顯著。
+
+{{< include _compare.qmd >}}
+
+也就是說，**在不同的資料和 H0 假設下，得到的抽樣分布根本不一樣**；p-value 同時混合了效果量、樣本數和變異程度，因此**這樣換算出來的p-value是沒有可比性的**。
+
+---
+
+## 檢視原始假設
+
+我們來分析幾個用錯誤的 p-value 下結論的案例。每次判讀時，都要先問自己：「這個 p-value 檢定的假設是什麼？」
+
+### 誤區一：組內差顯著 ≠ 組間差顯著
+
+::: {.callout-note collapse="true" appearance="simple" title="Example 1：DHA 補充對異位性皮膚炎的效果"}
+
+Koch 等人進行了一個隨機分派、雙盲的對照試驗 [@koch2008]，納入 53 位 18 到 40 歲的異位性皮膚炎病人，隨機分配到每天補充 5.4 g DHA，或補充熱量相同的飽和脂肪酸（對照組），為期 8 週，最後分析 DHA 組 21 人、對照組 23 人。研究在第 0、4、8 和 20 週以 SCORAD 評估皮膚炎的嚴重度，並比較兩組從基線到第 8 週的變化。
+
+```{=html}
+<style>.koch-fig{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}.koch-fig .tk{font-size:12px;fill:#666;font-family:inherit}.koch-fig .lab{font-size:13px;fill:#333;font-weight:600}.koch-fig .sig{font-size:13px;fill:#333;font-weight:700}</style>
+<svg class="koch-fig" viewBox="0 0 520 330" role="img" aria-label="兩組第 0 週和第 8 週的 SCORAD（依原圖重繪）">
+<line x1="56" y1="280.0" x2="504" y2="280.0" stroke="#e6e6e6"/><text x="48" y="284.0" text-anchor="end" class="tk">0</text>
+<line x1="56" y1="200.0" x2="504" y2="200.0" stroke="#e6e6e6"/><text x="48" y="204.0" text-anchor="end" class="tk">25</text>
+<line x1="56" y1="120.0" x2="504" y2="120.0" stroke="#e6e6e6"/><text x="48" y="124.0" text-anchor="end" class="tk">50</text>
+<line x1="56" y1="40.0" x2="504" y2="40.0" stroke="#e6e6e6"/><text x="48" y="44.0" text-anchor="end" class="tk">75</text>
+<line x1="56" y1="40" x2="56" y2="280" stroke="#999"/><line x1="56" y1="280" x2="504" y2="280" stroke="#999"/>
+<text x="16" y="160" class="tk" text-anchor="middle" transform="rotate(-90 16 160)">SCORAD</text>
+<text x="168.0" y="302" text-anchor="middle" class="tk lab">DHA（n = 21）</text>
+<line x1="136.0" y1="126.4" x2="136.0" y2="140.8" stroke="#555"/><line x1="136.0" y1="188.8" x2="136.0" y2="222.4" stroke="#555"/>
+<line x1="126.0" y1="126.4" x2="146.0" y2="126.4" stroke="#555"/><line x1="126.0" y1="222.4" x2="146.0" y2="222.4" stroke="#555"/>
+<rect x="114.0" y="140.8" width="44" height="48.0" fill="#D9D9D9" stroke="#555"/>
+<line x1="114.0" y1="161.6" x2="158.0" y2="161.6" stroke="#555" stroke-width="1.8"/>
+<line x1="200.0" y1="116.8" x2="200.0" y2="168.0" stroke="#333"/><line x1="200.0" y1="209.6" x2="200.0" y2="224.0" stroke="#333"/>
+<line x1="190.0" y1="116.8" x2="210.0" y2="116.8" stroke="#333"/><line x1="190.0" y1="224.0" x2="210.0" y2="224.0" stroke="#333"/>
+<rect x="178.0" y="168.0" width="44" height="41.6" fill="#9A9A9A" stroke="#333"/>
+<line x1="178.0" y1="188.8" x2="222.0" y2="188.8" stroke="#333" stroke-width="1.8"/>
+<path d="M136.0,112.0 V104.0 H200.0 V112.0" fill="none" stroke="#333"/>
+<text x="168.0" y="98.0" text-anchor="middle" class="tk sig">P = 0.009</text>
+<text x="392.0" y="302" text-anchor="middle" class="tk lab">對照組（n = 23）</text>
+<line x1="360.0" y1="78.4" x2="360.0" y2="139.2" stroke="#555"/><line x1="360.0" y1="184.0" x2="360.0" y2="225.6" stroke="#555"/>
+<line x1="350.0" y1="78.4" x2="370.0" y2="78.4" stroke="#555"/><line x1="350.0" y1="225.6" x2="370.0" y2="225.6" stroke="#555"/>
+<rect x="338.0" y="139.2" width="44" height="44.8" fill="#D9D9D9" stroke="#555"/>
+<line x1="338.0" y1="166.7" x2="382.0" y2="166.7" stroke="#555" stroke-width="1.8"/>
+<line x1="424.0" y1="100.8" x2="424.0" y2="158.4" stroke="#333"/><line x1="424.0" y1="201.6" x2="424.0" y2="244.8" stroke="#333"/>
+<line x1="414.0" y1="100.8" x2="434.0" y2="100.8" stroke="#333"/><line x1="414.0" y1="244.8" x2="434.0" y2="244.8" stroke="#333"/>
+<rect x="402.0" y="158.4" width="44" height="43.2" fill="#9A9A9A" stroke="#333"/>
+<line x1="402.0" y1="173.1" x2="446.0" y2="173.1" stroke="#333" stroke-width="1.8"/>
+<path d="M360.0,73.6 V65.6 H424.0 V73.6" fill="none" stroke="#333"/>
+<text x="392.0" y="59.6" text-anchor="middle" class="tk sig">NS</text>
+<rect x="364" y="10" width="14" height="12" fill="#D9D9D9" stroke="#555"/><text x="384" y="20" class="tk">第 0 週</text>
+<rect x="434" y="10" width="14" height="12" fill="#9A9A9A" stroke="#333"/><text x="454" y="20" class="tk">第 8 週</text>
+</svg>
+<p style="text-align:center;font-size:0.85em;color:#777;margin:0.4em 0 1em">兩組在第 0 週和第 8 週的 SCORAD。盒子為四分位距，中線為中位數，鬚線為最小值到最大值。依 Koch et al. (2008) Figure 3b 重繪：中位數取自摘要，其餘數值為目測，僅供示意。</p>
+```
+
+**結果**：如圖所示，DHA 組的 SCORAD 顯著下降（P = 0.009），對照組則沒有。不過，兩組的 SCORAD 都有改善：從基線到第 8 週，DHA 組的 SCORAD 中位數變化為 −18%（−96% 到 29%），對照組為 −11%（−84% 到 35%）。
+
+[As shown in Figure 3 a significant reduction of the SCORAD was observed in the DHA group (P = 0.009), but not in the control group. However, in both groups an improvement of SCORAD was detected. In the DHA group the assessed median decline of SCORAD was −18% (−96% to 29%), whereas in the control group the SCORAD decreased −11% (−84% to 35%) from baseline to week 8.]{.small .text-muted}
+
+**結論**：DHA（而非對照治療）讓 SCORAD 下降，對異位性皮膚炎帶來顯著的臨床改善。
+
+[DHA, but not the control treatment, resulted in a significant clinical improvement of atopic eczema in terms of a decreased SCORAD.]{.small .text-muted}
+
+<details class="sub-acc">
+<summary>解析</summary>
+
+文中檢定的虛無假說（H0）是「各組第 8 週和基線的 SCORAD 差 = 0」：DHA 組顯著（P = 0.009）、對照組不顯著（NS），只代表 DHA 組的改善比較明確，不代表 DHA 組的改善顯著多於對照組。事實上，對照組的 SCORAD 也有下降，且兩組變化量的範圍（−96% 到 29% vs. −84% 到 35%）幾乎完全重疊；如果**想說 DHA 比對照治療更有效，需要檢定的虛無假說應該是「DHA 組的 SCORAD 變化 − 對照組的 SCORAD 變化 = 0」**。回頭看文章的結論：「DHA（而非對照治療）帶來顯著的臨床改善」，這樣的寫法容易讓讀者以為作者已經檢定過兩組之間的差異，但實際上他們只做了各組的組內比較。
+
+</details>
+
+:::
+
+::: {.callout-note collapse="true" appearance="simple" title="Example 2：AI 個人化簡訊回饋對糖尿病患體重變化的影響"}
+
+Wang 等人進行了一個為期 6 個月的隨機分派試驗[@wang2026]，從 40 位第二型糖尿病成人中選出 19 人，隨機分配到每天接收 AI 個人化簡訊回饋的介入組（10 人），或沒有每日回饋的對照組（9 人）。AI 回饋來自一個「預測型數位分身」（predictive digital twin）：以參與者自我監測的體重、飲食紀錄、身體活動和血糖資料訓練的神經網路模型，每週用新資料重新訓練，並結合護理師審核（nurse-in-the-loop）產生個人化的行為建議。研究在基線、第 3 個月、第 5 個月和研究結束時，比較兩組的體重變化。
+
+```{=html}
+<style>.wang-fig{width:100%;max-width:600px;height:auto;display:block;margin:0 auto}.wang-fig .tk{font-size:12px;fill:#666;font-family:inherit}</style>
+<svg class="wang-fig" viewBox="0 0 600 330" role="img" aria-label="兩組在研究期間的體重變化（依原圖重繪）">
+<line x1="56" y1="280.0" x2="584" y2="280.0" stroke="#e6e6e6"/><text x="48" y="284.0" text-anchor="end" class="tk">50</text>
+<line x1="56" y1="250.0" x2="584" y2="250.0" stroke="#e6e6e6"/><text x="48" y="254.0" text-anchor="end" class="tk">60</text>
+<line x1="56" y1="220.0" x2="584" y2="220.0" stroke="#e6e6e6"/><text x="48" y="224.0" text-anchor="end" class="tk">70</text>
+<line x1="56" y1="190.0" x2="584" y2="190.0" stroke="#e6e6e6"/><text x="48" y="194.0" text-anchor="end" class="tk">80</text>
+<line x1="56" y1="160.0" x2="584" y2="160.0" stroke="#e6e6e6"/><text x="48" y="164.0" text-anchor="end" class="tk">90</text>
+<line x1="56" y1="130.0" x2="584" y2="130.0" stroke="#e6e6e6"/><text x="48" y="134.0" text-anchor="end" class="tk">100</text>
+<line x1="56" y1="100.0" x2="584" y2="100.0" stroke="#e6e6e6"/><text x="48" y="104.0" text-anchor="end" class="tk">110</text>
+<line x1="56" y1="70.0" x2="584" y2="70.0" stroke="#e6e6e6"/><text x="48" y="74.0" text-anchor="end" class="tk">120</text>
+<line x1="56" y1="40.0" x2="584" y2="40.0" stroke="#e6e6e6"/><text x="48" y="44.0" text-anchor="end" class="tk">130</text>
+<line x1="56" y1="40" x2="56" y2="280" stroke="#999"/><line x1="56" y1="280" x2="584" y2="280" stroke="#999"/>
+<text x="16" y="160" class="tk" text-anchor="middle" transform="rotate(-90 16 160)">Weight (lbs)</text>
+<text x="122.0" y="300" text-anchor="middle" class="tk">Baseline</text>
+<line x1="100.0" y1="67.0" x2="100.0" y2="118.0" stroke="#2F7FB0"/><line x1="100.0" y1="184.0" x2="100.0" y2="244.0" stroke="#2F7FB0"/>
+<line x1="92.0" y1="67.0" x2="108.0" y2="67.0" stroke="#2F7FB0"/><line x1="92.0" y1="244.0" x2="108.0" y2="244.0" stroke="#2F7FB0"/>
+<rect x="85.0" y="118.0" width="30" height="66.0" fill="#7FC4EA" stroke="#2F7FB0"/>
+<line x1="85.0" y1="154.0" x2="115.0" y2="154.0" stroke="#2F7FB0" stroke-width="1.5"/>
+<text x="100.0" y="159.0" text-anchor="middle" font-size="14" fill="#333">×</text>
+<line x1="144.0" y1="76.0" x2="144.0" y2="115.0" stroke="#C26A35"/><line x1="144.0" y1="160.0" x2="144.0" y2="190.0" stroke="#C26A35"/>
+<line x1="136.0" y1="76.0" x2="152.0" y2="76.0" stroke="#C26A35"/><line x1="136.0" y1="190.0" x2="152.0" y2="190.0" stroke="#C26A35"/>
+<rect x="129.0" y="115.0" width="30" height="45.0" fill="#F6BE98" stroke="#C26A35"/>
+<line x1="129.0" y1="142.0" x2="159.0" y2="142.0" stroke="#C26A35" stroke-width="1.5"/>
+<text x="144.0" y="144.0" text-anchor="middle" font-size="14" fill="#333">×</text>
+<text x="254.0" y="300" text-anchor="middle" class="tk">Month 3</text>
+<line x1="232.0" y1="103.0" x2="232.0" y2="136.0" stroke="#2F7FB0"/><line x1="232.0" y1="199.0" x2="232.0" y2="250.0" stroke="#2F7FB0"/>
+<line x1="224.0" y1="103.0" x2="240.0" y2="103.0" stroke="#2F7FB0"/><line x1="224.0" y1="250.0" x2="240.0" y2="250.0" stroke="#2F7FB0"/>
+<rect x="217.0" y="136.0" width="30" height="63.0" fill="#7FC4EA" stroke="#2F7FB0"/>
+<line x1="217.0" y1="172.0" x2="247.0" y2="172.0" stroke="#2F7FB0" stroke-width="1.5"/>
+<text x="232.0" y="177.0" text-anchor="middle" font-size="14" fill="#333">×</text>
+<line x1="276.0" y1="109.0" x2="276.0" y2="124.0" stroke="#C26A35"/><line x1="276.0" y1="172.0" x2="276.0" y2="193.0" stroke="#C26A35"/>
+<line x1="268.0" y1="109.0" x2="284.0" y2="109.0" stroke="#C26A35"/><line x1="268.0" y1="193.0" x2="284.0" y2="193.0" stroke="#C26A35"/>
+<rect x="261.0" y="124.0" width="30" height="48.0" fill="#F6BE98" stroke="#C26A35"/>
+<line x1="261.0" y1="148.0" x2="291.0" y2="148.0" stroke="#C26A35" stroke-width="1.5"/>
+<text x="276.0" y="153.0" text-anchor="middle" font-size="14" fill="#333">×</text>
+<text x="386.0" y="300" text-anchor="middle" class="tk">Month 5</text>
+<line x1="364.0" y1="100.0" x2="364.0" y2="133.0" stroke="#2F7FB0"/><line x1="364.0" y1="205.0" x2="364.0" y2="247.0" stroke="#2F7FB0"/>
+<line x1="356.0" y1="100.0" x2="372.0" y2="100.0" stroke="#2F7FB0"/><line x1="356.0" y1="247.0" x2="372.0" y2="247.0" stroke="#2F7FB0"/>
+<rect x="349.0" y="133.0" width="30" height="72.0" fill="#7FC4EA" stroke="#2F7FB0"/>
+<line x1="349.0" y1="172.0" x2="379.0" y2="172.0" stroke="#2F7FB0" stroke-width="1.5"/>
+<text x="364.0" y="177.0" text-anchor="middle" font-size="14" fill="#333">×</text>
+<line x1="408.0" y1="100.0" x2="408.0" y2="127.0" stroke="#C26A35"/><line x1="408.0" y1="172.0" x2="408.0" y2="196.0" stroke="#C26A35"/>
+<line x1="400.0" y1="100.0" x2="416.0" y2="100.0" stroke="#C26A35"/><line x1="400.0" y1="196.0" x2="416.0" y2="196.0" stroke="#C26A35"/>
+<rect x="393.0" y="127.0" width="30" height="45.0" fill="#F6BE98" stroke="#C26A35"/>
+<line x1="393.0" y1="148.0" x2="423.0" y2="148.0" stroke="#C26A35" stroke-width="1.5"/>
+<text x="408.0" y="153.0" text-anchor="middle" font-size="14" fill="#333">×</text>
+<text x="518.0" y="300" text-anchor="middle" class="tk">End of study</text>
+<line x1="496.0" y1="109.0" x2="496.0" y2="133.0" stroke="#2F7FB0"/><line x1="496.0" y1="205.0" x2="496.0" y2="250.0" stroke="#2F7FB0"/>
+<line x1="488.0" y1="109.0" x2="504.0" y2="109.0" stroke="#2F7FB0"/><line x1="488.0" y1="250.0" x2="504.0" y2="250.0" stroke="#2F7FB0"/>
+<rect x="481.0" y="133.0" width="30" height="72.0" fill="#7FC4EA" stroke="#2F7FB0"/>
+<line x1="481.0" y1="169.0" x2="511.0" y2="169.0" stroke="#2F7FB0" stroke-width="1.5"/>
+<text x="496.0" y="177.0" text-anchor="middle" font-size="14" fill="#333">×</text>
+<line x1="540.0" y1="94.0" x2="540.0" y2="124.0" stroke="#C26A35"/><line x1="540.0" y1="172.0" x2="540.0" y2="193.0" stroke="#C26A35"/>
+<line x1="532.0" y1="94.0" x2="548.0" y2="94.0" stroke="#C26A35"/><line x1="532.0" y1="193.0" x2="548.0" y2="193.0" stroke="#C26A35"/>
+<rect x="525.0" y="124.0" width="30" height="48.0" fill="#F6BE98" stroke="#C26A35"/>
+<line x1="525.0" y1="148.0" x2="555.0" y2="148.0" stroke="#C26A35" stroke-width="1.5"/>
+<text x="540.0" y="153.0" text-anchor="middle" font-size="14" fill="#333">×</text>
+<rect x="66" y="10" width="14" height="12" fill="#7FC4EA" stroke="#2F7FB0"/><text x="86" y="20" class="tk">AI 介入組（n = 10）</text>
+<rect x="236" y="10" width="14" height="12" fill="#F6BE98" stroke="#C26A35"/><text x="256" y="20" class="tk">對照組（n = 9）</text>
+<text x="396" y="20" class="tk">× 平均值</text>
+</svg>
+<p style="text-align:center;font-size:0.85em;color:#777;margin:0.4em 0 1em">兩組在研究期間的體重變化。盒子為四分位距，中線為中位數，鬚線為最小值到最大值。依 Wang et al. (2026) Figure 4B 目測重繪，數值僅供示意。</p>
+```
+
+**結果**：對照組（非 AI 組）的體重小幅但顯著下降（平均下降 3.57 磅，p = 0.013）；AI 介入組的體重下降更多，也達到顯著（平均下降 5.87 磅，p < 0.012）。
+
+[The non-AI (control) group demonstrated a modest but statistically significant reduction in body weight (mean decrease = 3.57 lbs., p = 0.013), while the AI intervention group experienced a larger and statistically significant weight reduction (mean decrease = 5.87 lbs., p < 0.012).]{.small .text-muted}
+
+**結論**：AI 介入組的體重減輕顯著多於對照組（平均減輕 5.87 磅 vs. 3.57 磅；p < 0.012）。
+
+[The AI intervention group achieved significantly greater weight loss than controls (mean loss 5.87 lbs vs 3.57 lbs; p < 0.012).]{.small .text-muted}
+
+<details class="sub-acc">
+<summary>解析</summary>
+
+從平均值看來，AI 介入組的體重確實比對照組下降更多。但文中檢定的虛無假說（H0）是「各組研究前後的體重變化 = 0」，兩組各自都達到顯著，只代表兩組的體重都有下降。然而在小樣本（n = 10 和 n = 9）的情況下，抽樣分布很寬，兩組各自顯著，並不代表兩組之間的差異也顯著。如果**想明確得到「AI 介入組的體重減輕顯著多於對照組」的結論**，需要檢定的**虛無假說應該是「介入組的減重量 − 對照組的減重量 = 0」**。
+
+</details>
+
+<details class="sub-acc">
+<summary>進階分析</summary>
+
+由於沒有原始數據，我們只能從已知的平均值和 p-value 做估計。雖然圖中看起來 AI 介入組的分布更寬，但我們寬容地假設它和對照組有一樣的標準差（SD）：
+
+1. **用對照組反推 SD**：對照組 n = 9、平均下降 3.57 磅、p = 0.013。組內前後比較用的是配對 t 檢定，t ≈ 3.18，所以 SE = 3.57 ÷ 3.18 ≈ 1.12 磅，變化量的 SD = 1.12 × √9 ≈ 3.4 磅。
+2. **假設 AI 組的 SD 也是 3.4 磅**：組間差的 SE = 3.4 × √(1/9 + 1/10) ≈ 1.55 磅。
+3. **組間比較**：兩組的差異是 5.87 − 3.57 = 2.30 磅，t = 2.30 ÷ 1.55 ≈ 1.49（df = 17），**95% CI −1.0 到 5.6 磅，p ≈ 0.16**。
+
+即使用了對 AI 介入組比較有利的假設，**兩組之間的差異仍然沒有達到顯著**。
+
+</details>
+
+:::
+
+
+---
+
+### 誤區二：次族群內顯著 ≠ 有交互作用（interaction）
+
+交互作用（interaction）指的是某個介入或暴露的效果，會因為另一個變項而不同。例如，假設飲酒會讓食道癌的風險增加兩倍，但依吸菸與否分層後，發現在吸菸者中，飲酒讓風險增加四倍；在不吸菸者中，只增加 1.5 倍，我們就說吸菸和飲酒對食道癌有交互作用（之後會在〈效果修飾（effect modification）〉一文中詳細討論）。
+
+::: {.callout-note collapse="true" appearance="simple" title="Example 3：Bupropion 搭配不同諮商方式的戒菸效果"}
+
+Levine 等人進行了一個雙盲、安慰劑對照的隨機分派試驗 [@levine2010]，納入 349 位擔心戒菸後體重增加的女性吸菸者。研究採 2 × 2 設計：參與者分配到體重導向諮商（weight-focused counseling）或標準諮商，同時分配到 bupropion 或安慰劑，服藥 6 個月。主要結果是以生化檢驗確認的持續戒菸率，並在戒菸目標日後第 3、6、12 個月評估。
+
+```{=html}
+<style>
+.lv-tbl{border-collapse:collapse;width:100%;font-size:0.85em;line-height:1.4;margin:0.6em 0}
+.lv-tbl th,.lv-tbl td{padding:0.35em 0.5em;border-bottom:1px solid #d9cfbf;text-align:center;vertical-align:bottom}
+.lv-tbl thead th{font-weight:600}
+.lv-tbl thead tr:last-child th{border-bottom:2px solid #3b3a36}
+.lv-tbl .grp{border-bottom:1px solid #8a8172}
+.lv-tbl td.num{font-variant-numeric:tabular-nums}
+.lv-wrap{overflow-x:auto}
+.lv-tbl .lv-int{display:none;background:#f6e6dc;color:#b5532c;font-weight:700}
+.lv-tbl.show-int .lv-int{display:table-cell}
+</style>
+<div class="lv-wrap">
+<table class="lv-tbl" id="lv-tbl">
+<thead>
+<tr><th rowspan="2">戒菸目標日後<br>月數</th><th colspan="3" class="grp">體重導向諮商</th><th colspan="3" class="grp">標準諮商</th><th rowspan="2" class="lv-int">交互作用 P 值<br>（bupropion × 諮商方式）</th></tr>
+<tr><th>Bupropion<br>（n = 106）</th><th>安慰劑<br>（n = 87）</th><th>P 值</th><th>Bupropion<br>（n = 89）</th><th>安慰劑<br>（n = 67）</th><th>P 值</th></tr>
+</thead>
+<tbody>
+<tr><td class="num">3</td><td class="num">41%</td><td class="num">18%</td><td class="num">.001</td><td class="num">33%</td><td class="num">19%</td><td class="num">.07</td><td class="num lv-int">.42</td></tr>
+<tr><td class="num">6</td><td class="num">34%</td><td class="num">11%</td><td class="num">.001</td><td class="num">21%</td><td class="num">10%</td><td class="num">.08</td><td class="num lv-int">.39</td></tr>
+<tr><td class="num">12</td><td class="num">24%</td><td class="num">8%</td><td class="num">.006</td><td class="num">19%</td><td class="num">7%</td><td class="num">.05</td><td class="num lv-int">.79</td></tr>
+</tbody>
+</table>
+</div>
+```
+
+[表中數字為生化檢驗確認的持續戒菸率，原始數據來自 Levine 等人。]{.small .text-muted}
+
+**結論**：目前的研究結果顯示，對擔心體重的吸菸者而言，在專門的諮商介入之外加上 bupropion（或許其他戒菸藥物也是），可以提高戒菸率。
+
+[The current findings suggest that adding bupropion therapy (and perhaps other smoking cessation medications) to a specialized counseling intervention for weight-concerned smokers enhances quit rates.]{.small .text-muted}
+
+<details class="sub-acc" id="lv-ana">
+<summary>解析</summary>
+
+從表格看來，體重導向諮商組中 bupropion 的效果在三個時間點都顯著（P = .001、.001、.006），標準諮商組則都沒有達到顯著（P = .07、.08、.05），作者因此下結論：「bupropion 只有搭配體重導向諮商才有效」。但文中檢定的虛無假說（H0）是「在同一種諮商方式之內，bupropion 組和安慰劑組的戒菸率差 = 0」：體重導向諮商組顯著、標準諮商組不顯著，只代表 bupropion 在體重導向諮商組的效果比較明確，不代表 bupropion 的效果在兩種諮商方式之間不同。單純看戒菸比率，兩種諮商方式下 bupropion 的效果很接近（第 12 個月：24% vs. 8%，19% vs. 7%），標準諮商組只是人數比較少；如果想說諮商方式會改變 bupropion 的效果，需要檢定的虛無假說應該是「bupropion 在兩種諮商方式下的效果差異 = 0」，而檢定後的交互作用 P 值都不顯著（.42、.39、.79）。
+
+[打開解析後，上方表格最右邊會出現「交互作用 P 值」一欄。這些 P 值為 Sainani 依表中戒菸率和樣本數以 logistic regression 重新計算 [@sainani2010]。]{.small .text-muted}
+
+```{=html}
+<script>
+(function(){
+  const d=document.getElementById("lv-ana"), t=document.getElementById("lv-tbl");
+  if(d&&t) d.addEventListener("toggle",()=>t.classList.toggle("show-int",d.open));
+})();
+</script>
+```
+
+</details>
+
+:::
+
+
+---
+
+## 結論
+
+**每個 p-value 都是在檢定一個特定的假說，不同假說下的 p-value 不能互相比較**，因此，我們不能用「A 藥介入後顯著、對照組不顯著」來推論兩者的效果有差。顯著與否的差別，很可能只是反映了兩組樣本數和變異程度的不同；要比較兩者的效果，應該直接檢定組間差或交互作用是否存在。
+
+## 參考文獻
+
+::: {#refs}
+:::
+
+::: {.post-nav}
+[← 上一篇：p-value：判別流程](../zh-p-value-flowchart/index.qmd)
+<span></span>
+:::
