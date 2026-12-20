@@ -86,3 +86,62 @@
   .post-nav span:empty { display: none; }
   .post-nav a { text-align: center; }
 }
+
+/* ===== 統一的可展開區塊：讓 Quarto 可收合的 callout 和流程圖裡的展開區塊長得一樣 ===== */
+.callout:has(> .callout-header[data-bs-toggle="collapse"]) {
+  border: 1px solid #d9cfbf !important;
+  border-radius: 6px !important;
+  background: #faf6ef !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0.8em 0 !important;
+}
+.callout:has(> .callout-header[data-bs-toggle="collapse"]) > .callout-header {
+  background: transparent !important;
+  border: none !important;
+  padding: 0.55em 0.9em !important;
+  align-items: center !important;
+  cursor: pointer;
+}
+.callout:has(> .callout-header[data-bs-toggle="collapse"]) .callout-icon-container {
+  display: none !important;
+}
+.callout:has(> .callout-header[data-bs-toggle="collapse"]) .callout-title-container {
+  color: #b5532c !important;
+  font-weight: 700 !important;
+  font-size: 1em !important;
+  opacity: 1 !important;
+}
+.callout:has(> .callout-header[data-bs-toggle="collapse"]) .callout-btn-toggle {
+  padding: 0 !important;
+}
+.callout:has(> .callout-header[data-bs-toggle="collapse"]) .callout-toggle::before {
+  content: "＋" !important;
+  background-image: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  color: #b5532c;
+  font-weight: 400;
+  font-style: normal;
+}
+.callout:has(> .callout-header[data-bs-toggle="collapse"]) > .callout-header:not(.collapsed) .callout-toggle::before {
+  content: "－" !important;
+}
+.callout:has(> .callout-header[data-bs-toggle="collapse"]) > .callout-header:not(.collapsed) {
+  border-bottom: 1px solid #d9cfbf !important;
+}
+.callout:has(> .callout-header[data-bs-toggle="collapse"]) .callout-body-container {
+  padding: 0.7em 0.9em 0.8em !important;
+  background: transparent !important;
+}
+
+/* ===== 展開區塊裡的次一層展開（例如「解析」），和流程圖裡的「查看 Table 1」一致 ===== */
+details.sub-acc { margin: 0.6em 0 0.4em; }
+details.sub-acc > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #b5532c;
+}
+details.sub-acc[open] > summary { margin-bottom: 0.5em; }
