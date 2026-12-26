@@ -1,16 +1,24 @@
 ---
-title: "Sam's EPI Notes"
-listing:
-  contents: posts
-  feed: true
-  sort: "date desc"
-  fields: [date, title, categories]
-  type: default
-  categories: true
-  sort-ui: false
-  filter-ui: false
-page-layout: full
-title-block-banner: true
+title: "About me"
+aliases:
+  - about.html
+image: profile.jpg
+about:
+  template: jolla
+  links:
+    - icon: linkedin
+      text: LinkedIn
+      href: "https://linkedin.com/in/sam-mshsu"
+    - icon: mortarboard
+      text: Google Scholar
+      href: "https://scholar.google.com/citations?user=KnrtbdYAAAAJ&hl=en"
+    - icon: journal-text
+      text: ResearchGate
+      href: "https://www.researchgate.net/profile/Ming-Sheng-Hsu"
 ---
 
+Hi, I'm Sam, an MS student in Epidemiology at Stanford.
+Sharing what I'm learning in epidemiology: core concepts, study designs,
+and commentary on interesting papers.
 
+Finding the core ideas in healthcare in an age of AI-driven information overload.

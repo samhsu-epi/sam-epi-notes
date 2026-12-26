@@ -7,3 +7,9 @@
 
 **/*.quarto_ipynb
 /posts/**/*_files/
+
+# Private notes stay on this computer; only the locked private/data/*.bin is published
+_private-notes/private.md
+
+# Local backup copies
+/_backup/

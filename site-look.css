@@ -1,0 +1,195 @@
+/* =====================================================================
+   Site look, ported from private-notes (assets/site.css) onto Quarto.
+   Loaded after styles.css. Remove it from _quarto.yml to go back.
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap");
+
+:root {
+  --pn-bg: #F3F5F7;
+  --pn-surface: #FFFFFF;
+  --pn-ink: #18212B;
+  --pn-muted: #5B6673;
+  --pn-rule: #D6DCE2;
+  --pn-accent: #2F5D8A;
+  --pn-accent-ink: #FFFFFF;
+  --pn-danger: #A3332B;
+  --pn-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif TC", "Songti TC", serif;
+  --pn-sans: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "PingFang TC", "Noto Sans TC", sans-serif;
+  --pn-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Bootstrap / Quarto variables */
+  --bs-body-bg: var(--pn-bg);
+  --bs-body-color: var(--pn-ink);
+  --bs-body-font-family: var(--pn-sans);
+  --bs-link-color: var(--pn-accent);
+  --bs-link-color-rgb: 47, 93, 138;
+  --bs-link-hover-color: var(--pn-ink);
+  --bs-link-hover-color-rgb: 24, 33, 43;
+  --bs-border-color: var(--pn-rule);
+}
+
+html { scroll-padding-top: 5rem; }
+body {
+  background: var(--pn-bg);
+  color: var(--pn-ink);
+  font-family: var(--pn-sans);
+}
+a { color: var(--pn-accent); }
+:focus-visible { outline: 2px solid var(--pn-accent); outline-offset: 3px; border-radius: 2px; }
+
+/* ---------- Top bar: plain links, thin rule, underline on current page ---------- */
+.navbar {
+  background: var(--pn-bg) !important;
+  border-bottom: 1px solid var(--pn-rule);
+  box-shadow: none;
+}
+.navbar .navbar-brand,
+.navbar .navbar-title {
+  font-family: var(--pn-serif);
+  font-weight: 600;
+  color: var(--pn-ink) !important;
+}
+.navbar .nav-link {
+  color: var(--pn-muted) !important;
+  font-size: .95rem;
+  border-bottom: 2px solid transparent;
+}
+.navbar .nav-link:hover { color: var(--pn-ink) !important; }
+.navbar .nav-link.active {
+  color: var(--pn-ink) !important;
+  border-bottom-color: var(--pn-accent);
+}
+.navbar .bi,
+.navbar #quarto-search button,
+.navbar .aa-DetachedSearchButtonIcon,
+.navbar .navbar-toggler { color: var(--pn-muted) !important; }
+.navbar .navbar-toggler-icon { filter: invert(.8); }
+
+/* ---------- Title blocks ---------- */
+.quarto-title-banner {
+  background: var(--pn-surface) !important;
+  color: var(--pn-ink) !important;
+  border-bottom: 1px solid var(--pn-rule);
+}
+.quarto-title-banner .title,
+.quarto-title-banner .quarto-title-meta-heading,
+.quarto-title-banner .quarto-title-meta-contents { color: var(--pn-ink) !important; }
+#title-block-header .title,
+h1, h2, h3.listing-title, .listing-title {
+  font-family: var(--pn-serif);
+}
+#title-block-header .title,
+main h1 {
+  font-size: clamp(2.1rem, 5vw, 2.9rem);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+/* ---------- Text ---------- */
+main.content {
+  font-family: var(--pn-serif);
+  font-size: 1.125rem;
+  line-height: 1.72;
+}
+main.content h2 {
+  font-size: 1.55rem;
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 3rem 0 .75rem;
+  padding: 1.25rem 0 0;
+  border-bottom: 0;
+  border-top: 1px solid var(--pn-rule);
+}
+main.content h3 { font: 600 1.05rem/1.4 var(--pn-sans); margin: 2rem 0 .5rem; }
+main.content blockquote,
+main.content .blockquote {
+  border-left: 3px solid var(--pn-accent);
+  padding: .1rem 0 .1rem 1rem;
+  color: var(--pn-muted);
+  font-style: italic;
+  font-size: inherit;
+}
+main.content code:not(.sourceCode) {
+  font: .88em var(--pn-mono);
+  color: var(--pn-ink);
+  background: var(--pn-surface);
+  border: 1px solid var(--pn-rule);
+  border-radius: 3px;
+  padding: .05em .3em;
+}
+main.content div.sourceCode { background: var(--pn-surface); border: 1px solid var(--pn-rule); border-radius: 4px; }
+main.content table { font: .95rem/1.5 var(--pn-sans); }
+main.content th, main.content td { border-bottom: 1px solid var(--pn-rule); }
+main.content hr { border: 0; border-top: 1px solid var(--pn-rule); opacity: 1; margin: 2.5rem 0; }
+
+/* ---------- "On this page" table of contents ---------- */
+#TOC, #quarto-margin-sidebar, #quarto-sidebar { font-family: var(--pn-sans); }
+#TOC #toc-title, #TOC > h2 {
+  font: 600 .875rem/1.4 var(--pn-sans);
+  color: var(--pn-ink);
+  border: 0; padding: 0; margin: 0 0 .75rem;
+}
+#TOC ul { border-left: 1px solid var(--pn-rule); }
+#TOC .nav-link { color: var(--pn-muted); font-size: .875rem; }
+#TOC .nav-link:hover,
+#TOC .nav-link.active { color: var(--pn-ink); border-left-color: var(--pn-accent); }
+
+/* ---------- Private page (private.qmd) ---------- */
+#private-notes [hidden] { display: none !important; }
+#private-notes .status { margin: 4rem 0; color: var(--pn-muted); max-width: 36rem; font-family: var(--pn-sans); }
+#private-notes .gate { margin: 10vh 0 6rem; max-width: 30rem; font-family: var(--pn-sans); font-size: 1rem; line-height: 1.6; }
+#private-notes .gate h1 {
+  font: 600 clamp(2.5rem, 7vw, 4.25rem)/1.02 var(--pn-serif);
+  letter-spacing: -.015em; margin: 0 0 1rem;
+}
+#private-notes .gate p { color: var(--pn-muted); margin: 0 0 2rem; }
+#private-notes .gate label { display: block; font-weight: 500; margin-bottom: .4rem; }
+#private-notes .gate input[type="password"] {
+  width: 100%; font: 1rem var(--pn-sans); color: var(--pn-ink);
+  background: var(--pn-surface); border: 1px solid var(--pn-rule); border-radius: 4px;
+  padding: .75rem .85rem;
+}
+#private-notes .gate input[type="password"]:focus {
+  border-color: var(--pn-accent); outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pn-accent) 25%, transparent);
+}
+#private-notes .gate .check { display: flex; align-items: center; gap: .5rem; margin: 1rem 0 1.5rem; font-weight: 400; color: var(--pn-muted); }
+#private-notes .gate .check input { width: 1rem; height: 1rem; accent-color: var(--pn-accent); }
+#private-notes .gate button {
+  font: 600 1rem/1 var(--pn-sans); color: var(--pn-accent-ink); background: var(--pn-accent);
+  border: 0; border-radius: 4px; padding: .85rem 1.4rem; cursor: pointer;
+}
+#private-notes .gate button:disabled { opacity: .6; cursor: progress; }
+#private-notes .gate .error { color: var(--pn-danger); margin: 1rem 0 0; min-height: 1.6em; }
+
+#private-notes .pn-actions { display: flex; justify-content: flex-end; padding-top: 1rem; }
+#private-notes .lock-btn {
+  font: 500 .875rem/1 var(--pn-sans); color: var(--pn-muted);
+  background: none; border: 1px solid var(--pn-rule); border-radius: 4px;
+  padding: .45rem .8rem; cursor: pointer;
+}
+#private-notes .lock-btn:hover { color: var(--pn-ink); border-color: var(--pn-muted); }
+
+#private-notes .page { padding: 1rem 0 6rem; }
+#private-notes .page.has-toc { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 3rem; }
+#private-notes .toc { font: .875rem/1.5 var(--pn-sans); }
+#private-notes .toc h2 { font: 600 .875rem/1.4 var(--pn-sans); color: var(--pn-ink); margin: 0 0 .75rem; padding: 0; border: 0; }
+#private-notes .toc ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--pn-rule); }
+#private-notes .toc a { display: block; padding: .3rem 0 .3rem .85rem; margin-left: -1px; color: var(--pn-muted); text-decoration: none; border-left: 1px solid transparent; }
+#private-notes .toc a:hover { color: var(--pn-ink); border-left-color: var(--pn-accent); }
+#private-notes .page.has-toc .toc { position: sticky; top: 5.5rem; align-self: start; max-height: calc(100vh - 7rem); overflow: auto; }
+#private-notes .prose { max-width: 42rem; }
+#private-notes .prose > :first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+#private-notes .prose .table-wrap { overflow-x: auto; margin: 0 0 1.1rem; }
+#private-notes .prose table { border-collapse: collapse; width: 100%; }
+#private-notes .prose th, #private-notes .prose td { text-align: left; padding: .5rem .75rem; vertical-align: top; }
+@media (max-width: 900px) {
+  #private-notes .page.has-toc { display: block; }
+  #private-notes .page.has-toc .toc { position: static; max-height: none; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--pn-rule); }
+}
+
+@media print {
+  .navbar, #TOC, #private-notes .toc, #private-notes .lock-btn { display: none !important; }
+  body { background: #fff; color: #000; }
+}

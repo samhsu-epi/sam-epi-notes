@@ -1,0 +1,25 @@
+---
+title: "CV"
+draft: true
+toc: true
+toc-location: left
+toc-title: "On this page"
+---
+
+## Education
+
+**Degree, School** — Year\
+Details, honors
+
+## Experience
+
+**Role, Organization** — Years\
+What I did
+
+## Publications
+
+1. Author A, **Sam S**, Author C. Title. *Journal*. Year.
+
+## Presentations
+
+## Awards

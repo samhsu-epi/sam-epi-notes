@@ -1,15 +1,25 @@
 project:
   type: website
+  resources:
+    - private/
 
 website:
   description: "Notes on epidemiology: core concepts, study designs, and paper commentary"
   site-url: https://samhsu-epi.github.io/sam-epi-notes/
-  title: "Sam's EPI Notes"
+  title: "Sam's Note"
   navbar:
     right:
-      - about.qmd
-      - text: "Map"
-        href: map.qmd
+      - text: "About me"
+        href: index.qmd
+      # Drafts: uncomment when research.qmd / cv.qmd are ready (and remove `draft: true` there)
+      # - text: "Research"
+      #   href: research.qmd
+      - text: "Medical education"
+        href: medical-education.qmd
+      # - text: "CV"
+      #   href: cv.qmd
+      - text: "Private"
+        href: private.qmd
       - icon: linkedin
         href: "https://linkedin.com/in/sam-mshsu"
         
@@ -18,5 +28,7 @@ format:
     theme:
       - cosmo
       - brand
-    css: styles.css
+    css:
+      - styles.css
+      - site-look.css
     include-in-header: goatcounter.html

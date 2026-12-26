@@ -1,0 +1,44 @@
+---
+title: "Private"
+title-block-style: none
+toc: false
+search: false
+include-in-header:
+  - text: '<meta name="robots" content="noindex, nofollow">'
+---
+
+<!--
+  Encrypted page. The readable text lives in _private-notes/private.md (never published).
+  _private-notes/lock.py locks it into private/data/private.bin, which this page decrypts in the browser.
+-->
+
+```{=html}
+<div id="private-notes" data-src="private/data/private.bin">
+  <p class="status" id="status" role="status">Loading…</p>
+
+  <section class="gate" id="gate" hidden>
+    <h1>Private notes</h1>
+    <p>This page is encrypted. Enter the password to read it.</p>
+    <form id="gateForm" autocomplete="off">
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <label class="check"><input id="remember" type="checkbox"> Keep unlocked on this device</label>
+      <button type="submit">Unlock</button>
+      <p class="error" id="gateError" role="alert"></p>
+    </form>
+  </section>
+
+  <div class="pn-actions"><button class="lock-btn" id="lockBtn" type="button" hidden>Lock</button></div>
+
+  <div class="page" id="page" hidden>
+    <nav class="toc" id="toc" aria-label="On this page" hidden></nav>
+    <div>
+      <article class="prose" id="content"></article>
+    </div>
+  </div>
+</div>
+
+<script src="private/marked.min.js"></script>
+<script src="private/site.js"></script>
+<script src="private/lock.js"></script>
+```

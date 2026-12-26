@@ -1,10 +1,17 @@
 ---
-title: "Article Map"
+title: "Medical education"
+aliases:
+  - map.html
 jupyter: python3
+listing:
+  - id: pvalue-posts
+    contents: "posts/zh-p-value-*/index.qmd"
+    sort: "date asc"
+    type: table
+    fields: [date, title]
+    sort-ui: false
+    filter-ui: false
 ---
-
-Hover over a dot to see its connections. Click a dot to open the post.
-Drag dots to move them, and scroll to zoom.
 
 ```{python}
 #| echo: false
@@ -48,7 +55,7 @@ if SHOW_CATEGORIES:
     all_cats = sorted({c for p in posts.values() for c in p["cats"]})
     for c in all_cats:
         nodes.append({"id": "cat:" + c, "label": c, "type": "category",
-                      "url": "index.html#category=" + quote(c)})
+                      "url": "medical-education.html"})
     for pid, p in posts.items():
         for c in p["cats"]:
             links.append({"source": pid, "target": "cat:" + c})
@@ -130,3 +137,6 @@ ojs_define(graph={"nodes": nodes, "links": links})
   return svg.node();
 }
 ```
+
+::: {#pvalue-posts}
+:::

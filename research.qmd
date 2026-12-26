@@ -1,0 +1,31 @@
+---
+title: "Research"
+draft: true
+toc: true
+toc-location: left
+toc-title: "On this page"
+---
+
+Running notes on projects, methods and papers. Each `##` heading below shows up in the "On this page" list.
+
+## Current project
+
+**Question:** What am I trying to find out?\
+**Status:** Data collection, analysis, writing…
+
+- Next step:
+- Open questions:
+
+## Methods
+
+Protocols, analysis pipelines and settings worth remembering.
+
+## Reading notes
+
+| Paper | Key idea | Why it matters to me |
+| --- | --- | --- |
+| Author et al., 2025 | One-line summary | How I might use it |
+
+## Ideas
+
+Half-formed thoughts to come back to.
