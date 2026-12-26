@@ -13,4 +13,4 @@ comments:
   hypothesis:
     theme: clean
     openSidebar: false
-    showHighlights: always
+    showHighlights: whenSidebarOpen
