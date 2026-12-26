@@ -8,7 +8,7 @@
 
 <meta name="author" content="Sam Hsu">
 
-<title>p-value：判別流程 – Sam’s EPI Notes</title>
+<title>p-value：判別流程 – Sam’s Note</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -111,6 +111,7 @@ div.csl-indent {
 
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../site-look.css">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要內容</a>
@@ -121,7 +122,7 @@ div.csl-indent {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">Sam’s EPI Notes</span>
+    <span class="navbar-title">Sam’s Note</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="切換導航列" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -130,12 +131,16 @@ div.csl-indent {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../about.html"> 
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">About me</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../map.html"> 
-<span class="menu-text">Map</span></a>
+    <a class="nav-link" href="../../medical-education.html"> 
+<span class="menu-text">Medical education</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../private.html"> 
+<span class="menu-text">Private</span></a>
   </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://linkedin.com/in/sam-mshsu"> <i class="bi bi-linkedin" role="img">
@@ -496,7 +501,6 @@ div.csl-indent {
 (function () {
   // ===== 每個步驟：title 大標題 / key 小標題 / desc 內文（可用 HTML）=====
   const powerNote = `<p>檢定力（power）是從「真的有差」的族群中檢驗出「有差」的能力，也就是正確拒絕 H0 的機率。結果不顯著時，才需要擔心是不是檢定力不足，以致沒能正確拒絕 H0。</p>`;
-  const todo = `<p class="fc-todo">（內容待補）</p>`;
 
   const content = {
     pval: {
@@ -927,8 +931,7 @@ div.csl-indent {
     },
     endChance: {
       title: "可能是巧合，暫不採信",
-      key: "顯著可能只是多重檢定下的偽陽性",
-      desc: `<p>符合巧合的特徵（探索性分析、顯著結果很少、p 值勉強顯著、結果不一致）時，這個顯著結果很可能是偽陽性，不宜據此改變臨床做法。可以把它當成新的假說，等待事先規劃的研究來驗證。</p>` + todo
+      key: "顯著可能只是多重檢定下的偽陽性"
     },
     clinQ: {
       title: "這個結果是否有臨床意義（clinical significance）？",
@@ -1126,18 +1129,15 @@ mean (95% CI)</th>
     },
     out1: {
       title: "① 沒有臨床意義",
-      key: "整個 95% CI 都未達臨床意義的門檻",
-      desc: todo
+      key: "整個 95% CI 都未達臨床意義的門檻"
     },
     out2: {
       title: "② 可能有臨床意義",
-      key: "95% CI 同時包含沒有臨床意義和有臨床意義的效果",
-      desc: todo
+      key: "95% CI 同時包含沒有臨床意義和有臨床意義的效果"
     },
     out3: {
       title: "③ 有臨床意義",
-      key: "整個 95% CI 都達到臨床意義的門檻",
-      desc: todo
+      key: "整個 95% CI 都達到臨床意義的門檻"
     },
     power: {
       title: "檢定力（power）夠嗎？",
@@ -1417,8 +1417,7 @@ mean (95% CI)</th>
     },
     endNoDiff: {
       title: "④ 可能真的沒有差",
-      key: "檢定力足夠：可排除臨床上重要的差異",
-      desc: todo
+      key: "檢定力足夠：可排除臨床上重要的差異"
     }
   };
 

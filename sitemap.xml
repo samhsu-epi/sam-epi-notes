@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://samhsu-epi.github.io/sam-epi-notes/about.html</loc>
-    <lastmod>2026-12-15T23:44:27.592Z</lastmod>
+    <loc>https://samhsu-epi.github.io/sam-epi-notes/private.html</loc>
+    <lastmod>2026-12-26T07:50:31.520Z</lastmod>
+  </url>
+  <url>
+    <loc>https://samhsu-epi.github.io/sam-epi-notes/medical-education.html</loc>
+    <lastmod>2026-12-26T08:18:53.784Z</lastmod>
   </url>
   <url>
     <loc>https://samhsu-epi.github.io/sam-epi-notes/posts/zh-p-value-def/index.html</loc>
@@ -13,15 +17,11 @@
     <lastmod>2026-12-20T09:01:43.780Z</lastmod>
   </url>
   <url>
-    <loc>https://samhsu-epi.github.io/sam-epi-notes/map.html</loc>
-    <lastmod>2026-12-15T22:29:35.716Z</lastmod>
-  </url>
-  <url>
     <loc>https://samhsu-epi.github.io/sam-epi-notes/posts/zh-p-value-flowchart/index.html</loc>
     <lastmod>2026-12-20T09:02:58.502Z</lastmod>
   </url>
   <url>
     <loc>https://samhsu-epi.github.io/sam-epi-notes/index.html</loc>
-    <lastmod>2026-12-15T22:29:35.714Z</lastmod>
+    <lastmod>2026-12-26T08:18:52.865Z</lastmod>
   </url>
 </urlset>
