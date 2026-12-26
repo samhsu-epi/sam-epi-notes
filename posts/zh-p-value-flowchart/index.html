@@ -193,13 +193,13 @@ div.csl-indent {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
+<main class="content quarto-banner-title-block page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
 
 
 
-<section id="前言" class="level2">
+<section id="前言" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="前言">前言</h2>
 <p>在討論假說檢定的結果（p-value）時，我們心中要先有兩個概念：</p>
 <ol type="1">
@@ -317,11 +317,11 @@ div.csl-indent {
 .fc-lbl.active { background: var(--fc-accent-bg); }
 .fc-elbl { font-size: 0.8em; font-weight: 600; color: var(--fc-muted); white-space: nowrap; }
 .fc-qlbl { position: absolute; z-index: 2; font-size: 0.82em; font-weight: 700; color: var(--fc-nonsig); max-width: 23%; line-height: 1.35; }
-.fc-elbl.wrap { white-space: normal; max-width: 22%; line-height: 1.35; }
+.fc-elbl.wrap { white-space: pre-line; max-width: 22%; line-height: 1.35; }
 
 /* 信賴區間示意圖 */
-.fc-ci { max-width: 38em; margin: 1.4em auto 0; }
-.fc-ci-cap { text-align: center; font-size: 0.78em; color: var(--fc-muted); margin: 0 0 0.4em; }
+.fc-ci { max-width: 56em; margin: 1.8em auto 0; }
+.fc-ci-cap { text-align: center; font-size: 0.9em; color: var(--fc-muted); margin: 0 0 0.6em; }
 .fc-ci-svg { width: 100%; height: auto; display: block; overflow: visible; }
 .fc-ci-svg text { font-family: inherit; fill: var(--fc-text); }
 .fc-ci-svg .axis { stroke: var(--fc-muted); stroke-width: 1.2; }
@@ -428,6 +428,53 @@ div.csl-indent {
 .fc-wrap.overview .fc-k { display: block; }
 .fc-wrap.overview .fc-panel { display: none; }
 
+/* ===== 說明面板：右側滑出式抽屜 ===== */
+.fc-wrap .fc-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 1060;
+  width: var(--fc-pw, min(48vw, 46em)); max-width: none; margin: 0;
+  border: 0; border-left: 1.5px solid var(--fc-accent); border-radius: 0;
+  padding: 0;
+  font-size: 1.12rem;
+  overflow: hidden;
+  box-shadow: -8px 0 28px rgba(0, 0, 0, .16);
+  transform: translateX(105%); visibility: hidden;
+  transition: transform .28s ease, visibility 0s linear .28s;
+}
+.fc-wrap .fc-panel.open { transform: none; visibility: visible; transition: transform .28s ease; }
+.fc-wrap.overview .fc-panel { display: block; }
+.fc-p-close {
+  position: sticky; top: 0; float: right; margin: -0.3em -0.6em 0 0.5em;
+  width: 2em; height: 2em; border: 1px solid var(--fc-border); border-radius: 50%;
+  background: var(--fc-node); color: var(--fc-muted);
+  font-size: 1.1em; line-height: 1; cursor: pointer;
+}
+.fc-p-close:hover { color: var(--fc-text); border-color: var(--fc-muted); }
+.fc-p-scroll {
+  height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  padding: 1.2em 1.6em 2em 1.9em;
+}
+/* 拖曳把手：左邊緣，拖曳調整寬度，雙擊恢復預設 */
+.fc-p-grip {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 14px; z-index: 2;
+  cursor: ew-resize; touch-action: none;
+}
+.fc-p-grip::after {
+  content: ""; position: absolute; left: 4px; top: 50%; transform: translateY(-50%);
+  width: 5px; height: 3.2em; border-radius: 3px;
+  background: var(--fc-border); transition: background .15s;
+}
+.fc-p-grip:hover::after, .fc-p-grip:focus-visible::after, .fc-panel.resizing .fc-p-grip::after { background: var(--fc-accent); }
+.fc-p-grip:focus-visible { outline: none; }
+.fc-wrap .fc-panel.resizing { transition: none; user-select: none; }
+@media (max-width: 800px) {
+  .fc-wrap .fc-panel { width: 92vw; }
+  .fc-p-scroll { padding: 1em 1.1em 1.6em; }
+  .fc-p-grip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc-wrap .fc-panel, .fc-wrap .fc-panel.open { transition: none; }
+}
+
 @media (max-width: 600px) {
   .fc-wrap { padding: 1em 0.5em 1.2em; }
   .fc-cell { padding: 0 0.15em; }
@@ -438,9 +485,9 @@ div.csl-indent {
 }
 </style>
 
-<div class="fc-wrap" id="fc-appraisal" data-theme="warm" data-font="sans">
+<div class="fc-wrap page-columns page-full" id="fc-appraisal" data-theme="warm" data-font="sans">
   <p class="fc-heading">Decision tree when looking at p-value</p>
-  <p class="fc-hint">點選任一步驟，下方會顯示說明</p>
+  <p class="fc-hint">點選任一步驟，右側會滑出說明</p>
   <div class="fc-bar">
     <label class="fc-toggle"><input type="checkbox" class="fc-ov"> 顯示所有重點（overview）</label>
   </div>
@@ -464,11 +511,11 @@ div.csl-indent {
     <div class="fc-cell" style="grid-row:1; grid-column:4 / 8;"><button class="fc-node" data-key="pval"></button></div>
 
     <!-- 第 2 層 -->
-    <div class="fc-cell" style="grid-row:3; grid-column:1 / 6;"><button class="fc-node sig" data-key="sampleQ"></button></div>
+    <div class="fc-cell" style="grid-row:3; grid-column:1 / 6;"><button class="fc-node sig" data-key="chance"></button></div>
     <div class="fc-cell" style="grid-row:3; grid-column:6 / 11;"><button class="fc-node nonsig" data-key="power"></button></div>
 
-    <!-- 第 3 層 -->
-    <div class="fc-cell" style="grid-row:5; grid-column:1 / 5;"><button class="fc-node sig" data-key="chance"></button></div>
+    <!-- 第 3 層：左邊留空給「很像 → 暫不採信」的線 -->
+    <div class="fc-cell" style="grid-row:5; grid-column:3 / 6;"><button class="fc-node sig" data-key="sampleQ"></button></div>
 
     <!-- 第 4 層 -->
     <div class="fc-cell" style="grid-row:7; grid-column:4 / 8;"><button class="fc-node sig" data-key="clinQ"></button></div>
@@ -490,11 +537,15 @@ div.csl-indent {
     <svg class="fc-ci-svg" aria-label="四種結論對應的 95% 信賴區間示意圖"></svg>
   </div>
 
-  <div class="fc-panel" aria-live="polite">
-    <p class="fc-p-title"></p>
-    <p class="fc-p-key"></p>
-    <div class="fc-p-desc"></div>
-  </div>
+  <aside class="fc-panel" role="dialog" aria-label="步驟說明" aria-hidden="true">
+    <div class="fc-p-grip" role="separator" aria-orientation="vertical" aria-label="拖曳調整說明寬度（雙擊恢復預設）" tabindex="0" title="拖曳調整寬度，雙擊恢復預設"></div>
+    <div class="fc-p-scroll">
+      <button class="fc-p-close" type="button" aria-label="關閉說明">×</button>
+      <p class="fc-p-title"></p>
+      <p class="fc-p-key"></p>
+      <div class="fc-p-desc"></div>
+    </div>
+  </aside>
 </div>
 
 <script>
@@ -1423,14 +1474,14 @@ mean (95% CI)</th>
 
   // ===== 箭頭：from → to，label 是可點的標籤（data-key），text 是純文字標籤 =====
   const conns = [
-    { from: "pval",    to: "sampleQ",   label: "sigbr",     lane: "sig" },
+    { from: "pval",    to: "chance",    label: "sigbr",     lane: "sig" },
     { from: "pval",    to: "power",     label: "nonsigbr",  lane: "nonsig" },
-    { from: "sampleQ", to: "chance",    text: "是",         lane: "sig" },
-    { from: "sampleQ", to: "clinQ",     text: "否：大樣本", lane: "sig",    toDx: -28, side: "left" },
-    { from: "chance",  to: "endChance", text: "是",         lane: "sig" },
-    { from: "chance",  to: "clinQ",     text: "否",         lane: "sig",    toDx: -28, side: "left" },
-    { from: "power",   to: "endNoDiff", text: "否",         lane: "nonsig" },
-    { from: "power",   to: "clinQ",     text: "是",         lane: "nonsig", toDx: 28, side: "right" },
+    // 先問巧合：很像 → 暫不採信；不確定／不像 → 再看樣本數（隨機誤差）→ 臨床意義
+    { from: "chance",  to: "endChance", text: "很像",            lane: "sig" },
+    { from: "chance",  to: "sampleQ",   text: "不確定／不像",    lane: "sig" },
+    { from: "sampleQ", to: "clinQ",     text: "大樣本略過 p-value", lane: "sig", toDx: -28, straight: true, side: "left" },
+    { from: "power",   to: "endNoDiff", text: "不包含：\n檢定力足夠",     lane: "nonsig", side: "left", wrap: true },
+    { from: "power",   to: "clinQ",     text: "包含：\n檢定力可能不足", lane: "nonsig", toDx: 28, side: "right", wrap: true },
     // 離開「臨床意義」：綠線（顯著）可到三個結局；紅線（不顯著）直直往下到「可能有臨床意義」
     { from: "clinQ",   to: "out1",      lane: "sig",    fromDx: -28 },
     { from: "clinQ",   to: "out2",      lane: "sig",    fromDx: -28, toDx: -28 },
@@ -1440,7 +1491,7 @@ mean (95% CI)</th>
   // 各方塊分岔線離方塊底部的距離（px），沒寫就是 24
   const busOffset = { power: 56 };
   // 分岔處的問題（寫在交界點正下方）
-  const questions = { power: "95% CI 包含有意義的效果？" };
+  const questions = { power: "看 95% CI：是否包含有臨床意義的效果？" };
   // ====================================================================
 
   const root = document.getElementById("fc-appraisal");
@@ -1478,18 +1529,90 @@ mean (95% CI)</th>
       const ref = document.getElementById("ref-" + a.dataset.cite);
       const num = ref && ref.querySelector(".csl-left-margin");
       a.textContent = num ? num.textContent.replace(/[^\d]/g, "") : "*";
+      // 滑鼠移上去顯示完整文獻
+      const txt = ref && ref.querySelector(".csl-right-inline");
+      if (txt) a.title = txt.textContent.trim();
     });
   }
+
+  // ===== 抽屜開關 =====
+  const panel = root.querySelector(".fc-panel");
+  let opener = null;
+  function openPanel(from) {
+    opener = from || opener;
+    panel.classList.add("open");
+    panel.setAttribute("aria-hidden", "false");
+    panel.querySelector(".fc-p-scroll").scrollTop = 0;
+  }
+
+  // ===== 拖曳調整抽屜寬度（記在讀者自己的瀏覽器）=====
+  const grip = panel.querySelector(".fc-p-grip");
+  const WKEY = "fc-panel-width";
+  const remPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const clampW = w => Math.round(Math.min(Math.max(w, 22 * remPx()), window.innerWidth * 0.75));
+  let userW = null;
+  function setW(w, save) {
+    userW = w == null ? null : clampW(w);
+    if (userW == null) panel.style.removeProperty("--fc-pw");
+    else panel.style.setProperty("--fc-pw", userW + "px");
+    if (save) {
+      try { userW == null ? localStorage.removeItem(WKEY) : localStorage.setItem(WKEY, String(userW)); } catch (e) { /* ignore */ }
+    }
+  }
+  try { const s = parseFloat(localStorage.getItem(WKEY)); if (s > 0) setW(s, false); } catch (e) { /* ignore */ }
+  window.addEventListener("resize", () => { if (userW != null) setW(userW, false); });
+  grip.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    grip.setPointerCapture(e.pointerId);
+    panel.classList.add("resizing");
+    const move = ev => setW(window.innerWidth - ev.clientX, false);
+    const up = () => {
+      panel.classList.remove("resizing");
+      grip.removeEventListener("pointermove", move);
+      grip.removeEventListener("pointerup", up);
+      grip.removeEventListener("pointercancel", up);
+      if (userW != null) setW(userW, true);
+    };
+    grip.addEventListener("pointermove", move);
+    grip.addEventListener("pointerup", up);
+    grip.addEventListener("pointercancel", up);
+  });
+  grip.addEventListener("dblclick", () => setW(null, true));
+  // 鍵盤：← 加寬、→ 縮窄
+  grip.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const cur = panel.getBoundingClientRect().width;
+    setW(cur + (e.key === "ArrowLeft" ? 32 : -32), true);
+  });
+  function closePanel() {
+    if (!panel.classList.contains("open")) return;
+    panel.classList.remove("open");
+    panel.setAttribute("aria-hidden", "true");
+    items.forEach(n => n.classList.remove("active"));
+    if (opener) opener.focus({ preventScroll: true });
+  }
+  panel.querySelector(".fc-p-close").addEventListener("click", closePanel);
+  // 點文獻編號：關掉抽屜，再跳到文末的參考文獻
+  panel.addEventListener("click", e => { if (e.target.closest(".fc-cite")) { opener = null; closePanel(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
+  // 點抽屜和步驟以外的地方就關閉
+  document.addEventListener("click", e => {
+    if (!panel.classList.contains("open")) return;
+    if (panel.contains(e.target) || e.target.closest("#fc-appraisal [data-key]:not(.fc-static)")) return;
+    closePanel();
+  });
 
   items.forEach(n => n.classList.contains("fc-static") || n.addEventListener("click", () => {
     if (ov.checked) { ov.checked = false; setOverview(false); }
     show(n.dataset.key);
+    openPanel(n);
   }));
 
   function setOverview(on) {
     root.classList.toggle("overview", on);
-    if (on) items.forEach(n => n.classList.remove("active"));
-    else show(current);
+    if (on) { closePanel(); items.forEach(n => n.classList.remove("active")); }
     draw();
   }
   ov.addEventListener("change", () => setOverview(ov.checked));
@@ -1545,8 +1668,11 @@ mean (95% CI)</th>
     });
     conns.forEach(c => {
       const a = box(c.from), b = box(c.to);
-      const x1 = a.cx + (c.fromDx || 0), y1 = a.bottom + 1;
+      let x1 = a.cx + (c.fromDx || 0);
+      const y1 = a.bottom + 1;
       const x2 = b.cx + (c.toDx || 0), y2 = b.top - 3;
+      // straight：從父方塊底部、對準子方塊的落點直直往下（不轉彎）
+      if (c.straight) x1 = x2;
       // late：先直直往下，到子方塊正上方才轉彎（避免和其他匯流線重疊）
       const yb = c.late ? b.top - 16 : busY[c.from + (c.lane || "")];
       const d = Math.abs(x2 - x1) < 1 ? `M${x1},${y1} V${y2}` : `M${x1},${y1} V${yb} H${x2} V${y2}`;
@@ -1644,6 +1770,7 @@ mean (95% CI)</th>
   });
 
   show("pval");
+  items.forEach(n => n.classList.remove("active"));
   draw();
 })();
 </script>
