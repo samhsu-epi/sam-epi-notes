@@ -1,5 +1,5 @@
 ---
-title: "p-value：定義與預測力"
+title: "p-value：定義與陽性預測力"
 author:
   - name: Sam Hsu
 date: "2026-12-15"
